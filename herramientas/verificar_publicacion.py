@@ -11,7 +11,7 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "Arturo-GA/vigia-viru"
-DEMO = f"https://codespaces.new/{REPO}/tree/prevencion-mercados?quickstart=1"
+DEMO = f"https://codespaces.new/{REPO}/tree/comite-preventivo?quickstart=1"
 FORM = "docs/Concepto_24.md"
 GUIDE = "docs/Guia_Vigia_Viru.pdf"
 WORD = "docs/Concepto_Viru_RIE01.docx"

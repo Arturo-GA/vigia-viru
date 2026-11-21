@@ -14,12 +14,12 @@ https://github.com/Arturo-GA/vigia-viru/invitations
 
 **2. Abre el enlace de la demo.** GitHub ejecuta la aplicación en una computadora que te presta por Internet. Esa computadora se llama *Codespace*. Cada persona del grupo usa la suya desde el navegador.
 
-https://codespaces.new/Arturo-GA/vigia-viru/tree/prevencion-mercados?quickstart=1
+https://codespaces.new/Arturo-GA/vigia-viru/tree/comite-preventivo?quickstart=1
 
 | Qué te muestra GitHub | Qué debes hacer |
 |---|---|
-| Primera visita a **prevencion-mercados** | Pulsa **Create new codespace** y espera a que se abra la aplicación. |
-| **Resume codespace**, si **tú ya creaste** una para **prevencion-mercados** | Comprueba que muestra **prevencion-mercados** y pulsa **Resume this codespace**. |
+| Primera visita a **comite-preventivo** | Pulsa **Create new codespace** y espera a que se abra la aplicación. |
+| **Resume codespace**, si **tú ya creaste** una para **comite-preventivo** | Comprueba que muestra **comite-preventivo** y pulsa **Resume this codespace**. Al arrancar, una copia limpia se actualiza desde GitHub. |
 
 **3. Reconoce la pantalla.** Si ya lees **«¿Dónde invertir antes de la lluvia?»**, llegaste a la aplicación. Si ves un editor con archivos o el título **README.md**, estás en la carpeta del proyecto. Abajo, en el panel que tiene pestañas como **Terminal**, abre **Puertos** o **Ports**. Busca la fila **8000** y pulsa el **globo 🌐** de esa fila (**Abrir en el explorador / Open in Browser**). El 8000 es el número que identifica a Vigía dentro de tu computadora virtual. El enlace de la demo del paso 2 sirve a todo el equipo. La dirección que se abre con el globo es personal.
 
@@ -36,7 +36,7 @@ https://docs.github.com/en/billing/concepts/product-billing/github-codespaces
 
 - **No encuentro Puertos.** En el editor, pulsa **Ctrl + Shift + P** (en Mac, **Cmd + Shift + P**), busca **Ports: Focus on Ports View** y abre esa opción. Si todavía está preparando el entorno, espera a que termine.
 - **El puerto 8000 sigue sin aparecer.** Abre **Terminal → New Terminal / Nueva terminal**, escribe `bash .devcontainer/iniciar.sh` y pulsa Enter. Abre el enlace privado que aparece al final.
-- **Estoy retomando una sesión y quiero la revisión más reciente.** En la terminal de la rama **prevencion-mercados**, ejecuta `git pull --ff-only` y recarga la pestaña de la aplicación. Si tienes cambios propios que impiden actualizarla, consérvalos y usa **Create a new one** en el enlace del paso 2.
+- **Estoy retomando una sesión y quiero la revisión más reciente.** En la terminal de la rama **comite-preventivo**, ejecuta `git pull --ff-only` y recarga la pestaña de la aplicación. Si tienes cambios propios que impiden actualizarla, consérvalos y usa **Create a new one** en el enlace del paso 2.
 - **GitHub muestra 404 o pide iniciar sesión.** Comprueba que estás usando la cuenta invitada y que ya aceptaste la invitación al repositorio.
 
 </details>
@@ -91,14 +91,14 @@ Eso es lo que les propongo probar. La demo les da S/ 1 200 y 48 horas para decid
 https://github.com/Arturo-GA/vigia-viru/invitations
 
 2. Para probar la demo, abran:
-https://codespaces.new/Arturo-GA/vigia-viru/tree/prevencion-mercados?quickstart=1
+https://codespaces.new/Arturo-GA/vigia-viru/tree/comite-preventivo?quickstart=1
 GitHub les presta una computadora en el navegador, llamada Codespace. Cada uno tiene la suya y puede usarla sin instalar nada.
 • Primera vez en prevención: pulsen «Create new codespace».
-• Si ya crearon una para la rama «prevencion-mercados»: pulsen «Resume this codespace».
+• Si ya crearon una para «comite-preventivo»: pulsen «Resume this codespace». Una copia limpia se actualiza al arrancar.
 
 3. Si ven archivos o un documento llamado README, busquen «Puertos» (Ports) abajo. En la fila 8000, pulsen el globo 🌐. Cuando lean «¿Dónde invertir antes de la lluvia?», ya están en la demo.
 
-4. Pulsen «Solo prevención» y luego «Aporte del proveedor». Miren cómo cambia el mercado elegido cuando una empresa ofrece S/ 1 100 para una barrera de S/ 1 400. Después prueben «Más compras»: ¿qué pasa si los comerciantes hacen pedidos más grandes al saber que pueden protegerlos?
+4. En Evidencia pueden probar la carta de José Balta con y sin firma. Para comparar los escenarios generales, pulsen «Solo prevención» y luego «Aporte del proveedor». Miren cómo cambia el mercado elegido cuando una empresa ofrece S/ 1 100 para una barrera de S/ 1 400. Después prueben «Más compras»: ¿qué pasa si los comerciantes hacen pedidos más grandes al saber que pueden protegerlos?
 
 La prueba es gratis dentro de la cuota personal de GitHub Free: 120 horas-núcleo y 15 GB-mes de almacenamiento al mes. Con dos núcleos, el saldo completo equivale a 60 horas de uso. AL TERMINAR, apaguen su computadora aquí:
 https://github.com/codespaces

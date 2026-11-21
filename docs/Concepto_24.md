@@ -2,7 +2,7 @@
 
 **RIE-01 · Microfinanzas resilientes al clima**
 
-**Abrir la demo privada** · [https://codespaces.new/Arturo-GA/vigia-viru/tree/prevencion-mercados?quickstart=1](https://codespaces.new/Arturo-GA/vigia-viru/tree/prevencion-mercados?quickstart=1)
+**Abrir la demo privada** · [https://codespaces.new/Arturo-GA/vigia-viru/tree/comite-preventivo?quickstart=1](https://codespaces.new/Arturo-GA/vigia-viru/tree/comite-preventivo?quickstart=1)
 
 **Guía ilustrada en PDF** · [https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Guia_Vigia_Viru.pdf](https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Guia_Vigia_Viru.pdf)
 
