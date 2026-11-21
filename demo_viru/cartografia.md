@@ -1,40 +1,43 @@
-# Mapa del corredor de Virú y Chao
+# Mapa de los mercados de Virú y Chiclayo
 
-El fondo de la demo contiene una copia local de calles, carreteras, cursos de agua, áreas urbanizadas y campos agrícolas. Funciona sin consultas externas. Los puntos que representan negocios afiliados son simulados. El fondo sirve para reconocer el entorno. Confirmar que un puesto se inundaría requiere datos de amenaza y una verificación local.
+La vista inicial reúne dos recuadros independientes, uno por ciudad. Cada recuadro tiene su propia escala en metros. En una pantalla angosta se muestran uno debajo del otro. Tocar el punto naranja o su nombre acerca el mercado. En esa vista, cada punto verde abre la ficha de un negocio simulado. El control de la cabecera permite volver a la comparación.
 
-## Qué representa cada punto de mercado
+El banco compararía fondos preventivos entre dos territorios. La cercanía entre el Modelo de Chiclayo y José Balta, unos 790 m en línea recta, permite estudiar si podrían compartir transporte o espacio. Esa posibilidad requiere confirmar accesos y capacidad en campo. Los colores del suelo, las vías y los edificios provienen de cartografía de referencia. Estimar el riesgo de inundación requiere información hidráulica específica.
 
-Las coordenadas señalan el entorno del mercado, en grados decimales WGS84. Una visita debe confirmar el ingreso, la cota del puesto y el acceso al depósito. Las cifras de puestos corresponden al censo de 2016. Un mismo comerciante puede ocupar varios puestos. La afiliación a Caja Trujillo y la participación en una intervención se medirían por separado. [Directorio Nacional de Mercados de Abastos del INEI, p. 103 del PDF](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1447/libro.pdf#page=103)
+## Qué representan los tres mercados
 
-| Mercado | Referencia del INEI | Latitud | Longitud | Puestos en funcionamiento / fijos en 2016 | Comprobación del punto |
-|---|---|---:|---:|---:|---|
-| Luis Alberto Sánchez | Av. 3 de Diciembre s/n, Virú | −8.423611 | −78.779287 | 107 / 107 | El registro histórico lo sitúa frente al puente. En OSM un polígono rotulado «Mercado de Puente Virú» está a unos 30 m del punto. [Polígono](https://www.openstreetmap.org/way/1427223696) |
-| Modelo de Virú | Av. Miguel Grau 295, Virú | −8.413970 | −78.753465 | 130 / 130 | El polígono «Mercado Modelo» de OSM se encuentra a unos 40 m del punto histórico. [Polígono](https://www.openstreetmap.org/way/1544082657) |
-| Central de Chao | Av. César Vallejo s/n, Chao | −8.540577 | −78.677622 | 180 / 193 | El punto de OSM lleva el nombre «Mercado Central de Chao». [Nodo](https://www.openstreetmap.org/node/4384058301) |
+| ID | Mercado y dirección censada | Latitud | Longitud | Puestos operativos / fijos en 2016 | Clientes simulados |
+|---|---|---:|---:|---:|---:|
+| las | Luis Alberto Sánchez, Av. 3 de Diciembre s/n, Virú | −8.423611 | −78.779287 | 107 / 107 | 15 |
+| modelo | Modelo de Chiclayo, calle Arica s/n, Chiclayo | −6.765947 | −79.839083 | 910 / 910 | 8 |
+| balta | Mercado de Abastos José Balta, Av. Nicolás de Piérola s/n, Chiclayo | −6.763977 | −79.832181 | 524 / 524 | 7 |
 
-Los dos pines de Virú reproducen las coordenadas de los registros 1943 y 1942 en la copia consultable del listado. El MINSA publicó el padrón de la Meta 6 basado en el CENAMA. [Copia del listado con coordenadas](https://es.scribd.com/document/475755276/Listado-3-xlsx) · [Publicación oficial del MINSA](https://www.gob.pe/institucion/minsa/informes-publicaciones/1517673-lista-de-mercados-cenama-y-municipalidades-de-la-meta-6-del-programa-de-incentivos-a-la-mejora-de-la-gestion-municipal-2021)
+El INEI registró puestos en 2016. Un comerciante puede ocupar varios y la ocupación puede haber cambiado. La cartera de 30 clientes es un escenario creado para la demostración. Sus coordenadas se generan alrededor del mercado y se mantienen separadas de los conteos censales. [INEI, Virú, p. 103](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1447/libro.pdf#page=103) · [INEI, Chiclayo, p. 107](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1447/libro.pdf#page=107)
 
-## Datos y atribución
+Los pines de Chiclayo corresponden al centro geométrico de los polígonos de cada mercado en OpenStreetMap. José Balta está en Nicolás de Piérola y el Modelo colinda con Arica. Las fichas de OSM permiten comprobar el nombre y el contorno de cada uno. [Modelo de Chiclayo](https://www.openstreetmap.org/way/201959200) · [Mercado de Abastos José Balta](https://www.openstreetmap.org/way/518138554) · [Municipalidad Provincial de Chiclayo, acceso del Mercado Modelo por Arica](https://www.gob.pe/institucion/munichiclayo/noticias/876587-cambian-sentido-de-via-en-calle-arica-cuadra-6)
 
-El archivo `dist/cartografia.js` conserva el orden longitud, latitud de GeoJSON. La ventana cubre desde −78.85 hasta −78.62 de longitud y desde −8.57 hasta −8.37 de latitud. La extracción usa 30 teselas del nivel 13 de OpenFreeMap, edición `20261115_080022_pt`, consultada el 21 de noviembre de 2026. Cada camino corresponde al detalle disponible en esa edición. [Servicio vectorial](https://tiles.openfreemap.org/planet) · [Esquema de capas OpenMapTiles](https://openmaptiles.org/schema/)
+El pin de Luis Alberto Sánchez usa las coordenadas del registro histórico 1943, frente al puente. El centro del polígono cartografiado como «Mercado de Puente Virú» está aproximadamente a 30 m de ese punto. Una visita sirve para ubicar el acceso útil para el traslado de mercadería. [Listado de mercados con coordenadas](https://es.scribd.com/document/475755276/Listado-3-xlsx) · [Polígono cartográfico](https://www.openstreetmap.org/way/1427223696)
 
-| Valor de `properties.kind` | Geometría | Contenido |
-|---|---|---|
-| `road` | LineString | Carreteras y vías principales, con su clase en `properties.class` |
-| `street` | LineString | Calles locales, vías de servicio y caminos |
-| `water` | LineString o Polygon | Ríos, canales, acequias y superficies de agua. El atributo `name` figura cuando aparece en la fuente |
-| `field` | Polygon | Áreas cartografiadas como agrícolas |
-| `town` | Polygon | Uso residencial, industrial y comercial |
+## Cartografía y atribución
 
-En toda vista del mapa se debe mantener visible la atribución **© OpenStreetMap contributors · OpenFreeMap · © OpenMapTiles**. Los datos de OpenStreetMap y el extracto vectorial derivado se distribuyen bajo ODbL 1.0. OpenFreeMap distribuye las teselas con el esquema OpenMapTiles. [Créditos y licencia de OpenStreetMap](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) · [Ejemplo de atribución de OpenFreeMap](https://openfreemap.org/quick_start/)
+El archivo `dist/cartografia.js` conserva geometrías locales en longitud y latitud WGS84. Cada geometría identifica el recuadro en `properties.region`. Los dos recortes de teselas vectoriales OpenFreeMap corresponden a la edición `20261115_080022_pt` y el nivel 13. Se consultaron el 21 de noviembre de 2026. También se descargaron de OpenStreetMap las tres huellas de mercado. El identificador y la versión de cada polígono figuran en `properties.way` y `properties.version`. [Servicio de teselas](https://tiles.openfreemap.org/planet) · [Capas de OpenMapTiles](https://openmaptiles.org/schema/)
 
-## Cómo reproducir la extracción
+| Región | Oeste | Sur | Este | Norte |
+|---|---:|---:|---:|---:|
+| viru | −78.797 | −8.438 | −78.761 | −8.410 |
+| chiclayo | −79.853 | −6.778 | −79.818 | −6.752 |
 
-El navegador lee el archivo incluido directamente. Para regenerarlo, desde la raíz del repositorio y en un entorno Python con acceso a Internet, ejecutar lo siguiente.
+El atributo `properties.kind` distingue `road` (vía principal), `street` (calle o camino), `water` (agua o cauce), `field` (zona agrícola), `town` (área urbanizada) y `market` (huella de mercado). La escala gráfica se calcula para el recuadro visible.
+
+La atribución visible del mapa es **© OpenStreetMap contributors · OpenFreeMap · © OpenMapTiles**. Los datos de OpenStreetMap y el extracto vectorial derivado se distribuyen bajo ODbL 1.0. [Créditos de OpenStreetMap](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) · [Atribución de OpenFreeMap](https://openfreemap.org/quick_start/)
+
+## Reproducir la extracción
+
+La aplicación abre el archivo local sin solicitar mapas a terceros. Para regenerar los datos cartográficos desde la raíz del repositorio, usar Python y una conexión a Internet.
 
 ```sh
 python -m pip install mapbox-vector-tile==2.2.0 shapely==2.2.0
-python demo_viru/preparar_cartografia.py
+python demo_viru/preparar_cartografia.py --cache RUTA_TEMPORAL
 ```
 
-El script recorta cada tesela y luego toda la ventana, une segmentos contiguos de la misma clase, simplifica su trazado y conserva cinco decimales. La opción `--cache RUTA` permite guardar los originales para repetir el proceso sin conexión. La fecha del juego de teselas queda fijada en el script. Las magnitudes de pérdida y la exposición de cada mercado se calculan en el escenario financiero de la demo.
+El script recorta las teselas y las áreas de estudio, une segmentos de la misma clase y simplifica la geometría. Conserva cinco decimales para el dibujo. La carpeta de caché conserva los originales para repetir la extracción sin conexión. Al regenerar sin caché se descarga la versión entonces vigente de cada contorno de mercado.

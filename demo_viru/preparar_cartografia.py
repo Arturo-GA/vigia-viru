@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 from urllib.request import Request, urlopen
+from xml.etree import ElementTree
 
 import mapbox_vector_tile
 from shapely import make_valid, set_precision, union_all
@@ -15,7 +16,15 @@ from shapely.ops import linemerge, transform
 
 
 ROOT = Path(__file__).resolve().parent
-BBOX = (-78.85, -8.57, -78.62, -8.37)
+WINDOWS = {
+    "viru": (-78.797, -8.438, -78.761, -8.410),
+    "chiclayo": (-79.853, -6.778, -79.818, -6.752),
+}
+MARKETS = {
+    "las": ("viru", 1427223696),
+    "modelo": ("chiclayo", 201959200),
+    "balta": ("chiclayo", 518138554),
+}
 VERSION = "20261115_080022_pt"
 ZOOM = 13
 TILES = 2 ** ZOOM
@@ -75,11 +84,11 @@ def quantize(value):
     return round(value, 5)
 
 
-def build(cache):
-    west, south, east, north = BBOX
+def build_window(region, bounds, cache):
+    west, south, east, north = bounds
     x0, y0 = tile(west, north)
     x1, y1 = tile(east, south)
-    clip = box(*BBOX)
+    clip = box(*bounds)
     groups = defaultdict(list)
     tile_ids = [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -118,14 +127,44 @@ def build(cache):
                 continue
             if wanted == "LineString" and len(set(map(tuple, coords))) < 2:
                 continue
-            props = {"kind": kind, "class": category}
+            props = {"kind": kind, "class": category, "region": region}
             if name:
                 props["name"] = name
             features.append({"type": "Feature", "properties": props,
                              "geometry": {"type": wanted, "coordinates": coords}})
-    if not {"road", "street", "water", "town"} <= {f["properties"]["kind"] for f in features}:
+    if not {"road", "street"} <= {f["properties"]["kind"] for f in features}:
         raise ValueError("Faltan capas necesarias en el recorte descargado.")
-    return {"type": "FeatureCollection", "bbox": BBOX, "tileVersion": VERSION,
+    return features
+
+
+def market_area(market, region, way_id, cache):
+    cached = cache / f"market-{way_id}.osm" if cache else None
+    if cached and cached.exists():
+        data = cached.read_bytes()
+    else:
+        url = f"https://api.openstreetmap.org/api/0.6/way/{way_id}/full"
+        with urlopen(Request(url, headers={"User-Agent": AGENT}), timeout=25) as response:
+            data = response.read()
+        if cached:
+            cached.write_bytes(data)
+    root = ElementTree.fromstring(data)
+    way = root.find("way")
+    nodes = {n.get("id"): [float(n.get("lon")), float(n.get("lat"))] for n in root.findall("node")}
+    ring = [nodes[n.get("ref")] for n in way.findall("nd")]
+    if ring[0] != ring[-1]:
+        raise ValueError(f"El área del mercado {market} debe estar cerrada.")
+    return {"type": "Feature", "properties": {"kind": "market", "region": region, "market": market,
+            "way": way_id, "version": int(way.get("version"))},
+            "geometry": {"type": "Polygon", "coordinates": [quantize(ring)]}}
+
+
+def build(cache):
+    features = []
+    for region, bounds in WINDOWS.items():
+        features.extend(build_window(region, bounds, cache))
+    for market, (region, way_id) in MARKETS.items():
+        features.append(market_area(market, region, way_id, cache))
+    return {"type": "FeatureCollection", "windows": WINDOWS, "tileVersion": VERSION,
             "attribution": "© OpenStreetMap contributors · OpenFreeMap · © OpenMapTiles",
             "features": features}
 

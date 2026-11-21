@@ -1,77 +1,138 @@
 (() => {
   'use strict';
-  const {mercados,modelo}=window.VIGIA_DATA;
-  const {evaluar,planificar}=window.VIGIA_MOTOR;
+  const {modelo}=window.VIGIA_DATA;
+  const {evaluar,planificar,escenarios,horas}=window.VIGIA_MOTOR;
+  let mercados=structuredClone(window.VIGIA_DATA.mercados);
   const $=id=>document.getElementById(id);
-  const num=(n,d=0)=>new Intl.NumberFormat('es-PE',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
-  const sol=(n,d=0)=>(n<-.001?'−':'')+'S/ '+num(Math.abs(n),d);
-  const pct=n=>num(n*100,1)+' %';
-  const tiempo={almacen:12,estantes:6,barrera:24};
-  const texto={almacen:'Trasladar lotes vulnerables antes del cierre a un depósito seguro con custodia y transporte acordados.',estantes:'Elevar mercadería sensible y verificar la capacidad de carga y la altura útil en cada puesto.',barrera:'Instalar una protección desmontable en un acceso apto, con revisión técnica y autorización del administrador.'};
-  const altFoto={almacen:'Cajas de mercadería resguardadas en un depósito',estantes:'Mercadería distribuida en estantes elevados',barrera:'Barrera desmontable en el acceso a un mercado'};
-  const state={id:'las',medida:'almacen',cerca:false,cliente:null,q:{},presupuesto:1200,horas:48};
-  const costosIniciales=mercados.map(m=>m.medidas.map(a=>a.costo));
-  const inicialQ=()=>Object.fromEntries(mercados.map(m=>[m.id,m.q]));
-  state.q=inicialQ();
-  const opt=(id,name)=>{const e=document.createElement('option');e.value=id;e.textContent=name;return e};
-  mercados.forEach(m=>$('market').append(opt(m.id,m.nombre)));
-  function calcularPlan(){
-    const posibles=mercados.map(m=>({...m,medidas:m.medidas.filter(a=>tiempo[a.id]<=state.horas)}));
-    return planificar(posibles,state.q,state.presupuesto,modelo);
-  }
-  function seleccionar(id,acercar=false,medida=null){
-    const m=mercados.find(x=>x.id===id);
-    const plan=calcularPlan().lista.find(p=>p.mercado===id);
-    const orden=[...m.medidas].sort((a,b)=>evaluar(m,b,state.q[id],modelo).neto-evaluar(m,a,state.q[id],modelo).neto);
-    state.id=id;state.medida=medida||plan?.medida||orden[0].id;state.cerca=acercar;state.cliente=null;render();
-  }
+  const format=new Intl.NumberFormat('es-PE',{maximumFractionDigits:2});
+  const n=x=>format.format(Math.abs(x)<.000001?0:x);
+  const sol=x=>'S/ '+n(x);
+  const pct=x=>n(100*x)+' %';
+  const principal={las:'almacen',modelo:'estantes',balta:'barrera'};
+  const actividad={
+    almacen:'Reservar transporte, capacidad y custodia para mover los lotes antes de que se interrumpa el acceso.',
+    estantes:'Elevar inventario vulnerable en los puestos. Confirmar altura de protección, carga y plazo de instalación.',
+    barrera:'Proteger un acceso compartido con una barrera desmontable. Verificar drenaje, evacuación y permiso técnico.'
+  };
+  const altFoto={almacen:'Mercadería en un almacén compartido',estantes:'Mercadería en estantes elevados',barrera:'Barrera desmontable en un acceso'};
+  const hipotesis={
+    base:'Solo cuenta la pérdida crediticia que se evitaría.',
+    compras:'Las compras adicionales pueden generar margen de crédito.',
+    proveedor:'El proveedor cubre parte del precio de la medida.',
+    ambos:'Se consideran tanto las compras como el aporte al costo.'
+  };
+  const campos={compras:'compras',financiado:'financiado',meses:'meses',margen:'margen',aporte:'aporte',inversion:'inversion',quote:'costo'};
+  const pop=id=>mercados.find(m=>m.id===id);
+  const med=(m,id)=>m.medidas.find(a=>a.id===id);
+  const inicial=()=>({id:'las',medida:'almacen',caso:'base',cerca:false,cliente:null,presupuesto:1200,plazo:48,sedes:10,fijo:12000,q:Object.fromEntries(mercados.map(m=>[m.id,m.q]))});
+  let estado=inicial();
   let vistaDibujada='';
-  function mapa(){
-    const m=mercados.find(x=>x.id===state.id);
-    const vista=[state.id,state.cerca,state.cliente].join('/');
-    if(vista===vistaDibujada)return;
-    vistaDibujada=vista;
-    window.VIGIA_RENDER_MAP(mercados,state.id,state.cerca,state.cliente,seleccionar,id=>{state.cliente=id;mapa()});
-    $('zoom').textContent=state.cerca?'Ver corredor':'Acercar mercado';
-    const b=m.clientes.find(x=>x.id===state.cliente);
-    $('mapinfo').textContent=b?b.id+' · '+b.giro+' · Saldo ficticio '+sol(b.saldo):m.clientes.length+' clientes simulados · '+sol(m.saldo)+' de saldo expuesto. '+(state.cerca?'Elige un punto verde para ver el negocio.':'Acerca un mercado para explorar sus negocios.');
+  const planes={};
+  const option=(value,name)=>new Option(name,value);
+  for(const m of mercados)$('market').add(option(m.id,m.nombre+' · '+m.sector));
+  for(const [id,caso] of Object.entries(escenarios)){
+    const b=document.createElement('button');
+    b.type='button';b.dataset.case=id;
+    b.innerHTML='<strong>'+caso.nombre+'</strong><span class="winner"></span><span class="amount"></span>';
+    b.addEventListener('click',()=>{estado.caso=id;const first=planes[id].lista[0];if(first)enfocar(first.mercado,first.medida);render()});
+    $('cases').append(b);
   }
-  function render(){
-    const plan=calcularPlan(),m=mercados.find(x=>x.id===state.id),a=m.medidas.find(x=>x.id===state.medida),q=state.q[m.id],e=evaluar(m,a,q,modelo);
-    const elegido=(mid,aid)=>plan.lista.some(p=>p.mercado===mid&&p.medida===aid);
-    const nombres=plan.lista.map(p=>{const mercado=mercados.find(x=>x.id===p.mercado);return '<button class="planlink" data-market="'+p.mercado+'" data-measure="'+p.medida+'">'+mercado.nombre+' · '+mercado.medidas.find(x=>x.id===p.medida).nombre+'</button>'});
-    const alcance=plan.lista.reduce((n,p)=>n+mercados.find(x=>x.id===p.mercado).comerciantes,0);
-    $('plan').innerHTML='<strong>'+(nombres.length?nombres.join(' / '):'Reservar presupuesto')+'</strong>'+sol(plan.costo)+' asignados · '+sol(plan.neto,2)+' de ahorro neto esperado · '+alcance+' comerciantes en el plan';
-    $('market').value=m.id;$('measure').replaceChildren(...m.medidas.map(x=>opt(x.id,x.nombre)));$('measure').value=a.id;
-    $('prob').value=Math.round(100*q);$('probOut').textContent=num(100*q)+' %';
-    $('recMarket').textContent=m.nombre;$('recName').textContent=a.nombre;$('recCopy').textContent=texto[a.id];$('recCost').textContent=sol(a.costo);$('recTime').textContent=tiempo[a.id]+' horas';
-    if(document.activeElement!==$('quote'))$('quote').value=a.costo;
-    $('recStatus').textContent=elegido(m.id,a.id)?'Incluida en el plan del comité':tiempo[a.id]>state.horas?'Supera el plazo disponible':a.costo>state.presupuesto?'Supera el presupuesto disponible':'Alternativa fuera del plan recomendado';
-    $('photo').src=window.VIGIA_IMAGES?.[a.id]||'media/'+a.id+'.jpg';$('photo').alt=altFoto[a.id];
-    const metric=(label,monto,desc,cls='')=>'<div class="metric '+cls+'"><small>'+label+'</small><b>'+sol(monto)+'</b><span>'+desc+'</span></div>';
-    $('results').innerHTML='<div class="metrics">'+metric('Caja sin prevención',e.sin,'Pérdida crediticia esperada a 12 meses')+metric('Caja con prevención',e.total,sol(e.con)+' de riesgo + '+sol(a.costo)+' de gasto')+metric(e.neto<0?'Sobrecosto esperado':'Ahorro neto esperado',Math.abs(e.neto),e.neto<0?'La medida aumenta el costo total de la Caja.':'Después de pagar la medida.','gain')+'</div><p class="community"><b>Comerciantes.</b> Pérdida esperada de inventario a costo: '+sol(e.stockSin)+' sin medida y '+sol(e.stockCon)+' con medida. Diferencia: <b>'+sol(e.stockSin-e.stockCon)+'</b> entre '+m.comerciantes+' participantes simulados.</p>';
-    $('math').innerHTML='<p>Saldo expuesto '+sol(m.saldo)+' × fracción irrecuperable '+pct(m.lgd)+' × probabilidad media de impago a 12 meses. El escenario pondera una semana sin impacto ('+pct(1-q)+') y una con impacto ('+pct(q)+'). La probabilidad base de impago es '+pct(m.pd)+'. Si ocurre el impacto, el modelo estima '+pct(e.pdSin)+' sin medida y '+pct(e.pdCon)+' con medida.</p><p>Si ocurre el impacto, se supone que el daño al inventario baja de '+pct(m.merma)+' a '+pct(a.merma)+' y el cierre de '+num(m.dias,1)+' a '+num(a.dias,1)+' días. Ahorro bruto esperado para la Caja: '+sol(e.bruto,2)+'. Para cubrir '+sol(a.costo)+' la probabilidad local debe llegar a '+(e.umbral===null?'un umbral indeterminado':pct(e.umbral))+'.</p>'+(m.id==='las'&&a.id==='almacen'?'<p>Desglose del precio inicial de referencia: S/ 500 en viajes agrupados, S/ 400 en depósito y custodia durante siete días y S/ 300 en operación. Falta cotizarlo localmente.</p>':'');
+  function enfocar(id,medida=principal[id]){
+    estado.id=id;estado.medida=medida;estado.cliente=null;
+  }
+  function verMapa(){
+    const m=pop(estado.id),key=[m.id,estado.cerca,estado.cliente].join('/');
+    if(vistaDibujada===key)return;
+    vistaDibujada=key;
+    window.VIGIA_RENDER_MAP(mercados,m.id,estado.cerca,estado.cliente,(id,cerca=true)=>{enfocar(id);estado.cerca=cerca;render()},id=>{estado.cliente=id;verMapa()});
+    $('zoom').textContent=estado.cerca?'Ver ambos territorios':'Acercar mercado';
+    const cliente=m.clientes.find(b=>b.id===estado.cliente);
+    $('mapinfo').textContent=cliente?cliente.id+' · '+cliente.giro+' · Saldo ficticio '+sol(cliente.saldo):m.puestos+' puestos censados en 2016 · '+m.clientes.length+' clientes ficticios · '+sol(m.saldo)+' de saldo simulado.';
+  }
+  function actualizarPlanes(){
+    for(const b of $('cases').children){
+      const id=b.dataset.case;
+      const plan=planificar(mercados,estado.q,estado.presupuesto,modelo,escenarios[id],estado.plazo);
+      planes[id]=plan;
+      b.setAttribute('aria-pressed',String(id===estado.caso));
+      b.querySelector('.winner').textContent=plan.lista.map(p=>pop(p.mercado).nombre).join(' + ')||'Reservar presupuesto';
+      b.querySelector('.amount').textContent=sol(plan.neto)+' netos';
+    }
+    const plan=planes[estado.caso];
+    const botones=plan.lista.map(p=>'<button class="planlink" data-market="'+p.mercado+'" data-measure="'+p.medida+'">'+pop(p.mercado).nombre+' · '+med(pop(p.mercado),p.medida).nombre+'</button>');
+    const personas=plan.lista.reduce((s,p)=>s+pop(p.mercado).comerciantes,0);
+    $('plan').innerHTML='<small>Plan recomendado · '+escenarios[estado.caso].nombre+'</small><strong>'+(botones.join(' + ')||'Reservar presupuesto')+'</strong>'+sol(plan.costo)+' a cargo de la Caja · '+sol(plan.neto)+' netos · '+personas+' participantes simulados';
+    return plan;
+  }
+  function importe(id,value){if(document.activeElement!==$(id))$(id).value=value}
+  function ficha(m,a,e,plan){
+    const elegida=plan.lista.some(p=>p.mercado===m.id&&p.medida===a.id);
+    $('market').value=m.id;
+    if($('measure').dataset.market!==m.id){
+      $('measure').replaceChildren(...m.medidas.map(x=>option(x.id,x.nombre)));$('measure').dataset.market=m.id;
+    }
+    $('measure').value=a.id;
+    $('recMarket').textContent=m.sector+' / '+m.nombre;
+    $('detailMarket').textContent=m.nombre+' / '+escenarios[estado.caso].nombre;
+    $('recName').textContent=a.nombre;$('recCopy').textContent=actividad[a.id];
+    $('recCost').textContent=sol(a.costo);$('recBank').textContent=sol(e.costo);$('recTime').textContent=horas[a.id]+' horas';
+    $('recStatus').textContent=elegida?'Incluida en el plan actual':horas[a.id]>estado.plazo?'Supera el plazo disponible':e.costo>estado.presupuesto?'Supera el presupuesto de la Caja':'Alternativa fuera del plan actual';
+    if($('photo').dataset.id!==a.id){$('photo').src=window.VIGIA_IMAGES?.[a.id]||'media/'+a.id+'.jpg';$('photo').alt=altFoto[a.id];$('photo').dataset.id=a.id}
+    for(const [id,key] of Object.entries(campos))importe(id,a[key]);
+    $('prob').value=Math.round(estado.q[m.id]*100);$('probOut').textContent=pct(estado.q[m.id]);
+    $('editHint').textContent='Editas '+a.nombre+' en '+m.nombre+'. Las cuatro tarjetas se recalculan. '+hipotesis[estado.caso];
+  }
+  function cuentas(m,a,e){
+    const metric=(label,value,note,cls='')=>'<div class="metric '+cls+'"><small>'+label+'</small><b>'+sol(value)+'</b><span>'+note+'</span></div>';
+    $('results').innerHTML='<div class="metrics">'+metric('Pérdida crediticia evitada',e.bruto,sol(e.sin)+' sin medida y '+sol(e.con)+' con medida.')+metric('Margen del crédito nuevo',e.margen,sol(e.saldoNuevo)+' de saldo adicional promedio a 12 meses.')+metric('Beneficio neto de la Caja',e.neto,'Pérdida evitada + margen nuevo − '+sol(e.costo)+' que paga la Caja.','gain')+'</div>'+
+      '<p class="community"><b>Comerciantes.</b> '+sol(e.stockSin-e.stockCon)+' de merma esperada evitada entre '+m.comerciantes+' participantes. Compras adicionales bajo este escenario: '+sol(e.compras)+'.</p>'+
+      '<p class="community"><b>Proveedor.</b> '+sol(e.aporte)+' aplicados al precio y '+sol(e.inversion)+' de inversión externa adicional. Esta última se informa por separado.</p>';
+    const q=estado.q[m.id];
+    const umbral=e.umbral===null?'no se puede calcular con esta eficacia':e.umbral>1?'no se alcanza ni al 100 %':pct(e.umbral);
+    $('math').innerHTML='<p>Saldo expuesto '+sol(m.saldo)+' × fracción irrecuperable '+pct(m.lgd)+' × probabilidad media de impago. Con '+pct(q)+' de riesgo local, se ponderan el impago base ('+pct(m.pd)+') y el impago si hay inundación ('+pct(e.pdSin)+' sin medida, '+pct(e.pdCon)+' con medida).</p>'+
+      '<p>Sin prevención la Caja perdería '+sol(e.sin)+'. Con prevención: '+sol(e.con)+' de pérdida crediticia + '+sol(e.costo)+' de gasto propio = '+sol(e.total)+' antes de ingresos nuevos. El margen adicional sería '+sol(e.margen)+'.</p>'+
+      '<p>Compras adicionales activas '+sol(e.compras)+' × '+n(a.financiado)+' % financiado × '+n(a.meses)+'/12 meses × '+n(a.margen)+' % de margen anual = '+sol(e.margen)+'. El aporte al precio se descuenta una sola vez. Manteniendo estos supuestos, el umbral de probabilidad para cubrir la medida es '+umbral+'.</p>';
+  }
+  function tabla(plan){
     const rows=[];
-    for(const mercado of mercados){
-      const sorted=mercado.medidas.map(med=>[med,evaluar(mercado,med,state.q[mercado.id],modelo)]).sort((l,r)=>r[1].neto-l[1].neto);
-      for(const [med,val] of sorted){const active=elegido(mercado.id,med.id);rows.push('<tr class="'+(active?'chosen':'')+'"><td><button class="rowbtn" data-market="'+mercado.id+'" data-measure="'+med.id+'">'+med.nombre+'</button><small>'+mercado.nombre+'</small></td><td>'+tiempo[med.id]+' h</td><td>'+sol(med.costo)+'</td><td>'+sol(val.neto,2)+'</td><td>'+(active?'Elegida':tiempo[med.id]>state.horas?'Fuera de plazo':med.costo>state.presupuesto?'Excede fondos':'—')+'</td></tr>')}
+    for(const m of mercados){
+      const sorted=m.medidas.map(a=>({a,e:evaluar(m,a,estado.q[m.id],modelo,escenarios[estado.caso])})).sort((l,r)=>r.e.neto-l.e.neto);
+      for(const {a,e} of sorted){
+        const elegida=plan.lista.some(p=>p.mercado===m.id&&p.medida===a.id);
+        const status=elegida?'Elegida':horas[a.id]>estado.plazo?'Fuera de plazo':e.costo>estado.presupuesto?'Excede fondos':'—';
+        rows.push('<tr class="'+(elegida?'chosen':'')+'"><td><button class="rowbtn" data-market="'+m.id+'" data-measure="'+a.id+'">'+a.nombre+'</button><small>'+m.nombre+'</small></td>'+[e.bruto,e.margen,e.aporte,e.costo,e.neto].map(v=>'<td>'+sol(v)+'</td>').join('')+'<td>'+status+'</td></tr>');
+      }
     }
     $('alternatives').innerHTML=rows.join('');
-    $('modeltext').textContent='Una regresión estima el incremento de la probabilidad de impago a partir del daño al stock y los días de cierre. Se ajustó con '+num(modelo.nTrain)+' cohortes ficticias y se probó en otras '+num(modelo.nTest)+'. Error absoluto medio: '+num(modelo.mae,2)+' puntos porcentuales, frente a '+num(modelo.maeBase,2)+' usando el promedio. Esa prueba verifica el mecanismo en datos simulados. La eficacia de cada medida y la probabilidad de inundación se introducen como supuestos. Un optimizador independiente compara planes bajo presupuesto y plazo, con una medida como máximo por mercado. El comité autoriza después de verificar factibilidad y precio.';
-    $('mapSource').textContent=window.VIGIA_MAP?.attribution||'Cartografía referencial del corredor de Virú. Consulta los créditos cartográficos en el repositorio.';
-    mapa();
   }
-  $('market').onchange=e=>seleccionar(e.target.value,true);
-  $('measure').onchange=e=>{state.medida=e.target.value;render()};
-  $('zoom').onclick=()=>{state.cerca=!state.cerca;state.cliente=null;mapa()};
-  $('budget').oninput=e=>{state.presupuesto=Math.min(50000,Math.max(0,Math.floor(Number(e.target.value)||0)));render()};
-  $('budget').onchange=e=>{e.target.value=state.presupuesto};
-  $('hours').onchange=e=>{state.horas=Number(e.target.value);render()};
-  $('prob').oninput=e=>{state.q[state.id]=Number(e.target.value)/100;render()};
-  $('alternatives').onclick=e=>{const b=e.target.closest('[data-measure]');if(b){seleccionar(b.dataset.market,state.cerca,b.dataset.measure);$('detalle').scrollIntoView()}};
-  $('plan').onclick=e=>{const b=e.target.closest('[data-measure]');if(b)seleccionar(b.dataset.market,true,b.dataset.measure)};
-  $('quote').oninput=e=>{const m=mercados.find(x=>x.id===state.id);m.medidas.find(x=>x.id===state.medida).costo=Math.min(100000,Math.max(0,Math.round(Number(e.target.value)||0)));render()};
-  $('quote').onchange=e=>{const m=mercados.find(x=>x.id===state.id);e.target.value=m.medidas.find(x=>x.id===state.medida).costo};
-  $('reset').onclick=()=>{mercados.forEach((m,i)=>m.medidas.forEach((a,j)=>{a.costo=costosIniciales[i][j]}));Object.assign(state,{presupuesto:1200,horas:48,q:inicialQ()});$('budget').value=1200;$('hours').value=48;seleccionar('las')};
+  function escala(m,a,e){
+    $('scaleContext').textContent='Si se replicara '+a.nombre.toLowerCase()+' de '+m.nombre+' en sedes idénticas, con el escenario «'+escenarios[estado.caso].nombre+'». El costo común se paga una sola vez. Esta proyección se calcula aparte del presupuesto de la selección.';
+    const neto=estado.sedes*e.neto-estado.fijo;
+    const costo=estado.sedes*e.costo+estado.fijo;
+    $('scaleOut').innerHTML='La Caja necesitaría <b>'+sol(costo)+'</b> para la campaña. Pérdidas crediticias evitadas: '+sol(estado.sedes*e.bruto)+'. Margen nuevo: '+sol(estado.sedes*e.margen)+'. <b>'+(neto<-1e-7?'Faltarían '+sol(-neto)+' para cubrirla.':'Resultado neto: '+sol(neto)+'.')+'</b>';
+  }
+  function render(){
+    const plan=actualizarPlanes(),m=pop(estado.id),a=med(m,estado.medida);
+    const e=evaluar(m,a,estado.q[m.id],modelo,escenarios[estado.caso]);
+    ficha(m,a,e,plan);cuentas(m,a,e);tabla(plan);escala(m,a,e);verMapa();
+  }
+  function numeric(id,set){
+    const el=$(id);
+    const valor=()=>Math.max(Number(el.min),Math.min(Number(el.max),Number(el.value)||0));
+    el.addEventListener('input',()=>{set(el.step==='1'?Math.floor(valor()):valor());render()});
+    el.addEventListener('change',()=>{el.value=el.step==='1'?Math.floor(valor()):valor()});
+  }
+  for(const [id,key] of Object.entries(campos))numeric(id,v=>{med(pop(estado.id),estado.medida)[key]=v});
+  numeric('budget',v=>estado.presupuesto=v);numeric('fixed',v=>estado.fijo=v);numeric('sites',v=>estado.sedes=v);
+  $('hours').onchange=e=>{estado.plazo=Number(e.target.value);render()};
+  $('prob').oninput=e=>{estado.q[estado.id]=Number(e.target.value)/100;render()};
+  $('market').onchange=e=>{enfocar(e.target.value);estado.cerca=true;render()};
+  $('measure').onchange=e=>{estado.medida=e.target.value;render()};
+  $('zoom').onclick=()=>{estado.cerca=!estado.cerca;estado.cliente=null;verMapa()};
+  function explorar(ev){const b=ev.target.closest('[data-measure]');if(b){enfocar(b.dataset.market,b.dataset.measure);render();$('detalle').scrollIntoView()}}
+  $('alternatives').onclick=explorar;$('plan').onclick=explorar;
+  $('reset').onclick=()=>{mercados=structuredClone(window.VIGIA_DATA.mercados);estado=inicial();vistaDibujada='';$('budget').value=1200;$('hours').value=48;$('sites').value=10;$('fixed').value=12000;render()};
+  $('modeltext').textContent='Una regresión estima el aumento del impago a partir de la merma de stock y los días de cierre. Se ajustó en '+n(modelo.nTrain)+' cohortes ficticias y se evaluó en otras '+n(modelo.nTest)+'. Error absoluto medio: '+n(modelo.mae)+' puntos de probabilidad, frente a '+n(modelo.maeBase)+' al usar el promedio. Los pedidos y aportes son supuestos del comité. Un optimizador evalúa todas las combinaciones, con una medida como máximo por mercado y ejecución en paralelo. En la fase presencial se contrastaría con priorizar por saldo o por aviso distrital.';
+  $('mapSource').textContent=window.VIGIA_MAP?.attribution||'Cartografía y coordenadas referenciales. Ver los créditos del mapa en el repositorio.';
   render();
 })();

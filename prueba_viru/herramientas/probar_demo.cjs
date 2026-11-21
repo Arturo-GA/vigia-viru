@@ -1,51 +1,71 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require(path.join(process.argv[2], 'playwright'));
-const fs = require('node:fs');
+
 (async () => {
-  const browser = await chromium.launch({executablePath:process.argv[3], headless:true});
+  const browser = await chromium.launch({executablePath:process.argv[3],headless:true});
   try {
-    const page = await browser.newPage({viewport:{width:1440,height:1000}});
+    const page = await browser.newPage({viewport:{width:1440,height:1050}});
     const errors=[];
-    page.on('pageerror',e=>errors.push(e.message));
+    page.on('pageerror',err=>errors.push(err.message));
     const url=process.argv[4] || pathToFileURL(path.resolve('demo_viru/dist/index.html')).href;
     await page.goto(url);
+    const pick=async id=>page.locator('[data-case="'+id+'"]').click();
     const plan=page.locator('#plan');
-    assert.match(await plan.innerText(),/Luis Alberto Sánchez/);
-    assert.match(await plan.innerText(),/150[.,]00/);
-    const cifras=await page.evaluate(()=>{const m=VIGIA_DATA.mercados[0];return VIGIA_MOTOR.evaluar(m,m.medidas[0],.30,VIGIA_DATA.modelo)});
-    for(const [k,v] of Object.entries({sin:6300,con:4950,total:6150,neto:150,stockSin:4500,stockCon:2250}))assert.ok(Math.abs(cifras[k]-v)<1e-5);
-    const counts=await page.evaluate(()=>VIGIA_DATA.mercados.map(m=>[m.clientes.length,m.clientes.reduce((x,b)=>x+b.saldo,0)]));
-    assert.deepEqual(counts,[[15,180000],[6,96000],[9,144000]]);
-    assert.ok(await page.locator('#photo').evaluate(el=>el.complete&&el.naturalWidth>0));
-    assert.equal(await page.locator('#map [role="button"]').count(),3);
-    await page.screenshot({path:'docs/mesa.png'});
+    const active=async(name,beneficio,gasto)=>{
+      const s=await plan.innerText();
+      assert.match(s,name);
+      assert.ok(s.includes(gasto+' a cargo'),s);
+      assert.ok(s.includes(beneficio+' netos'),s);
+    };
+    await active(/Luis Alberto Sánchez/,'S/ 150','S/ 1,200');
+    assert.ok((await page.locator('#scaleOut').innerText()).includes('10,500'));
+    const counts=await page.evaluate(()=>VIGIA_DATA.mercados.map(m=>[m.clientes.length,m.clientes.reduce((v,b)=>v+b.saldo,0),m.puestos]));
+    assert.deepEqual(counts,[[15,180000,107],[8,150000,910],[7,130000,524]]);
+    assert.equal(await page.locator('#map [data-market]').count(),3);
     await page.locator('#zoom').click();
-    assert.equal(await page.locator('#map [role="button"]').count(),16);
-    await page.getByRole('button',{name:'Ver cliente simulado LAS-01',exact:true}).click();
+    assert.equal(await page.locator('#map [data-client]').count(),15);
+    await page.locator('#map [data-client="LAS-01"]').click();
     assert.match(await page.locator('#mapinfo').innerText(),/LAS-01/);
-    await page.locator('#quote').fill('1400');assert.match(await plan.innerText(),/Modelo de Virú/);
     await page.locator('#reset').click();
-    await page.locator('#prob').fill('25');
-    assert.match(await plan.innerText(),/Modelo de Virú/);
-    await page.locator('#reset').click();
-    await page.locator('#budget').fill('1520');
-    assert.match(await plan.innerText(),/Modelo de Virú/);assert.match(await plan.innerText(),/Luis Alberto/);
-    await page.locator('#budget').fill('2520');assert.match(await plan.innerText(),/Central de Chao/i);
-    await page.locator('#hours').selectOption('6');assert.doesNotMatch(await plan.innerText(),/Almacén|Barrera/);
-    await page.locator('#budget').fill('0');assert.match(await plan.innerText(),/Reservar presupuesto/);
-    await page.locator('#alternatives [data-market="chao"][data-measure="barrera"]').click();
-    assert.equal(await page.locator('#recName').innerText(),'Barrera modular');
-    assert.match(await page.locator('#recMarket').innerText(),/Central de Chao/i);
-    await page.locator('#reset').click();
+    await pick('compras');await active(/Modelo de Chiclayo/,'S/ 525','S/ 900');
+    await page.locator('#edit summary').click();
+    await page.locator('#meses').fill('3');await active(/Luis Alberto/,'S/ 150','S/ 1,200');
+    assert.ok((await page.locator('#results').innerText()).includes('S/ 75'));
+    await page.locator('#financiado').fill('0');
+    assert.ok((await page.locator('#results').innerText()).includes('S/ -75'));
+    await page.locator('#reset').click();await pick('proveedor');
+    await active(/José Balta/,'S/ 480','S/ 300');
+    await page.locator('#aporte').fill('0');await page.locator('#inversion').fill('1100');
+    await active(/Luis Alberto/,'S/ 150','S/ 1,200');
+    assert.ok((await page.locator('#results').innerText()).includes('S/ 1,100 de inversión externa'));
+    await page.locator('#aporte').fill('1500');await active(/José Balta/,'S/ 930','S/ 1,200');
+    assert.ok((await page.locator('#results').innerText()).includes('S/ 1,400 aplicados'));
+    await page.locator('#reset').click();await pick('ambos');
+    await active(/Modelo de Chiclayo[\s\S]*José Balta/,'S/ 1,005','S/ 1,200');
+    assert.match(await plan.innerText(),/70 participantes/);
+    await page.locator('#hours').selectOption('6');await active(/Modelo de Chiclayo/,'S/ 525','S/ 900');
+    await page.locator('#budget').fill('0');await active(/Reservar presupuesto/,'S/ 0','S/ 0');
+    await page.locator('#reset').click();await pick('ambos');
+    await page.locator('#edit summary').click();
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+    assert.ok(await page.locator('#photo').evaluate(el=>el.complete&&el.naturalWidth>0));
+    await page.screenshot({path:'docs/mesa.png',animations:'disabled'});
     await page.setViewportSize({width:390,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    await page.locator('#market').selectOption('modelo');assert.equal(await page.locator('#map [role="button"]').count(),7);
-    const file=pathToFileURL(path.resolve('Demo_Viru.html')).href;
-    if(fs.existsSync('Demo_Viru.html')){await page.goto(file);assert.match(await plan.innerText(),/Luis Alberto Sánchez/);
-      assert.ok(await page.locator('#photo').evaluate(el=>el.complete&&el.naturalWidth>0));}
+    await page.locator('#market').selectOption('balta');
+    assert.equal(await page.locator('#map [data-client]').count(),7);
+    await page.locator('#map [data-client="BALTA-01"]').focus();
+    await page.keyboard.press('Enter');
+    assert.match(await page.locator('#mapinfo').innerText(),/BALTA-01/);
+    if(fs.existsSync('Demo_Viru.html')){
+      await page.goto(pathToFileURL(path.resolve('Demo_Viru.html')).href);await pick('ambos');
+      await active(/Modelo de Chiclayo[\s\S]*José Balta/,'S/ 1,005','S/ 1,200');
+      assert.ok(await page.locator('#photo').evaluate(el=>el.complete&&el.naturalWidth>0));
+    }
     assert.deepEqual(errors,[]);
-    console.log('Desktop, mobile, offline HTML, 30 balances, map details, climate threshold, budgets, deadlines and three financial outcomes verified.');
-  } finally {await browser.close();}
-})().catch(e=>{console.error(e);process.exitCode=1});
+    console.log('4 scenarios, market selection, map, third-party investment, caps, short credit, budget, time, scale, desktop/mobile and offline packaging verified.');
+  } finally { await browser.close(); }
+})().catch(error=>{console.error(error);process.exitCode=1});

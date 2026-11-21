@@ -4,7 +4,7 @@ import math
 import random
 from pathlib import Path
 
-from insumos import MEDIDAS, MERCADOS, NOMBRES
+from insumos import EFECTOS, MEDIDAS, MERCADOS, NOMBRES
 
 DIST = Path(__file__).resolve().parent / "dist"
 
@@ -44,9 +44,15 @@ def construir():
             radius = .00018 + .00013*math.sqrt(i+1)
             population.append(dict(id=ident.upper()+"-"+str(i+1).zfill(2), giro=["Abarrotes","Frutas y verduras","Textiles","Artículos del hogar"][i%4],
                                    saldo=amount, lon=round(lon+radius*math.cos(angle),6),lat=round(lat+radius*math.sin(angle),6)))
+        measures = []
+        for key,(cost,remaining,closed) in MEDIDAS[ident].items():
+            orders, contribution, investment = EFECTOS.get((ident,key), (0,0,0))
+            measures.append(dict(id=key, nombre=NOMBRES[key], costo=cost, merma=remaining, dias=closed,
+                                 compras=orders, financiado=50, meses=12, margen=5,
+                                 aporte=contribution, inversion=investment))
         markets.append(dict(id=ident, nombre=name, sector=sector, puestos=historic, lon=lon, lat=lat, comerciantes=people,
                             clientes=population, saldo=balance, stock=stock, q=q, pd=pd, lgd=.50, merma=damage, dias=days,
-                            medidas=[dict(id=k, nombre=NOMBRES[k], costo=c, merma=m, dias=d) for k,(c,m,d) in MEDIDAS[ident].items()]))
+                            medidas=measures))
     return dict(modelo=entrenar(), mercados=markets)
 
 if __name__ == "__main__":
