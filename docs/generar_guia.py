@@ -14,6 +14,8 @@ HERE = Path(__file__).resolve().parent
 MEDIA = HERE.parent / "demo_viru" / "dist" / "media"
 QUICK = "https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1"
 REPO = "https://github.com/Arturo-GA/vigia-viru"
+GUIDE = REPO + "/blob/main/docs/Guia_Vigia_Viru.pdf"
+CONCEPT = REPO + "/blob/main/docs/Concepto_24.md"
 OFF = "https://github.com/codespaces"
 BILL = "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces"
 INEI = "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1447/libro.pdf"
@@ -63,7 +65,7 @@ class Guide:
     def end(self):
         self.rect(X, 790, WIDTH, 1, LIGHT)
         self.txt(X, 804, "CAJATHÓN   /   RIE-01    •    GUÍA DEL EQUIPO", 8, True, MUTED)
-        self.txt(W - 76, 804, f"{self.number:02d}  /  06", 8, True, MUTED)
+        self.txt(W - 76, 804, f"{self.number:02d}  /  08", 8, True, MUTED)
         self.c.showPage()
 
     def sub(self, y, title):
@@ -93,6 +95,23 @@ class Guide:
         if sub:
             return self.para(y+17, sub, size=9.7, leading=14.2, color=MUTED)+11
         return y+23
+
+    def url(self, y, destination):
+        size = min(9.6, 9.6 * WIDTH / max(1, pdfmetrics.stringWidth(destination, "Vigia", 9.6)))
+        self.txt(X, y, destination, size, False, GREEN)
+        self.c.linkURL(destination, (X, H-y-size-4, W-X, H-y+2), relative=0, thickness=0)
+        return y+19
+
+    def screen(self, y, x0, y0, x1, y1, limit):
+        with Image.open(HERE / "mesa.png") as source:
+            w,h=source.size
+            crop = source.crop((int(w*x0),int(h*y0),int(w*x1),int(h*y1))).convert("RGB")
+        factor = min(WIDTH / crop.width, limit / crop.height)
+        width, height = crop.width*factor, crop.height*factor
+        left = X+(WIDTH-width)/2
+        self.rect(left-1, y-1, width+2, height+2, LIGHT)
+        self.c.drawImage(ImageReader(crop), left, H-y-height, width=width, height=height)
+        return y + height + 11
 
     def photo(self, y, fname, label, body):
         im = Image.open(MEDIA / fname).convert("RGB")
@@ -124,31 +143,51 @@ class Guide:
 
 def make_pdf():
     g = Guide()
-    y = g.start("01  /  Decisión del comité", "Un presupuesto, cuatro decisiones", "Con S/ 1.200 y 48 horas para actuar, ¿conviene proteger mercadería en Virú, facilitar compras en Chiclayo o compartir el costo con un proveedor? El equipo compara cuatro escenarios sobre la misma cartera.")
-    y = g.sub(y, "Qué plan verás con los supuestos iniciales")
-    widths = [146, 199, 82, 87]
-    y = g.row(y, ["Escenario", "Medida elegida", "Caja paga", "Neto Caja"], widths, True)
-    for row in (["Solo prevención", "Virú · Almacén", "S/ 1.200", "S/ 150"], ["Más compras", "M. Modelo · Estantes", "S/ 900", "S/ 525"], ["Aporte del proveedor", "José Balta · Barrera", "S/ 300", "S/ 480"], ["Ambos efectos", "Estantes + barrera", "S/ 1.200", "S/ 1.005"]):
-        y = g.row(y, row, widths)
-    y += 20
-    y = g.box(y, "Qué significa el resultado", "El neto de la Caja suma pérdida crediticia evitada y margen por financiamiento adicional, y resta el gasto que pagaría la Caja. Cada resultado es un supuesto de simulación. La inversión del proveedor fuera de la medida y la merma evitada a los comerciantes se muestran por separado.")
-    y = g.sub(y, "Quién convertiría una simulación en una intervención")
-    g.flow(y, [("Asociación", "Identifica lotes, comerciantes y fechas de compra."), ("Agencia y comité", "Verifican evidencia, plazo y presupuesto."), ("Proveedor", "Cotiza, compromete un aporte y ejecuta.")])
+    y = g.start("01  /  Por qué existe Vigía", "Qué puede perder Rosa si se inunda su puesto", "Rosa vende arroz y menestras en Virú. En esta historia ficticia, parte de su mercadería está en sacos sobre el piso. Aún debe una cuota del préstamo con el que compró ese lote.")
+    y = g.sub(y, "Qué pasaría si el agua entra esta noche")
+    g.flow(y, [("Se moja el lote", "Rosa pierde parte de lo que pensaba vender."), ("Falta efectivo", "Vende menos y le cuesta reponer mercadería."), ("Vence la cuota", "Si se alarga el cierre, podría atrasarse en el pago.")])
     y += 87
-    g.para(y, "Si una medida llega tarde, cuesta demasiado o pierde dinero incluso con el apoyo previsto, el comité puede dejar el presupuesto sin gastar. El cuadro evalúa medidas individuales. El costo fijo de una campaña completa se analiza aparte.", size=10.2, color=MUTED)
+    y = g.paragraph(y, "Qué podría hacer la Caja antes", "Rosa y otros comerciantes podrían compartir un flete y guardar los sacos en un local seco. La asociación coordinaría el traslado. La Caja podría ayudar a pagarlo si cuesta menos que el dinero que espera dejar de perder en sus préstamos.")
+    y = g.paragraph(y, "Por qué un pedido más grande importa", "Si puede proteger sus sacos, Rosa tal vez encargue diez más de los que habría comprado. La Caja obtendría margen por esos diez solo si financia parte de la compra y los ingresos del préstamo superan sus costos y pérdidas.")
+    y = g.box(y, "Tu papel al abrir Vigía", "Eres parte del comité que decide dónde usar S/ 1.200 antes de que llueva. En Virú puedes reservar un almacén en Luis Alberto Sánchez. En Chiclayo puedes elevar mercadería en estantes del Modelo o instalar una barrera en José Balta. También puedes guardar el dinero.")
+    y = g.para(y, "Vigía es el prototipo del equipo para el reto de clima de Cajathón. Su IA estima cuánto podría cambiar el riesgo de impago si se salva mercadería y se reabre antes. El programa compara las opciones y el comité decide. Los mercados existen; las personas, saldos, acuerdos y resultados son simulados.", size=10.3, leading=15.6) + 9
+    g.url(y, REPO)
     g.end()
 
-    y = g.start("02  /  Demo privada", "Cómo probarla en cinco minutos", "Cada compañero usa su cuenta invitada de GitHub y su propio Codespace. Los siguientes enlaces abren la demo y la gestión de ese entorno.")
-    y = g.link(y, "1. Aceptar la invitación privada", REPO+"/invitations", "Si ya ves el repositorio, pasa al inicio rápido.")
-    y = g.link(y, "2. Abrir el inicio rápido de la aplicación", QUICK, "Pulsa Create codespace o Resume. Si aparece el editor o el README, abre Ports / Puertos y pulsa el globo del puerto privado 8000 para abrir la aplicación. En un entorno antiguo, ejecuta git pull --ff-only en la terminal y recarga.")
-    y = g.step(y, 3, "Comparar los cuatro botones", "Deja S/ 1.200 y 48 horas. Cambia entre «Solo prevención», «Más compras», «Aporte del proveedor» y «Ambos efectos». Compara el mercado, el gasto propio y el neto con la tabla de la página 1.")
-    y = g.step(y, 4, "Intentar que la recomendación cambie", "En los estantes del Modelo, baja «Compras adicionales» de S/ 24.000 a cero. Vuelve a «Más compras». Al faltar el margen de compras, el almacén de Virú vuelve a ganar. Cambiar de escenario conserva la edición; usa «Restablecer» para recuperar los valores iniciales.")
-    y = g.link(y, "5. Detener el Codespace al terminar", OFF, "En tus Codespaces abre «…» y elige Stop codespace. Cerrar solo la pestaña puede dejar el entorno activo hasta su suspensión.")
-    y = g.box(y, "Cuánto consume una prueba", "GitHub Free personal incluye 120 horas-núcleo y 15 GB-mes de almacenamiento por mes. Diez minutos con dos núcleos consumen 20 minutos-núcleo. Dentro de la cuota la prueba es gratuita. Stop detiene el cómputo; el entorno conservado sigue usando almacenamiento.")
-    g.link(y, "Condiciones de GitHub Codespaces", BILL)
+    y = g.start("02  /  Entrar y salir", "Abre la demo desde el navegador", "GitHub aloja el proyecto privado del equipo. Un Codespace es una computadora temporal que usas desde el navegador. Puede abrirse Vigía directamente o aparecer el editor. Cada compañero usa su propia sesión.")
+    y = g.step(y, 1, "Entra con tu cuenta invitada", "Si aún te falta aceptar la invitación, abre la dirección siguiente e inicia sesión. Si ya puedes ver el repositorio, continúa al paso 2.")
+    y = g.url(y-10, REPO+"/invitations")
+    y = g.step(y, 2, "Crea tu propio Codespace la primera vez", "Abre el inicio rápido. En «Create codespace», pulsa «Create a new codespace» o «Create codespace». Si ya usaste tu propio entorno y aparece «Previous session found», pulsa «Resume this codespace». En esa pantalla, «Create a new one» crearía otro.")
+    y = g.url(y-10, QUICK)
+    y = g.step(y, 3, "Del editor a la aplicación", "Si ves README o un cuaderno, busca «Puertos» o «Ports» en el panel inferior. En la fila 8000 pulsa el globo «Open in Browser». La demo abre en otra pestaña y dice «¿Dónde invertir antes de la lluvia?». Si no ves Puertos, pulsa Ctrl + Shift + P y busca «Ports: Focus on Ports View».")
+    y = g.step(y, 4, "Cuando acabes, detén la computadora", "Abre la dirección siguiente. En la fila de tu Codespace pulsa «…» y elige «Stop codespace». Cerrar solo la pestaña puede dejar la computadora encendida.")
+    y = g.url(y-10, OFF)
+    y = g.box(y, "¿Me pueden cobrar por probarla?", "GitHub Free personal incluye 120 horas-núcleo y 15 GB-mes al mes. Con dos núcleos y el saldo completo equivalen a 60 horas de uso. Diez minutos consumen 20 minutos-núcleo. Probar dentro del saldo es gratis. Al detenerlo cesa el cómputo; el almacenamiento sigue contando mientras conserves el entorno.")
+    g.link(y-4, "Ver condiciones de GitHub Codespaces", BILL)
     g.end()
 
-    y = g.start("03  /  Territorio y medidas", "Tres mercados, dos regiones", "El mapa compara 30 clientes ficticios en mercados reales. Los puntos muestran ubicaciones ilustrativas. El número de participantes, el saldo y los tiempos siguientes son supuestos que hay que confirmar en terreno.")
+    y = g.start("03  /  Recorrido visual", "Qué mirar en la pantalla", "Cada tarjeta pregunta qué podría cambiar antes de una inundación. Empieza con «Solo prevención». Deja el presupuesto en S/ 1.200 y el tiempo en 48 horas para poder comparar con la página siguiente.")
+    y = g.sub(y, "1. Elige una tarjeta y lee el plan")
+    y = g.screen(y, .055, .268, .945, .627, 150)
+    y = g.para(y, "La captura tiene «Ambos efectos» activo en verde oscuro. En tu prueba, cambia de tarjeta y mira «Plan recomendado». Ahí leerás qué mercado y medida propone Vigía, cuánto pondría la Caja y cuánto espera ganar o dejar de perder. Prueba primero «Solo prevención» y luego «Aporte del proveedor».", size=10.3) + 12
+    y = g.sub(y, "2. Ubica el mercado y mira qué se compraría")
+    y = g.screen(y, .055, .645, .945, .995, 147)
+    y = g.para(y, "En «Explorar mercado» cambia de lugar. Los puntos verdes representan clientes ficticios. «Acercar mercado» amplía la vista. La ficha contigua muestra una ilustración y tres datos: el precio completo, la parte que paga la Caja y las horas necesarias.", size=10.3) + 11
+    y = g.sub(y, "3. Baja a «Las cuentas de la medida»")
+    g.para(y,"Abre «Ver pérdida con y sin prevención y punto de equilibrio». Luego abre «Editar compras, aporte y riesgo de esta medida» para cambiar un supuesto. «Restablecer» devuelve los valores iniciales. La foto ilustra la medida; los números corresponden al escenario simulado.",size=10.3)
+    g.end()
+
+    y = g.start("04  /  Prueba del equipo", "Por qué cambia el mercado elegido", "Mantén S/ 1.200 y 48 horas. Fíjate en quién pagaría la medida. El beneficio neto de la Caja es la pérdida crediticia que evitaría más el margen de sus nuevos préstamos menos el gasto que pondría.")
+    y = g.step(y, 1, "Solo prevención  ·  Virú, almacén  ·  S/ 150 netos", "Suponemos que nadie hace pedidos nuevos ni ofrece un aporte. Guardar el lote evita S/ 1.350 de pérdida crediticia esperada y contratar el almacén cuesta S/ 1.200. La diferencia deja S/ 150 a favor de la Caja.")
+    y = g.step(y, 2, "Aporte del proveedor  ·  José Balta, barrera  ·  S/ 480 netos", "Un proveedor de los comerciantes ofrecería S/ 1.100 para una barrera de S/ 1.400. La Caja solo pagaría los S/ 300 restantes. Si la barrera evita S/ 780 de pérdida crediticia, el beneficio neto sería S/ 480.")
+    y = g.step(y, 3, "Más compras  ·  Modelo, estantes  ·  S/ 525 netos", "Con los estantes, los comerciantes pedirían S/ 24.000 adicionales a sus proveedores. La Caja financiaría la mitad. El nuevo préstamo dejaría S/ 600 de margen. Sumados a S/ 825 de pérdida evitada y restados S/ 900 de estantes, quedan S/ 525.")
+    y = g.step(y, 4, "Ambos efectos  ·  Dos mercados  ·  S/ 1.005 netos", "Los S/ 900 de los estantes más los S/ 300 que faltan para la barrera caben juntos en el presupuesto. Con los dos acuerdos hipotéticos, S/ 525 + S/ 480 = S/ 1.005. En esos dos mercados habría 70 posibles participantes, incluidos 15 clientes ficticios.")
+    y = g.box(y, "Una prueba que puede cambiar tu elección", "Selecciona «Más compras», los estantes del Modelo y «Editar compras, aporte y riesgo de esta medida». Cambia «Compras adicionales» de S/ 24.000 a cero. Deberías volver a ver el almacén de Virú como mejor plan. Pulsa «Restablecer» antes de entregarle la demo a otra persona.")
+    g.para(y, "Al terminar, cuéntanos qué mercado elegiste, qué dato te hizo cambiar y qué comprobarías antes de pagar. Si algo no se entendió, dinos en qué tarjeta o botón ocurrió.",size=9.8,color=MUTED)
+    g.end()
+
+
+    y = g.start("05  /  Mercados y alcance", "Tres mercados, dos regiones", "El mapa compara 30 clientes ficticios en mercados reales. Los puntos muestran ubicaciones ilustrativas. El número de participantes, el saldo y los tiempos siguientes son supuestos que hay que confirmar en terreno.")
     y = g.photo(y, "almacen.jpg", "Luis Alberto Sánchez  ·  Virú", "Almacén compartido, 12 h de preparación. Se protegerían lotes de 20 comerciantes, incluidos 15 clientes con S/ 180.000 en créditos. Verificar acceso, capacidad, custodia, flete y devolución.")
     y = g.photo(y, "estantes.jpg", "Modelo  ·  Chiclayo", "Estanterías elevadas, 6 h. Escenario con 40 comerciantes, incluidos 8 clientes con S/ 150.000 en créditos. Confirmar qué inventario cabe, si los puestos pueden instalar los estantes y qué pedidos aumentarían.")
     y = g.photo(y, "barrera.jpg", "José Balta  ·  Chiclayo", "Barrera desmontable, 24 h. Escenario con 30 comerciantes, incluidos 7 clientes con S/ 130.000 en créditos. Verificar el aporte del proveedor, el drenaje, los permisos y las rutas de evacuación.")
@@ -156,7 +195,7 @@ def make_pdf():
     g.para(y, "Campaña: replicar diez veces los estantes del Modelo con S/ 525 netos por mercado y un costo fijo único de S/ 12.000 daría –S/ 6.750. Harían falta 23 mercados equivalentes para cubrir el costo fijo. Cada mercado real requiere cotización y verificación. Imágenes ilustrativas.", size=9.8, color=MUTED)
     g.end()
 
-    y = g.start("04  /  Pérdidas y retorno", "De la inundación al resultado en soles", "La ventana de daño del escenario es de siete días. La pérdida crediticia usa el impago esperado durante doce meses. La Caja y los comerciantes tienen cuentas distintas.")
+    y = g.start("06  /  Detalle financiero opcional", "De la inundación al resultado en soles", "Pérdida esperada es lo que la Caja dejaría de recuperar en promedio entre muchos años como el simulado. El cálculo pondera qué tan probable es que haya daño en siete días y qué parte de los préstamos quedaría sin cobrar en doce meses.")
     y = g.sub(y, "Virú · El caso que explica el ahorro crediticio")
     widths = [270, 117, 127]
     y = g.row(y, ["Concepto", "Sin medida", "Con almacén"], widths, True)
@@ -169,7 +208,7 @@ def make_pdf():
     g.para(y, "En la combinación, S/ 525 + S/ 480 = S/ 1.005. El resultado depende de evidencia para los pedidos, el plazo de financiamiento y el aporte. A 20% de riesgo local en Virú, su almacén arroja –S/ 300; su umbral de equilibrio sin otros efectos es 26,67%.", size=9.9, color=MUTED)
     g.end()
 
-    y = g.start("05  /  Modelo y supuestos", "Qué calcula la IA y qué decide la Caja", "Se estima cuánto podría aumentar el impago al perder inventario y días de venta. Las compras futuras, el financiamiento y los aportes se introducen como hipótesis que el equipo puede contrastar.")
+    y = g.start("07  /  Detalle técnico opcional", "Qué calcula la IA y qué decide la Caja", "La IA aprende de ejemplos la relación entre la mercadería perdida, los días sin vender y el riesgo de que un préstamo quede sin pagar. Las compras futuras, el financiamiento y los aportes se introducen como hipótesis que el equipo puede contrastar.")
     y = g.step(y, 1, "Del daño al impago", "Una regresión aprendida con 1.500 cohortes sintéticas relaciona merma y días de cierre con impago. En 300 cohortes sintéticas de prueba, el error medio absoluto es 1,10 puntos porcentuales, frente a 3,19 al usar el promedio. Falta medir su desempeño en episodios reales.")
     y = g.step(y, 2, "Del impago al plan", "El optimizador compara como máximo una medida por mercado, sujeto a presupuesto y tiempo, además de esperar. Suma el ahorro crediticio y el margen que permita el escenario, luego resta el gasto propio. La contribución al costo está limitada al costo de la medida.")
     y = g.step(y, 3, "Qué escribir en las seis casillas", "«Compras adicionales» es el incremento frente a lo que se compraría de todas formas. «Porcentaje financiado» es la fracción que prestaría la Caja. «Meses de saldo equivalente» aproxima el tiempo que quedaría prestado el capital. «Margen neto anual» se calcula después de costos y riesgo del nuevo financiamiento.")
@@ -177,12 +216,16 @@ def make_pdf():
     g.flow(y+2, [("IA crediticia", "Estima el impago bajo cada daño."), ("Evidencia comercial", "Respalda margen y cofinanciamiento."), ("Comité", "Valida supuestos y autoriza el gasto.")])
     g.end()
 
-    y = g.start("06  /  Prueba en 48 horas", "Qué tiene que demostrar el piloto", "En dos días el equipo puede verificar costos, condiciones y conducta observable. Los pedidos pagados, la merma tras una inundación y el impago se confirman con seguimiento.")
+    y = g.start("08  /  Validación y materiales", "Qué tiene que demostrar el piloto", "En dos días el equipo puede verificar costos, condiciones y conducta observable. Los pedidos pagados, la merma tras una inundación y el impago se confirman con seguimiento.")
     y = g.step(y, 1, "Día 1 · Recoger la línea de base", "En cada mercado, verificar cotizaciones, capacidad, plazo, permisos y quién pagaría. Usar códigos por comerciante. Registrar pedido anterior, pedido previsto, precio, giro y fecha antes de ofrecer protección.")
     y = g.step(y, 2, "Día 2 · Distinguir intención de compromiso", "Ofrecer plazas y comprobar pedidos aceptados por el proveedor. Comparar el cambio con una lista de espera similar; si los cupos son escasos, sortear entre voluntarios elegibles. Pedir carta o cotización que desglose aporte directo e inversión adicional.")
     y = g.step(y, 3, "Después · Verificar beneficio y escalar", "A 30 días revisar entrega, pago, devoluciones y saldo financiado. A 90 días revisar pagos agregados y a doce meses el impago. Comparar decisiones del modelo frente a alerta distrital y priorización por saldo, bajo igual presupuesto y en un episodio reservado.")
-    y = g.box(y, "Mensaje breve para el grupo", "En la demo somos el comité de la Caja. Con S/ 1.200 probemos qué mercado gana al proteger mercadería, financiar compras o conseguir un aporte. Para empezar, acepten la invitación y usen la demo privada de la página 2. Al terminar, abran sus Codespaces y elijan Stop codespace.")
-    y = g.sub(y, "Fuentes y hoja del piloto")
+    y = g.sub(y, "Material para compartir con el equipo")
+    y = g.para(y, "Guía ilustrada de la demo", size=9.8, bold=True)
+    y = g.url(y, GUIDE)
+    y = g.para(y, "Concepto para copiar al formulario", size=9.8, bold=True)
+    y = g.url(y, CONCEPT)
+    y = g.sub(y+1, "Fuentes y hoja del piloto")
     for title, url in (("INEI · Directorio Nacional de Mercados de Abastos 2016", INEI), ("Municipalidad de Chiclayo · Plan propuesto para once mercados", "https://www.gob.pe/institucion/munichiclayo/noticias/1413591-para-aprobacion-elaboran-plan-de-contingencia-y-continuidad-operativa-para-proteger-a-los-mercados-ante-la-ocurrencia-de-el-nino-costero"), ("CENEPRED · Evaluación de inundación en el sector Puente Virú", CEN), ("PRODUCE · Intervenciones públicas preventivas en mercados", PRODUCE), ("ENFEN · Comunicados oficiales sobre El Niño", ENFEN), ("Excel del piloto · Escenarios, registros y prueba en campo", REPO+"/blob/main/docs/Viru_piloto_48h.xlsx")):
         y = g.link(y, title, url)
     g.end()

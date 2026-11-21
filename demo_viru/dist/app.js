@@ -16,10 +16,10 @@
   };
   const altFoto={almacen:'Mercadería en un almacén compartido',estantes:'Mercadería en estantes elevados',barrera:'Barrera desmontable en un acceso'};
   const hipotesis={
-    base:'Solo cuenta la pérdida crediticia que se evitaría.',
-    compras:'Las compras adicionales pueden generar margen de crédito.',
-    proveedor:'El proveedor cubre parte del precio de la medida.',
-    ambos:'Se consideran tanto las compras como el aporte al costo.'
+    base:'La Caja paga la protección para que sus clientes puedan seguir vendiendo y pagando sus préstamos.',
+    compras:'Si los comerciantes compran más mercadería, se estima cuánto ganaría la Caja por financiar parte de ese pedido.',
+    proveedor:'Una empresa que abastece o presta servicios al mercado ayuda a pagar la protección.',
+    ambos:'Se combinan el crédito para pedidos adicionales y la parte de la protección que paga el proveedor.'
   };
   const campos={compras:'compras',financiado:'financiado',meses:'meses',margen:'margen',aporte:'aporte',inversion:'inversion',quote:'costo'};
   const pop=id=>mercados.find(m=>m.id===id);
@@ -33,7 +33,7 @@
   for(const [id,caso] of Object.entries(escenarios)){
     const b=document.createElement('button');
     b.type='button';b.dataset.case=id;
-    b.innerHTML='<strong>'+caso.nombre+'</strong><span class="winner"></span><span class="amount"></span>';
+    b.innerHTML='<strong>'+caso.nombre+'</strong><span class="caseMeaning">'+hipotesis[id]+'</span><span class="winner"></span><span class="amount"></span>';
     b.addEventListener('click',()=>{estado.caso=id;const first=planes[id].lista[0];if(first)enfocar(first.mercado,first.medida);render()});
     $('cases').append(b);
   }
@@ -61,7 +61,7 @@
     const plan=planes[estado.caso];
     const botones=plan.lista.map(p=>'<button class="planlink" data-market="'+p.mercado+'" data-measure="'+p.medida+'">'+pop(p.mercado).nombre+' · '+med(pop(p.mercado),p.medida).nombre+'</button>');
     const personas=plan.lista.reduce((s,p)=>s+pop(p.mercado).comerciantes,0);
-    $('plan').innerHTML='<small>Plan recomendado · '+escenarios[estado.caso].nombre+'</small><strong>'+(botones.join(' + ')||'Reservar presupuesto')+'</strong>'+sol(plan.costo)+' a cargo de la Caja · '+sol(plan.neto)+' netos · '+personas+' participantes simulados';
+    $('plan').innerHTML='<small>Plan recomendado · '+escenarios[estado.caso].nombre+'</small><strong>'+(botones.join(' + ')||'Reservar presupuesto')+'</strong>'+sol(plan.costo)+' a cargo de la Caja · '+sol(plan.neto)+' netos en 12 meses · '+personas+' participantes simulados';
     return plan;
   }
   function importe(id,value){if(document.activeElement!==$(id))$(id).value=value}
@@ -84,8 +84,8 @@
   }
   function cuentas(m,a,e){
     const metric=(label,value,note,cls='')=>'<div class="metric '+cls+'"><small>'+label+'</small><b>'+sol(value)+'</b><span>'+note+'</span></div>';
-    $('results').innerHTML='<div class="metrics">'+metric('Pérdida crediticia evitada',e.bruto,sol(e.sin)+' sin medida y '+sol(e.con)+' con medida.')+metric('Margen del crédito nuevo',e.margen,sol(e.saldoNuevo)+' de saldo adicional promedio a 12 meses.')+metric('Beneficio neto de la Caja',e.neto,'Pérdida evitada + margen nuevo − '+sol(e.costo)+' que paga la Caja.','gain')+'</div>'+
-      '<p class="community"><b>Comerciantes.</b> '+sol(e.stockSin-e.stockCon)+' de merma esperada evitada entre '+m.comerciantes+' participantes. Compras adicionales bajo este escenario: '+sol(e.compras)+'.</p>'+
+    $('results').innerHTML='<div class="metrics">'+metric('Pérdida crediticia evitada',e.bruto,'Dinero prestado que la Caja espera dejar de perder. Perdería '+sol(e.sin)+' sin protección y '+sol(e.con)+' con ella.')+metric('Margen del crédito nuevo',e.margen,'Lo que le quedaría a la Caja tras cubrir los costos y riesgos de financiar los pedidos adicionales.')+metric('Beneficio neto de la Caja',e.neto,'En 12 meses: '+sol(e.bruto)+' de pérdida evitada + '+sol(e.margen)+' de margen − '+sol(e.costo)+' que paga la Caja.','gain')+'</div>'+
+      '<p class="community"><b>Comerciantes.</b> Se conservaría mercadería por un valor esperado de '+sol(e.stockSin-e.stockCon)+' entre '+m.comerciantes+' participantes. Compras adicionales bajo este escenario: '+sol(e.compras)+'.</p>'+
       '<p class="community"><b>Proveedor.</b> '+sol(e.aporte)+' aplicados al precio y '+sol(e.inversion)+' de inversión externa adicional. Esta última se informa por separado.</p>';
     const q=estado.q[m.id];
     const umbral=e.umbral===null?'no se puede calcular con esta eficacia':e.umbral>1?'no se alcanza ni al 100 %':pct(e.umbral);

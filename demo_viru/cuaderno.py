@@ -27,7 +27,10 @@ def mostrar():
 
 if __name__ == "__main__":
     cells = [
-        dict(cell_type="markdown",id="inicio",metadata={},source=["# Vigía · Comité de prevención\n","En Codespaces abre **Puertos → 8000 → Abrir en el explorador** para usar la aplicación completa. Este cuaderno también incluye el simulador."]),
+        dict(cell_type="markdown",id="inicio",metadata={},source=[
+            "# Vigía · Antes de que se inunde un mercado\n\n",
+            "Si el agua malogra los productos de un puesto, el comerciante puede quedarse sin dinero para comprar mercadería y pagar su préstamo. En esta demo decides cómo podría ayudar Caja Trujillo con S/ 1 200 y 48 horas.\n\n",
+            "Si GitHub te muestra este cuaderno en el editor, abre **Puertos (Ports)** en el panel inferior y pulsa el **globo de la fila 8000**. En la pantalla **¿Dónde invertir antes de la lluvia?**, prueba **Solo prevención** y luego **Aporte del proveedor**. Mira cuánto pagaría la Caja en cada caso."]),
         dict(cell_type="code",id="comite",metadata={},execution_count=1,source=["from demo_viru.cuaderno import mostrar\n","mostrar()"],
              outputs=[dict(output_type="display_data",metadata={},data={"text/html":[marco()],"text/plain":["Vigía · Comité de prevención"]})])]
     book=dict(nbformat=4,nbformat_minor=5,metadata={"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"}},cells=cells)

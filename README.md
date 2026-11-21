@@ -1,48 +1,108 @@
-# Vigía · Inversión preventiva en mercados
+# Vigía · Cómo probar nuestra propuesta para la Cajathón
 
-**[Abrir la demo privada](https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1)** · **[Guía ilustrada (PDF)](docs/Guia_Vigia_Viru.pdf)** · **[Concepto del 24 listo para pegar](docs/Concepto_24.md)**
+Caja Trujillo presta dinero a pequeños negocios. Imagina a una comerciante que vende arroz en un mercado de Virú. Si una inundación moja los sacos que compró para la semana, pierde lo que iba a vender. Le queda menos dinero para comprar otros sacos, volver a abrir y pagar la cuota del préstamo. Proteger esos productos antes de la lluvia puede ayudar tanto a la comerciante como a la Caja.
 
-La Caja tiene **S/ 1 200 y 48 horas**. Puede reservar un almacén en Virú, proteger inventario en el Modelo de Chiclayo o instalar una barrera en José Balta. La pregunta es si conviene elegir otro mercado cuando los comerciantes compran más o un proveedor cubre parte de la medida. La demo compara los tres mercados, cada uno con tres alternativas, y también permite guardar presupuesto.
+**Vigía es la demo del equipo para el reto de riesgos climáticos.** Aquí haces de integrante del comité que decide cómo gastar S/ 1 200 en las 48 horas previas a una posible inundación. En Virú se puede alquilar un almacén para mover los productos a tiempo. En el Modelo de Chiclayo se pueden instalar estantes para mantenerlos por encima del agua. En José Balta se puede colocar una barrera en un acceso al mercado. Es posible comparar las tres medidas en cada sede. Los mercados existen. Los préstamos, precios, compras y aportes son ejemplos para ensayar la decisión.
+
+**Si es tu primera visita, abre la demo y compara dos botones.** Sigue estos pasos. La guía PDF contiene el recorrido con imágenes. El concepto es el texto que presentaríamos en la hackathon.
 
 ## Abrir y cerrar la demo sin descargar nada
 
-1. Entra con la cuenta de GitHub invitada al equipo. Si falta, [acepta la invitación](https://github.com/Arturo-GA/vigia-viru/invitations).
-2. [Abre tu Codespace](https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1). Elige **Create codespace** si es la primera vez, o **Resume** para continuar con el tuyo.
-3. Si ves el editor o el README, entra al panel inferior **Puertos / Ports → 8000 → icono del globo (Abrir en el explorador)**. Si el panel está oculto, pulsa **Ctrl + Shift + P** y busca **Ports: Focus on Ports View**. Cada integrante usa su propio puerto privado.
-4. Si el entorno venía de la demo anterior y faltan las **cuatro tarjetas**, abre la terminal y ejecuta `git pull --ff-only` seguido de `bash .devcontainer/iniciar.sh`. Abre el enlace privado que imprime y recarga. Si guardaste cambios propios que impiden actualizar, puedes usar un Codespace nuevo de la rama principal.
-5. **Al terminar, [abre tus Codespaces](https://github.com/codespaces) → ⋯ → Stop codespace.** Cerrar la pestaña puede dejar el cómputo corriendo hasta la suspensión automática.
+**1. Entra a GitHub con la cuenta invitada.** GitHub guarda la carpeta privada del proyecto, llamada *repositorio*. Si todavía no aceptaste el acceso, abre esta dirección y acepta la invitación. Si ya ves los archivos de Vigía, continúa al paso 2.
 
-Cada cuenta personal GitHub Free incluye **120 horas-núcleo y 15 GB-mes** al mes. Diez minutos en una máquina de dos núcleos consumen veinte minutos-núcleo. La prueba es gratuita dentro del saldo disponible. Si no tienes un método de pago, GitHub bloquea el uso al agotarse la cuota. Detener el entorno corta el cómputo y conserva los archivos, cuyo almacenamiento sigue contando. [Cuotas oficiales](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)
+https://github.com/Arturo-GA/vigia-viru/invitations
 
-## Prueba en tres minutos
+**2. Abre el enlace de la demo.** GitHub ejecuta la aplicación en una computadora que te presta por Internet. Esa computadora se llama *Codespace*. Cada persona del grupo usa la suya desde el navegador.
 
-Pulsa las cuatro tarjetas de la parte superior. Con los supuestos iniciales, cada tarjeta muestra el mejor plan, el desembolso que corresponde a la Caja y el beneficio estimado a 12 meses antes del costo común de campaña.
+https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1
 
-| Tarjeta | Plan elegido | Paga la Caja | Beneficio neto esperado |
-|---|---|---:|---:|
-| Solo prevención | Almacén en Luis Alberto Sánchez, Virú | S/ 1 200 | S/ 150 |
-| Más compras | Estantes en el Modelo de Chiclayo | S/ 900 | S/ 525 |
-| Aporte del proveedor | Barrera en José Balta | S/ 300 | S/ 480 |
-| Ambos efectos | Estantes en el Modelo y barrera en José Balta | S/ 1 200 | S/ 1 005 |
+| Qué te muestra GitHub | Qué debes hacer |
+|---|---|
+| **Create codespace**, la primera vez que usas este proyecto | Pulsa **Create a new codespace** (o **Create codespace**) y espera a que se prepare tu computadora. |
+| **Resume codespace**, si **tú ya creaste** una para este proyecto | Pulsa **Resume this codespace** para retomarla. En esa pantalla, **Create a new one** crearía otra distinta. |
 
-**Cambia un supuesto.** En **Más compras**, abre **Editar compras, aporte y riesgo de esta medida**. Cambia los meses de saldo equivalente de 12 a 3. Los S/ 24 000 de compras adicionales dejan S/ 150 de margen esperado. El beneficio de los estantes baja de S/ 525 a S/ 75 y la Caja vuelve a elegir el almacén de Virú. Pulsa **Restablecer** para volver al caso inicial.
+**3. Reconoce la pantalla.** Si ya lees **«¿Dónde invertir antes de la lluvia?»**, llegaste a la aplicación. Si ves un editor con archivos o el título **README.md**, estás en la carpeta del proyecto. Abajo, en el panel que tiene pestañas como **Terminal**, abre **Puertos** o **Ports**. Busca la fila **8000** y pulsa el **globo 🌐** de esa fila (**Abrir en el explorador / Open in Browser**). El 8000 es el número que identifica a Vigía dentro de tu computadora virtual. El enlace de la demo del paso 2 sirve a todo el equipo. La dirección que se abre con el globo es personal.
 
-**Prueba el aporte.** En **Aporte del proveedor**, los S/ 1 100 del proveedor reducen de S/ 1 400 a S/ 300 el precio que paga la Caja. Si sustituyes ese aporte por S/ 0 y escribes S/ 1 100 en **Inversión externa adicional**, el banco vuelve a Virú. El gasto externo independiente se muestra como inversión movilizada.
+**4. Al terminar, detén la computadora.** Abre la siguiente dirección, localiza **vigia-viru**, pulsa los **tres puntos ⋯** junto al nombre del entorno y elige **Stop codespace**. Si te aparece como detenido, ya terminaste. Cerrar la pestaña puede dejar el cómputo en marcha hasta la suspensión automática.
 
-![Demo del comité de inversión preventiva](docs/mesa.png)
+https://github.com/codespaces
 
-## Qué es real y qué se prueba
+**Cuánto cuesta.** En GitHub Free personal se incluyen **120 horas-núcleo de cómputo y 15 GB-mes de almacenamiento al mes**. Una máquina de dos núcleos usa dos horas-núcleo por cada hora encendida. Con toda la cuota disponible, eso equivale a 60 horas de uso. Una prueba de 10 minutos consume 20 minutos-núcleo y es gratuita dentro del saldo. Detener el Codespace corta el consumo de cómputo. Los archivos siguen ocupando almacenamiento mientras se conserve el entorno. Si la cuenta no tiene método de pago válido, GitHub bloquea el uso cuando se agota la cuota.
 
-El INEI registró **107, 910 y 524 puestos en funcionamiento** en 2016 en estos tres mercados. Los dos de Chiclayo aparecen en el plan municipal preventivo. En la demo, los 30 puntos de clientes, las 90 plazas posibles de comerciantes, el clima local, los precios, las compras, la eficacia y los aportes son ilustrativos. Una regresión entrenada con cohortes sintéticas estima el riesgo crediticio a partir de la pérdida de inventario y el cierre. El comité introduce los supuestos comerciales. El optimizador compara planes que caben en el presupuesto y en el plazo. [Fuentes y método](demo_viru/protocolo.md) · [Cartografía](demo_viru/cartografia.md)
+https://docs.github.com/en/billing/concepts/product-billing/github-codespaces
 
-- [Concepto editable en Word](docs/Concepto_Viru_RIE01.docx) · [Concepto para el formulario](docs/Concepto_24.md)
-- [Guía PDF](docs/Guia_Vigia_Viru.pdf) · [Hoja del piloto y evidencia en 48 horas](docs/Viru_piloto_48h.xlsx)
-- Para desarrollo local, desde la raíz ejecuta `python -m http.server 8000 --bind 127.0.0.1 --directory demo_viru/dist` y abre `http://127.0.0.1:8000/`. Los recursos del mapa y las imágenes vienen incluidos.
+<details>
+<summary>Veo los archivos pero no encuentro la aplicación, o me aparece una versión anterior</summary>
+
+- **No encuentro Puertos.** En el editor, pulsa **Ctrl + Shift + P** (en Mac, **Cmd + Shift + P**), busca **Ports: Focus on Ports View** y abre esa opción. Si todavía está preparando el entorno, espera a que termine.
+- **El puerto 8000 sigue sin aparecer.** Abre **Terminal → New Terminal / Nueva terminal**, escribe `bash .devcontainer/iniciar.sh` y pulsa Enter. Abre el enlace privado que aparece al final.
+- **Veo la antigua demo de llamadas o faltan las cuatro tarjetas.** Si estás retomando un entorno anterior, en esa terminal escribe `git pull --ff-only` y pulsa Enter. Después ejecuta `bash .devcontainer/iniciar.sh` y recarga la aplicación. Si Git avisa que hay cambios propios que impiden la actualización, puedes conservar ese trabajo y crear otro entorno desde la rama principal.
+- **GitHub muestra 404 o pide iniciar sesión.** Comprueba que estás usando la cuenta invitada y que ya aceptaste la invitación al repositorio.
+
+</details>
+
+## Qué probar y cómo leer el resultado
+
+Deja el presupuesto y el plazo iniciales. Las tarjetas de la parte superior cambian las condiciones que compara el comité. Debajo, **Plan recomendado** muestra qué haría la Caja si esas condiciones se cumplieran.
+
+1. Pulsa **Solo prevención**. La Caja elegiría el almacén de Luis Alberto Sánchez, en Virú. Espera evitar S/ 1 350 de pérdidas en préstamos y pagaría S/ 1 200 por mover y guardar la mercadería. **S/ 150 netos** es la diferencia a su favor.
+2. Pulsa **Aporte del proveedor**. En José Balta, una barrera cuesta S/ 1 400. Si una empresa que trabaja con el mercado aporta S/ 1 100 al precio, la Caja pagaría los S/ 300 restantes. Cambia el plan porque evitar S/ 780 de pérdidas gastando S/ 300 le dejaría **S/ 480 netos**. Para pasar del ejemplo al piloto habría que comprobar el aporte y sus condiciones por escrito.
+3. Pulsa **Más compras**. Si los comerciantes del Modelo protegen el inventario con estantes, podrían hacer pedidos más grandes. La Caja podría ganar un margen si financia parte de ese pedido. El ejemplo supone S/ 600 de margen por el crédito adicional. Con S/ 825 de pérdidas evitadas y S/ 900 por los estantes, el beneficio esperado sería **S/ 525**.
+4. Pulsa **Ambos efectos**. Con el mismo presupuesto caben los estantes del Modelo y la barrera de José Balta. La Caja desembolsaría **S/ 1 200** entre las dos sedes y obtendría **S/ 1 005 de beneficio esperado** en doce meses, antes del gasto común de organizar una campaña. Pulsa **Restablecer** para empezar de nuevo.
+
+![La aplicación con las cuatro tarjetas y el plan recomendado](docs/mesa.png)
+
+**Para explorar el mapa**, pulsa un mercado y después un punto verde. Cada punto representa un cliente ficticio. En **Las cuentas de la medida** puedes ver por separado la pérdida que se evitaría en los préstamos, cuánto pone el proveedor y cuánta mercadería conservarían los comerciantes. Si eliges un mercado en el mapa, puedes examinar una alternativa aunque el comité haya recomendado otra.
+
+**Dónde interviene la IA.** Un modelo entrenado con ejemplos simulados estima cómo podría cambiar la probabilidad de impago si se malogra parte de la mercadería o el negocio cierra varios días. Un cálculo posterior compara las combinaciones que caben en el presupuesto y el plazo. Antes de invertir, la Caja tendría que verificar la exposición, las compras adicionales, la capacidad de las medidas y el aporte real del proveedor.
+
+## Material para el equipo
+
+**Guía PDF.** Para entender el problema, abrir la aplicación y leer la pantalla paso a paso.
+
+https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Guia_Vigia_Viru.pdf
+
+**Concepto del 24.** Para leer la propuesta organizada según las preguntas de la hackathon. También está en Word.
+
+https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Concepto_24.md
+
+https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Concepto_Viru_RIE01.docx
+
+**Hoja del piloto.** Para revisar las tres medidas destacadas, cambiar supuestos y registrar las cotizaciones, pedidos y aportes que habría que comprobar con comerciantes y proveedores.
+
+https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Viru_piloto_48h.xlsx
+
+**Método y cartografía.** El cálculo de los préstamos y las fuentes del mapa están en [el protocolo](demo_viru/protocolo.md) y [los créditos del mapa](demo_viru/cartografia.md). Quienes desarrollen la aplicación pueden iniciarla desde la raíz con `python -m http.server 8000 --bind 127.0.0.1 --directory demo_viru/dist` y abrir `http://127.0.0.1:8000/`.
 
 ## Mensaje para el grupo
 
-Equipo, imaginen que estamos en el comité de Caja Trujillo. Tenemos S/ 1 200 antes de una inundación. ¿En qué mercado los ponemos? En Virú podemos mover mercadería a un almacén. En Chiclayo, los comerciantes del Modelo podrían comprar más si protegen su inventario y un proveedor de José Balta podría pagar parte de una barrera. Los tres mercados son reales. Los acuerdos y los montos son simulados.
+Usa el botón de copiar del bloque para conservar las direcciones completas.
 
-Si les falta, [acepten la invitación](https://github.com/Arturo-GA/vigia-viru/invitations). Luego [abran la demo interactiva](https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1). Si aparece el editor, entren a **Puertos → 8000 → 🌐**. Pulsen **Solo prevención**, **Más compras**, **Aporte del proveedor** y **Ambos efectos**. Fíjense en dónde se invierte y cuánto paga la Caja. [Guía PDF](https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Guia_Vigia_Viru.pdf) · [Concepto del 24](https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Concepto_24.md)
+```text
+Hola, equipo. Para el reto de riesgos climáticos de la Cajathón armamos Vigía. La guía cuenta el caso ficticio de Rosa, una comerciante de Virú. Rosa compra sacos de arroz con un préstamo de Caja Trujillo y paga las cuotas con lo que vende. Si una inundación moja los sacos, pierde la mercadería, pero la cuota sigue pendiente. ¿Qué podría hacer la Caja antes de que llegue el agua?
 
-Codespaces es una computadora que se abre en el navegador. La cuenta personal Free incluye 120 horas-núcleo y 15 GB-mes al mes. Una prueba de diez minutos con dos núcleos usa veinte minutos-núcleo y es gratuita dentro del saldo. **Al terminar, [entren aquí](https://github.com/codespaces) → ⋯ → Stop codespace** para detener el cómputo.
+Eso es lo que les propongo probar. La demo les da S/ 1 200 y 48 horas para decidir entre guardar mercadería en Virú, elevarla en estantes en el Modelo de Chiclayo o colocar una barrera en José Balta. Los mercados son reales y las cifras son simuladas.
+
+1. El proyecto está guardado en una carpeta privada de GitHub. Entren con la cuenta que recibió la invitación. Si aún les falta aceptarla, usen este enlace:
+https://github.com/Arturo-GA/vigia-viru/invitations
+
+2. Para probar la demo, abran:
+https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1
+GitHub les presta una computadora en el navegador, llamada Codespace. Cada uno tiene la suya y puede usarla sin instalar nada.
+• Primera vez: pulsen «Create a new codespace» para crearla.
+• Solo si ustedes ya crearon una para este proyecto: pulsen «Resume this codespace» para retomar la misma.
+
+3. Si ven archivos o un documento llamado README, busquen «Puertos» (Ports) abajo. En la fila 8000, pulsen el globo 🌐. Cuando lean «¿Dónde invertir antes de la lluvia?», ya están en la demo.
+
+4. Pulsen «Solo prevención» y luego «Aporte del proveedor». Miren cómo cambia el mercado elegido cuando una empresa ofrece S/ 1 100 para una barrera de S/ 1 400. Después prueben «Más compras»: ¿qué pasa si los comerciantes hacen pedidos más grandes al saber que pueden protegerlos?
+
+La prueba es gratis dentro de la cuota personal de GitHub Free: 120 horas-núcleo y 15 GB-mes de almacenamiento al mes. Con dos núcleos, el saldo completo equivale a 60 horas de uso. AL TERMINAR, apaguen su computadora aquí:
+https://github.com/codespaces
+Busquen vigia-viru → tres puntos ⋯ → Stop codespace. Si solo cierran la pestaña, puede seguir encendida.
+
+Guía con imágenes para seguir la prueba:
+https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Guia_Vigia_Viru.pdf
+
+Texto de la propuesta para la hackathon:
+https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Concepto_24.md
+```
