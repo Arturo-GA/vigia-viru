@@ -2,12 +2,14 @@
 
 Mesa de atención para un asesor de microfinanzas durante una interrupción climática. Se puede seleccionar un negocio, revisar sus días de inventario y el cruce declarado del puente, registrar una atención y comparar cuántos casos urgentes se resuelven antes de su plazo. El corredor y el aviso son históricos. Los 30 negocios y sus desenlaces son simulados.
 
-**[Probar V19 gratis en GitHub](docs/V19.md)** · **[Usar la demo completa en Codespaces](https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1)** · **[Leer la guía ilustrada (PDF)](docs/Guia_Vigia_Viru.pdf)**
+**[Abrir la aplicación interactiva de Virú](https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1)**
+
+[Ver capturas del caso V19](docs/V19.md) · [Leer la guía ilustrada (PDF)](docs/Guia_Vigia_Viru.pdf)
 
 ## Entrar por primera vez
 
 1. Inicia sesión con la cuenta invitada y [acepta tu invitación al repositorio](https://github.com/Arturo-GA/vigia-viru/invitations).
-2. Para la prueba guiada, abre **Probar V19 gratis en GitHub** y compara las dos colas directamente en el repositorio. Para la demo completa en Codespaces, pulsa **Create a new codespace** la primera vez o **Resume this codespace** si ya lo probaste. Cada integrante usa su propio entorno y su propia cuota.
+2. Abre **Abrir la aplicación interactiva de Virú**. GitHub te ofrece crear tu entorno privado la primera vez (**Create a new codespace**) o retomar el que ya tienes (**Resume this codespace**). Cada integrante usa su propia cuenta y su cuota. El enlace abre en el navegador.
 3. Abre **Vigia_Viru.ipynb** si el editor no lo muestra ya. Baja a la mesa interactiva. **V19** aparece seleccionado. Usa **Priorizar por → Alerta distrital** para cambiar la lista. Los controles funcionan directamente en el cuaderno y el turno dura hasta que vuelvas a abrirlo.
 4. Cuando termines, abre [tus Codespaces](https://github.com/codespaces) y selecciona **… → Stop codespace**. Desde esa misma lista puedes retomar tu entorno. [Documentación de GitHub sobre puertos privados](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace)
 
