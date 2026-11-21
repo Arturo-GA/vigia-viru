@@ -2,14 +2,21 @@
 
 Mesa de atención para un asesor de microfinanzas durante una interrupción climática. Se puede seleccionar un negocio, revisar sus días de inventario y el cruce declarado del puente, registrar una atención y comparar cuántos casos urgentes se resuelven antes de su plazo. El corredor y el aviso son históricos. Los 30 negocios y sus desenlaces son simulados.
 
-**[Abrir en GitHub Codespaces](https://codespaces.new/Arturo-GA/vigia-viru)** con una cuenta que tenga acceso al repositorio y Codespaces habilitado. Al crear el entorno, la demo arranca en el puerto 8000. Si la vista previa no se abre sola, selecciona **Ports → 8000 → Open in Browser**. Conserva la visibilidad privada del puerto. [Guía de GitHub Codespaces](https://docs.github.com/en/codespaces/quickstart)
+**[Leer la guía ilustrada en GitHub (PDF)](docs/Guia_Vigia_Viru.pdf)** · **[Abrir la demo privada en el navegador](https://codespaces.new/Arturo-GA/vigia-viru)**
+
+## Entrar por primera vez
+
+1. Inicia sesión en GitHub. Si eres integrante del equipo, acepta primero la invitación al repositorio.
+2. Abre el enlace a la demo de arriba. Selecciona **main** y pulsa **Create codespace**. Cada integrante abre su propio entorno.
+3. Al terminar el arranque aparecerá **Mesa de atención**. Si ves el editor, abre **Ports / Puertos**, busca **8000 · Vigía Virú** y pulsa el icono del globo (**Open in Browser**). La visibilidad del puerto debe indicar **Private**.
+4. Cuando termines, abre [tus Codespaces](https://github.com/codespaces) y selecciona **… → Stop codespace**. Desde esa misma lista puedes retomar tu entorno. [Documentación de GitHub sobre puertos privados](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace)
 
 ![Mesa de atención de Vigía Virú, con la cola de negocios y la explicación que ve el asesor](docs/mesa.png)
 
 ## Probar el turno
 
-1. En **Mesa de atención**, selecciona un negocio y registra una gestión de seis minutos.
-2. En **Ensayo comparativo**, contrasta la alerta distrital, el inventario y la IA con el mismo tiempo. Revisa los identificadores y los casos omitidos.
+1. En **Mesa de atención**, deja **Modelo de IA** y **Todos**. Abre **V19 · Verduras**. Mira su día de reserva, la declaración de cruce y el plazo de 30 minutos. Pulsa **Registrar atención** y **Confirmar atención**. Si es tu primera gestión, quedan 54 minutos.
+2. En **Ensayo comparativo**, selecciona **60 min**. En **Auditar el orden de atención**, alterna entre **Modelo de IA** y **Alerta distrital**. La IA atiende a V19 en el minuto 24. La alerta deja a ese negocio fuera de las primeras diez gestiones.
 3. En **Impacto y escala**, cambia el margen del comerciante, los costos de la Caja o la cobertura regional para ver cómo cambia el resultado.
 
 En el turno de 60 minutos, la alerta y el inventario atendieron a tiempo a **1 de 4** negocios urgentes cada uno. La regresión logística atendió a **2 de 4**. En otras 500 cohortes sintéticas, las medias fueron 0,82, 1,42 y 1,59, respectivamente. La validación con comerciantes reales sigue pendiente.
