@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es-PE">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#103b33"><title>Vigía · Mesa de atención de Virú</title><link rel="stylesheet" href="estilo.css"><script src="datos.js" defer></script><script src="app.js" defer></script></head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<aside class="sidebar">
+  <div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d7f387"/><g fill="none" stroke="#183e32" stroke-width="2.25" stroke-linecap="round"><path d="M7 20q6-9 13 0t13 0M9 15q5-6 11 0t11 0M9 25q5-6 11 0t11 0"/></g></svg><div>Vigía<span>Continuidad comercial</span></div></div>
+  <nav aria-label="Navegación principal"><button data-tab="desk"><i data-icon="grid"></i>Mesa de atención</button><button data-tab="trial"><i data-icon="compare"></i>Ensayo comparativo</button><button data-tab="impact"><i data-icon="growth"></i>Impacto y escala</button><button data-tab="method"><i data-icon="layers"></i>Modelo y fuentes</button></nav>
+  <div class="sidefoot"><span class="sidepoint"></span><div>Demo de Cajathon<small>RIE-01 · Riesgo climático</small></div></div>
+</aside>
+<main id="main" tabindex="-1">
+  <div class="topline"><span><i data-icon="pin"></i> La Libertad <b>/</b> Corredor Virú</span><span class="sim"><i></i>Simulación histórica</span></div>
+  <section id="desk" class="view">
+    <header class="viewhead"><div><h1>Mesa de atención</h1><p>Prioriza los negocios que aún pueden evitar un faltante.</p></div><button class="button ghost" id="guide"><i data-icon="info"></i>Cómo funciona</button></header>
+    <div class="hero">
+      <section class="mapcard" aria-label="Mapa esquemático del corredor"><div class="maphead"><span class="cap"><span class="live"></span>Aviso de lluvias</span><span class="mapdate">14 MAR 2017</span></div><h2>Corredor Virú</h2><div id="mapart"></div><div class="mapfoot"><span><b class="linekey"></b>Panamericana Norte</span><span>Esquema geográfico</span></div></section>
+      <section class="turn"><div class="panelhead"><h2>Mi turno</h2><i data-icon="clock"></i></div><div class="largenum"><span id="timeleft">60</span> <small>min disponibles</small></div><div class="progress"><span id="progress"></span></div><div class="turngrid"><div><strong id="pending">30</strong><span>Pendientes</span></div><div><strong id="managed">0</strong><span>Atendidos</span></div><div><strong>3</strong><span>Distritos</span></div></div><button class="quiet" id="logbtn"><i data-icon="list"></i>Ver registro del turno</button></section>
+    </div>
+    <div class="deskgrid">
+      <section class="queue panel"><div class="panelhead"><div><span class="eyebrow">BANDEJA DEL ASESOR</span><h2>Cola de atención</h2></div><span class="badge" id="qcount"></span></div>
+        <div class="filters"><label>Priorizar por<select id="ordering"><option value="model">Modelo de IA</option><option value="stock">Inventario</option><option value="district">Alerta distrital</option></select></label><label>Distrito<select id="filter"><option value="">Todos</option><option>Virú</option><option>Chao</option><option>Trujillo</option></select></label></div>
+        <div class="rows" id="queue"></div><div class="pages"><button class="quiet" id="prev">Anterior</button><span id="page"></span><button class="quiet" id="next">Siguiente</button></div>
+      </section>
+      <section class="detail panel" id="detail" aria-live="polite"></section>
+    </div>
+  </section>
+  <section id="trial" class="view" hidden></section><section id="impact" class="view" hidden></section><section id="method" class="view" hidden></section>
+  <footer>Vigía · Prototipo de Cajathon <span>Negocios y desenlaces simulados</span></footer>
+</main>
+<dialog id="dialog"><div id="dialogbody"></div></dialog><div id="notice" role="status" aria-live="polite"></div>
+</body></html>

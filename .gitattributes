@@ -1,0 +1,12 @@
+* text=auto
+*.py text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.csv text eol=crlf
+prueba_viru/datos/originales/* -text
+*.png binary
+*.xlsx binary
+*.docx binary
+*.pdf binary
