@@ -2,16 +2,18 @@
 
 Mesa de atención para un asesor de microfinanzas durante una interrupción climática. Se puede seleccionar un negocio, revisar sus días de inventario y el cruce declarado del puente, registrar una atención y comparar cuántos casos urgentes se resuelven antes de su plazo. El corredor y el aviso son históricos. Los 30 negocios y sus desenlaces son simulados.
 
-**[Usar la demo privada](https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1)** · **[Ver V19 y comparar las dos colas aquí en GitHub](docs/V19.md)** · **[Leer la guía ilustrada (PDF)](docs/Guia_Vigia_Viru.pdf)**
+**[Usar la demo privada en Codespaces](https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1)** · **[Ver las dos colas en GitHub](docs/V19.md)** · **[Leer la guía ilustrada (PDF)](docs/Guia_Vigia_Viru.pdf)**
 
 ## Entrar por primera vez
 
 1. Inicia sesión con la cuenta invitada y [acepta tu invitación al repositorio](https://github.com/Arturo-GA/vigia-viru/invitations).
-2. Abre **Usar la demo privada** y pulsa **Create a new codespace** la primera vez o **Resume this codespace** si ya lo probaste. El mismo enlace sirve para todos. Cada integrante usa su propio entorno y su propia cuota.
-3. Al terminar el arranque aparecerá **Mesa de atención**. Si ves el editor, abre **Ports / Puertos**, busca **8000 · Vigía Virú** y pulsa el icono del globo (**Open in Browser**). La visibilidad del puerto debe indicar **Private**.
+2. Abre **Usar la demo privada en Codespaces** y pulsa **Create a new codespace** la primera vez o **Resume this codespace** si ya lo probaste. El mismo enlace sirve para todos. Cada integrante usa su propio entorno y su propia cuota.
+3. Abre **Vigia_Viru.ipynb** si el editor no lo muestra ya. Baja a la mesa interactiva. **V19** aparece seleccionado. Usa **Priorizar por → Alerta distrital** para cambiar la lista. Los controles funcionan directamente en el cuaderno y el turno dura hasta que vuelvas a abrirlo.
 4. Cuando termines, abre [tus Codespaces](https://github.com/codespaces) y selecciona **… → Stop codespace**. Desde esa misma lista puedes retomar tu entorno. [Documentación de GitHub sobre puertos privados](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace)
 
 GitHub Free personal incluye 120 horas-núcleo y 15 GB-mes de almacenamiento al mes. Una prueba de 10 minutos con dos núcleos consume 20 minutos-núcleo. Al detener el entorno cesa el cómputo y el almacenamiento sigue contando. [Cuotas y condiciones de GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)
+
+También puedes abrir [el cuaderno en el editor web gratuito de GitHub](https://github.dev/Arturo-GA/vigia-viru/blob/main/Vigia_Viru.ipynb) con una cuenta que tenga acceso al repositorio y al editor. La primera vez, el editor puede pedirte que inicies sesión con GitHub. [Cómo funciona github.dev](https://docs.github.com/en/codespaces/the-githubdev-web-based-editor)
 
 ![Mesa de atención de Vigía Virú, con la cola de negocios y la explicación que ve el asesor](docs/mesa.png)
 

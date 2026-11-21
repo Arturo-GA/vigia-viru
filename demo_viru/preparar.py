@@ -8,8 +8,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ORIGINAL = HERE.parent / "prueba_viru"
+sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(ORIGINAL))
 import ensayo
+from demo_viru.cuaderno import actualizar_cuaderno, html_autonomo
 
 MINUTES = 6
 METHODS = ("district", "stock", "model")
@@ -103,13 +105,8 @@ def main():
                "outcomes":outcome,"weights":w,"benchmark":stats,"roads":roads,"bridge":geo.bridge,
                "reference":check}
     (HERE/"dist"/"datos.js").write_text("window.VIRU_DATA="+json.dumps(dataset,ensure_ascii=False,separators=(",",":"))+";\n", encoding="utf8")
-    dist = HERE / "dist"
-    html = (dist/"index.html").read_text(encoding="utf8")
-    html = html.replace('<link rel="stylesheet" href="estilo.css">', '<style>'+ (dist/"estilo.css").read_text(encoding="utf8")+'</style>')
-    for script in ["datos.js","app.js"]:
-        html = html.replace(f'<script src="{script}" defer></script>', "")
-        html = html.replace("</body>", "<script>"+(dist/script).read_text(encoding="utf8")+"</script></body>")
-    (HERE.parent/"Demo_Viru.html").write_text(html, encoding="utf8")
+    (HERE.parent/"Demo_Viru.html").write_text(html_autonomo(), encoding="utf8")
+    actualizar_cuaderno()
     print(json.dumps({"primary":check,"holdout":stats,"weights":w},ensure_ascii=True))
 
 
