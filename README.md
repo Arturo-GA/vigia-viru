@@ -1,17 +1,19 @@
 # Vigía Virú
 
+**¿Estás viendo este README dentro de Codespaces? [Abrir la mesa del asesor con V19](./Vigia_Viru.ipynb).** También puedes pulsar el icono **Explorador** (dos hojas, a la izquierda) y hacer doble clic en **Vigia_Viru.ipynb**. Los controles están guardados en el cuaderno. Basta con bajar a **Cola de atención**.
+
 Mesa de atención para un asesor de microfinanzas durante una interrupción climática. Se puede seleccionar un negocio, revisar sus días de inventario y el cruce declarado del puente, registrar una atención y comparar cuántos casos urgentes se resuelven antes de su plazo. El corredor y el aviso son históricos. Los 30 negocios y sus desenlaces son simulados.
 
-**[Abrir la aplicación interactiva de Virú](https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1)**
+**[Desde GitHub, iniciar o retomar mi Codespace privado](https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1)**
 
 [Ver capturas del caso V19](docs/V19.md) · [Leer la guía ilustrada (PDF)](docs/Guia_Vigia_Viru.pdf)
 
 ## Entrar por primera vez
 
 1. Inicia sesión con la cuenta invitada y [acepta tu invitación al repositorio](https://github.com/Arturo-GA/vigia-viru/invitations).
-2. Abre **Abrir la aplicación interactiva de Virú**. GitHub te ofrece crear tu entorno privado la primera vez (**Create a new codespace**) o retomar el que ya tienes (**Resume this codespace**). Cada integrante usa su propia cuenta y su cuota. El enlace abre en el navegador.
+2. Abre el enlace para iniciar o retomar tu Codespace. GitHub te ofrece crear tu entorno privado la primera vez (**Create a new codespace**) o retomar el que ya tienes (**Resume this codespace**). Cada integrante usa su propia cuenta y su cuota. El enlace abre en el navegador.
 3. Abre **Vigia_Viru.ipynb** si el editor no lo muestra ya. Baja a la mesa interactiva. **V19** aparece seleccionado. Usa **Priorizar por → Alerta distrital** para cambiar la lista. Los controles funcionan directamente en el cuaderno y el turno dura hasta que vuelvas a abrirlo.
-4. Cuando termines, abre [tus Codespaces](https://github.com/codespaces) y selecciona **… → Stop codespace**. Desde esa misma lista puedes retomar tu entorno. [Documentación de GitHub sobre puertos privados](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace)
+4. **Al terminar,** abre [tus Codespaces](https://github.com/codespaces) y pulsa **… → Stop codespace** junto a tu sesión. Cerrar la pestaña deja el entorno encendido hasta que expire por inactividad. [Cómo detener un Codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/stopping-and-starting-a-codespace)
 
 GitHub Free personal incluye 120 horas-núcleo y 15 GB-mes de almacenamiento al mes. Una prueba de 10 minutos con dos núcleos consume 20 minutos-núcleo. Al detener el entorno cesa el cómputo y el almacenamiento sigue contando. [Cuotas y condiciones de GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)
 
