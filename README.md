@@ -6,7 +6,7 @@ Mesa de atención para un asesor de microfinanzas durante una interrupción clim
 
 **[Desde GitHub, iniciar o retomar mi Codespace privado](https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1)**
 
-[Ver capturas del caso V19](docs/V19.md) · [Leer la guía ilustrada (PDF)](docs/Guia_Vigia_Viru.pdf)
+[Guía para usar la demo con V19](docs/V19.md) · [PDF del proyecto, el piloto, los costos y el alcance](docs/Guia_Vigia_Viru.pdf)
 
 ## Entrar por primera vez
 
