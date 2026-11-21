@@ -12,7 +12,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 HERE = Path(__file__).resolve().parent
 MEDIA = HERE.parent / "demo_viru" / "dist" / "media"
-QUICK = "https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1"
+QUICK = "https://codespaces.new/Arturo-GA/vigia-viru/tree/prevencion-mercados?quickstart=1"
 REPO = "https://github.com/Arturo-GA/vigia-viru"
 GUIDE = REPO + "/blob/main/docs/Guia_Vigia_Viru.pdf"
 CONCEPT = REPO + "/blob/main/docs/Concepto_24.md"
@@ -157,7 +157,7 @@ def make_pdf():
     y = g.start("02  /  Entrar y salir", "Abre la demo desde el navegador", "GitHub aloja el proyecto privado del equipo. Un Codespace es una computadora temporal que usas desde el navegador. Puede abrirse Vigía directamente o aparecer el editor. Cada compañero usa su propia sesión.")
     y = g.step(y, 1, "Entra con tu cuenta invitada", "Si aún te falta aceptar la invitación, abre la dirección siguiente e inicia sesión. Si ya puedes ver el repositorio, continúa al paso 2.")
     y = g.url(y-10, REPO+"/invitations")
-    y = g.step(y, 2, "Crea tu propio Codespace la primera vez", "Abre el inicio rápido. En «Create codespace», pulsa «Create a new codespace» o «Create codespace». Si ya usaste tu propio entorno y aparece «Previous session found», pulsa «Resume this codespace». En esa pantalla, «Create a new one» crearía otro.")
+    y = g.step(y, 2, "Crea tu sesión de prevención la primera vez", "Usa el enlace de abajo aunque hayas probado V19. La primera vez, pulsa «Create codespace» o «Create a new codespace». Solo si ya creaste una sesión de «prevencion-mercados», elige «Resume this codespace».")
     y = g.url(y-10, QUICK)
     y = g.step(y, 3, "Del editor a la aplicación", "Si ves README o un cuaderno, busca «Puertos» o «Ports» en el panel inferior. En la fila 8000 pulsa el globo «Open in Browser». La demo abre en otra pestaña y dice «¿Dónde invertir antes de la lluvia?». Si no ves Puertos, pulsa Ctrl + Shift + P y busca «Ports: Focus on Ports View».")
     y = g.step(y, 4, "Cuando acabes, detén la computadora", "Abre la dirección siguiente. En la fila de tu Codespace pulsa «…» y elige «Stop codespace». Cerrar solo la pestaña puede dejar la computadora encendida.")

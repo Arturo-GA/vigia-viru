@@ -30,9 +30,9 @@ if __name__ == "__main__":
         dict(cell_type="markdown",id="inicio",metadata={},source=[
             "# Vigía · Antes de que se inunde un mercado\n\n",
             "Si el agua malogra los productos de un puesto, el comerciante puede quedarse sin dinero para comprar mercadería y pagar su préstamo. En esta demo decides cómo podría ayudar Caja Trujillo con S/ 1 200 y 48 horas.\n\n",
-            "Si GitHub te muestra este cuaderno en el editor, abre **Puertos (Ports)** en el panel inferior y pulsa el **globo de la fila 8000**. En la pantalla **¿Dónde invertir antes de la lluvia?**, prueba **Solo prevención** y luego **Aporte del proveedor**. Mira cuánto pagaría la Caja en cada caso."]),
+            "Prueba la aplicación que aparece debajo. Pulsa **Solo prevención** y luego **Aporte del proveedor**. ¿En qué mercado invertirías ahora? Si prefieres verla a pantalla completa, abre **Puertos (Ports)** en el panel inferior y pulsa el **globo de la fila 8000**."]),
         dict(cell_type="code",id="comite",metadata={},execution_count=1,source=["from demo_viru.cuaderno import mostrar\n","mostrar()"],
              outputs=[dict(output_type="display_data",metadata={},data={"text/html":[marco()],"text/plain":["Vigía · Comité de prevención"]})])]
     book=dict(nbformat=4,nbformat_minor=5,metadata={"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"}},cells=cells)
-    (HERE.parent/"Vigia_Viru.ipynb").write_text(json.dumps(book,ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
+    (HERE.parent/"Prevencion_Mercados.ipynb").write_text(json.dumps(book,ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
     (HERE.parent/"Demo_Viru.html").write_text(html_autonomo(),encoding="utf-8")

@@ -14,12 +14,12 @@ https://github.com/Arturo-GA/vigia-viru/invitations
 
 **2. Abre el enlace de la demo.** GitHub ejecuta la aplicación en una computadora que te presta por Internet. Esa computadora se llama *Codespace*. Cada persona del grupo usa la suya desde el navegador.
 
-https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1
+https://codespaces.new/Arturo-GA/vigia-viru/tree/prevencion-mercados?quickstart=1
 
 | Qué te muestra GitHub | Qué debes hacer |
 |---|---|
-| **Create codespace**, la primera vez que usas este proyecto | Pulsa **Create a new codespace** (o **Create codespace**) y espera a que se prepare tu computadora. |
-| **Resume codespace**, si **tú ya creaste** una para este proyecto | Pulsa **Resume this codespace** para retomarla. En esa pantalla, **Create a new one** crearía otra distinta. |
+| **Create codespace**, la primera vez que abres **prevencion-mercados** | Pulsa **Create a new codespace** (o **Create codespace**). Esto también se aplica si antes solo usaste la demo de llamadas. |
+| **Resume codespace**, si **tú ya creaste** una para **prevencion-mercados** | Comprueba que muestra **prevencion-mercados** y pulsa **Resume this codespace**. |
 
 **3. Reconoce la pantalla.** Si ya lees **«¿Dónde invertir antes de la lluvia?»**, llegaste a la aplicación. Si ves un editor con archivos o el título **README.md**, estás en la carpeta del proyecto. Abajo, en el panel que tiene pestañas como **Terminal**, abre **Puertos** o **Ports**. Busca la fila **8000** y pulsa el **globo 🌐** de esa fila (**Abrir en el explorador / Open in Browser**). El 8000 es el número que identifica a Vigía dentro de tu computadora virtual. El enlace de la demo del paso 2 sirve a todo el equipo. La dirección que se abre con el globo es personal.
 
@@ -36,7 +36,7 @@ https://docs.github.com/en/billing/concepts/product-billing/github-codespaces
 
 - **No encuentro Puertos.** En el editor, pulsa **Ctrl + Shift + P** (en Mac, **Cmd + Shift + P**), busca **Ports: Focus on Ports View** y abre esa opción. Si todavía está preparando el entorno, espera a que termine.
 - **El puerto 8000 sigue sin aparecer.** Abre **Terminal → New Terminal / Nueva terminal**, escribe `bash .devcontainer/iniciar.sh` y pulsa Enter. Abre el enlace privado que aparece al final.
-- **Veo la antigua demo de llamadas o faltan las cuatro tarjetas.** Si estás retomando un entorno anterior, en esa terminal escribe `git pull --ff-only` y pulsa Enter. Después ejecuta `bash .devcontainer/iniciar.sh` y recarga la aplicación. Si Git avisa que hay cambios propios que impiden la actualización, puedes conservar ese trabajo y crear otro entorno desde la rama principal.
+- **Veo «Mesa de atención», «V19» o el cuaderno Vigia_Viru.** Estás en una sesión de la demo anterior. Abre el enlace del paso 2 en otra pestaña. La versión preventiva abre **Prevencion_Mercados.ipynb** con los cuatro escenarios y también se puede usar a pantalla completa desde **Puertos → 8000 → 🌐**.
 - **GitHub muestra 404 o pide iniciar sesión.** Comprueba que estás usando la cuenta invitada y que ya aceptaste la invitación al repositorio.
 
 </details>
@@ -87,10 +87,10 @@ Eso es lo que les propongo probar. La demo les da S/ 1 200 y 48 horas para decid
 https://github.com/Arturo-GA/vigia-viru/invitations
 
 2. Para probar la demo, abran:
-https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1
+https://codespaces.new/Arturo-GA/vigia-viru/tree/prevencion-mercados?quickstart=1
 GitHub les presta una computadora en el navegador, llamada Codespace. Cada uno tiene la suya y puede usarla sin instalar nada.
-• Primera vez: pulsen «Create a new codespace» para crearla.
-• Solo si ustedes ya crearon una para este proyecto: pulsen «Resume this codespace» para retomar la misma.
+• Primera vez en la versión preventiva, aunque hayan probado V19: pulsen «Create codespace» o «Create a new codespace».
+• Si ya crearon una para la rama «prevencion-mercados»: pulsen «Resume this codespace».
 
 3. Si ven archivos o un documento llamado README, busquen «Puertos» (Ports) abajo. En la fila 8000, pulsen el globo 🌐. Cuando lean «¿Dónde invertir antes de la lluvia?», ya están en la demo.
 
