@@ -10,3 +10,4 @@ prueba_viru/datos/originales/* -text
 *.xlsx binary
 *.docx binary
 *.pdf binary
+*.sh text eol=lf

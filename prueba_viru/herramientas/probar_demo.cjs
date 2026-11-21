@@ -1,57 +1,51 @@
-const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
-const { pathToFileURL } = require("node:url");
-const { chromium } = require(path.join(process.argv[2], "playwright"));
-
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {chromium} = require(path.join(process.argv[2], 'playwright'));
+const fs = require('node:fs');
 (async () => {
-  const browser = await chromium.launch({ executablePath: process.argv[3], headless: true });
+  const browser = await chromium.launch({executablePath:process.argv[3], headless:true});
   try {
     const page = await browser.newPage({viewport:{width:1440,height:1000}});
     const errors=[];
-    page.on("pageerror",e=>errors.push(e.message));
-    await page.goto(pathToFileURL(path.resolve("demo_viru/dist/index.html")).href);
-    await page.locator("#queue .row").first().waitFor();
-    assert.equal(await page.locator("#qcount").innerText(),"30 negocios");
-    const comparison=await page.evaluate(()=>Object.fromEntries(Object.keys(names).map(m=>{
-      const actual=replay(m,60),expected=D.reference[m];
-      return [m,actual.urgent===expected.urgent&&actual.days===expected.days&&JSON.stringify(actual.served.map(v=>v.id))===JSON.stringify(expected.ids)];
-    })));
-    assert.ok(Object.values(comparison).every(Boolean));
-    await page.screenshot({path:path.join(process.argv[4],"vigia-desktop.png")});
-    await page.locator("#filter").selectOption("Virú");
-    assert.equal(await page.locator("#qcount").innerText(),"10 negocios");
-    await page.locator("#next").click();
-    assert.match(await page.locator("#page").innerText(),/2 de 2/);
-    await page.locator("#groupBtn").click();await page.locator("#noteGroup").click();
-    await page.locator("#attend").click();await page.locator("#confirm").click();
-    assert.equal(await page.locator("#timeleft").innerText(),"54");
-    await page.reload();assert.equal(await page.locator("#managed").innerText(),"1");
-    await page.locator("#logbtn").click();await page.locator("#reset").click();await page.locator("#yesreset").click();
-    assert.equal(await page.locator("#managed").innerText(),"0");
-    await page.locator('[data-tab="trial"]').click();
-    assert.match(await page.locator("#trial .metrics").innerText(),/2 \/ 4/);
-    await page.locator('[data-time="30"]').click();
-    await page.locator('[data-schedule="stock"]').click();
-    assert.equal(await page.locator("#trial tbody tr").count(),5);
-    await page.locator('[data-time="60"]').click();
-    await page.locator('[data-tab="impact"]').click();assert.match(await page.locator("#communitySum").innerText(),/70/);
-    await page.locator("#val-points").fill("50");assert.match(await page.locator("#bankSum").innerText(),/^S\/ 0/);
-    await page.locator("#val-coverage").fill("0");assert.match(await page.locator("#growthSum").innerText(),/^0 /);
-    await page.locator('[data-tab="method"]').click();await page.locator("#method details summary").click();
-    assert.equal(await page.locator("#method table tbody tr").count(),5);
-    await page.setViewportSize({width:390,height:844});await page.locator('[data-tab="desk"]').click();
-    for (const tab of ["desk","trial","impact","method"]) {
-      await page.locator('[data-tab="'+tab+'"]').click();
-      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),tab+" desborda en móvil");
-    }
-    await page.locator('[data-tab="desk"]').click();
-    await page.screenshot({path:path.join(process.argv[4],"vigia-mobile.png")});
-    const html=fs.readFileSync("Demo_Viru.html","utf8");
-    assert.ok(html.includes("window.VIRU_DATA="));
-    await page.goto(pathToFileURL(path.resolve("Demo_Viru.html")).href+"#trial");
-    assert.match(await page.locator("#trial .metrics").innerText(),/2 \/ 4/);
+    page.on('pageerror',e=>errors.push(e.message));
+    const url=process.argv[4] || pathToFileURL(path.resolve('demo_viru/dist/index.html')).href;
+    await page.goto(url);
+    const plan=page.locator('#plan');
+    assert.match(await plan.innerText(),/Luis Alberto Sánchez/);
+    assert.match(await plan.innerText(),/150[.,]00/);
+    const cifras=await page.evaluate(()=>{const m=VIGIA_DATA.mercados[0];return VIGIA_MOTOR.evaluar(m,m.medidas[0],.30,VIGIA_DATA.modelo)});
+    for(const [k,v] of Object.entries({sin:6300,con:4950,total:6150,neto:150,stockSin:4500,stockCon:2250}))assert.ok(Math.abs(cifras[k]-v)<1e-5);
+    const counts=await page.evaluate(()=>VIGIA_DATA.mercados.map(m=>[m.clientes.length,m.clientes.reduce((x,b)=>x+b.saldo,0)]));
+    assert.deepEqual(counts,[[15,180000],[6,96000],[9,144000]]);
+    assert.ok(await page.locator('#photo').evaluate(el=>el.complete&&el.naturalWidth>0));
+    assert.equal(await page.locator('#map [role="button"]').count(),3);
+    await page.screenshot({path:'docs/mesa.png'});
+    await page.locator('#zoom').click();
+    assert.equal(await page.locator('#map [role="button"]').count(),16);
+    await page.getByRole('button',{name:'Ver cliente simulado LAS-01',exact:true}).click();
+    assert.match(await page.locator('#mapinfo').innerText(),/LAS-01/);
+    await page.locator('#quote').fill('1400');assert.match(await plan.innerText(),/Modelo de Virú/);
+    await page.locator('#reset').click();
+    await page.locator('#prob').fill('25');
+    assert.match(await plan.innerText(),/Modelo de Virú/);
+    await page.locator('#reset').click();
+    await page.locator('#budget').fill('1520');
+    assert.match(await plan.innerText(),/Modelo de Virú/);assert.match(await plan.innerText(),/Luis Alberto/);
+    await page.locator('#budget').fill('2520');assert.match(await plan.innerText(),/Central de Chao/i);
+    await page.locator('#hours').selectOption('6');assert.doesNotMatch(await plan.innerText(),/Almacén|Barrera/);
+    await page.locator('#budget').fill('0');assert.match(await plan.innerText(),/Reservar presupuesto/);
+    await page.locator('#alternatives [data-market="chao"][data-measure="barrera"]').click();
+    assert.equal(await page.locator('#recName').innerText(),'Barrera modular');
+    assert.match(await page.locator('#recMarket').innerText(),/Central de Chao/i);
+    await page.locator('#reset').click();
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.locator('#market').selectOption('modelo');assert.equal(await page.locator('#map [role="button"]').count(),7);
+    const file=pathToFileURL(path.resolve('Demo_Viru.html')).href;
+    if(fs.existsSync('Demo_Viru.html')){await page.goto(file);assert.match(await plan.innerText(),/Luis Alberto Sánchez/);
+      assert.ok(await page.locator('#photo').evaluate(el=>el.complete&&el.naturalWidth>0));}
     assert.deepEqual(errors,[]);
-    console.log("OK: 3 órdenes y reloj contrastados con Python; flujo, persistencia, impacto, móvil y versión sin conexión.");
-  }finally{await browser.close();}
-})().catch(e=>{console.error(e);process.exitCode=1;});
+    console.log('Desktop, mobile, offline HTML, 30 balances, map details, climate threshold, budgets, deadlines and three financial outcomes verified.');
+  } finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

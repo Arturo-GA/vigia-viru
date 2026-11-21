@@ -1,56 +1,43 @@
-# Vigía Virú
+# Vigía Virú · Comité de prevención
 
-**¿Estás viendo este README dentro de Codespaces? [Abrir la mesa del asesor con V19](./Vigia_Viru.ipynb).** También puedes pulsar el icono **Explorador** (dos hojas, a la izquierda) y hacer doble clic en **Vigia_Viru.ipynb**. Los controles están guardados en el cuaderno. Basta con bajar a **Cola de atención**.
+**[Abrir la demo interactiva en mi Codespace privado](https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1)** · [Guía ilustrada del proyecto (PDF)](docs/Guia_Vigia_Viru.pdf) · [Concepto listo para el formulario](docs/Concepto_24.md)
 
-Mesa de atención para un asesor de microfinanzas durante una interrupción climática. Se puede seleccionar un negocio, revisar sus días de inventario y el cruce declarado del puente, registrar una atención y comparar cuántos casos urgentes se resuelven antes de su plazo. El corredor y el aviso son históricos. Los 30 negocios y sus desenlaces son simulados.
+El comité de Riesgos tiene 48 horas y S/ 1 200 para proteger capital de trabajo ante una posible inundación. ¿Conviene mover mercadería del mercado Luis Alberto Sánchez, elevar inventario en el Modelo de Virú o instalar una barrera en Chao? El mapa permite explorar 30 negocios ficticios. Cambia probabilidad, presupuesto y plazo para comprobar cuándo conviene intervenir y cuándo conviene reservar el dinero.
 
-**[Desde GitHub, iniciar o retomar mi Codespace privado](https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1)**
+## Abrir y cerrar la demo sin descargar nada
 
-[Guía para usar la demo con V19](docs/V19.md) · [PDF del proyecto, el piloto, los costos y el alcance](docs/Guia_Vigia_Viru.pdf)
+1. Entra con tu cuenta de GitHub. Si aún tienes la invitación pendiente, [acéptala aquí](https://github.com/Arturo-GA/vigia-viru/invitations).
+2. [Inicia tu entorno privado](https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1). Elige **Create codespace** la primera vez o **Resume** para retomarlo. Espera a que arranque el servidor.
+3. Si ves el editor o el README, abajo abre **Puertos / Ports → 8000 → icono de globo (Abrir en el explorador)**. Si no ves ese panel, presiona **Ctrl + Shift + P**, escribe **Ports: Focus on Ports View** y elige el comando. Cada integrante abre su propio puerto privado.
+4. **¿Tu entorno todavía muestra la versión de llamadas?** En la terminal ejecuta `git pull --ff-only` y luego `bash .devcontainer/iniciar.sh`. Ese comando imprime el enlace privado de tu demo. Recarga la pestaña del puerto. Si trabajabas en cambios propios, usa un Codespace nuevo desde main.
+5. **Al terminar, [abre tus Codespaces](https://github.com/codespaces) → ⋯ → Stop codespace.** Así detienes el cómputo de inmediato. Cerrar la pestaña puede dejarlo encendido hasta el tiempo de inactividad.
 
-## Entrar por primera vez
+Cada cuenta personal GitHub Free dispone de **120 horas-núcleo y 15 GB-mes** incluidos al mes. Diez minutos en una máquina de dos núcleos consumen veinte minutos-núcleo. Se puede probar dentro del saldo gratuito. Sin método de pago, GitHub bloquea el uso al agotarse la cuota. Al detener el entorno se conserva el almacenamiento hasta eliminarlo. [Cuotas y facturación de GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)
 
-1. Inicia sesión con la cuenta invitada y [acepta tu invitación al repositorio](https://github.com/Arturo-GA/vigia-viru/invitations).
-2. Abre el enlace para iniciar o retomar tu Codespace. GitHub te ofrece crear tu entorno privado la primera vez (**Create a new codespace**) o retomar el que ya tienes (**Resume this codespace**). Cada integrante usa su propia cuenta y su cuota. El enlace abre en el navegador.
-3. Abre **Vigia_Viru.ipynb** si el editor no lo muestra ya. Baja a la mesa interactiva. **V19** aparece seleccionado. Usa **Priorizar por → Alerta distrital** para cambiar la lista. Los controles funcionan directamente en el cuaderno y el turno dura hasta que vuelvas a abrirlo.
-4. **Al terminar,** abre [tus Codespaces](https://github.com/codespaces) y pulsa **… → Stop codespace** junto a tu sesión. Cerrar la pestaña deja el entorno encendido hasta que expire por inactividad. [Cómo detener un Codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/stopping-and-starting-a-codespace)
+## Prueba en tres minutos
 
-GitHub Free personal incluye 120 horas-núcleo y 15 GB-mes de almacenamiento al mes. Una prueba de 10 minutos con dos núcleos consume 20 minutos-núcleo. Al detener el entorno cesa el cómputo y el almacenamiento sigue contando. [Cuotas y condiciones de GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)
+| Acción | Qué observar |
+|---|---|
+| Abre el estado inicial | El plan asigna S/ 1 200 al almacén de Luis Alberto Sánchez. La pérdida esperada de la Caja es S/ 6 300 sin protección y S/ 6 150 incluyendo gasto con protección. |
+| Pulsa **Acercar mercado** y un punto verde | Cada punto representa un cliente ficticio. Verás su giro y saldo simulado. Los círculos naranja representan los tres mercados de referencia. |
+| Baja la probabilidad local del almacén de 30 % a **25 %** | El almacén deja de cubrir su costo. El plan prefiere los estantes de Modelo de Virú. La ficha sigue mostrando la alternativa que estás comparando. |
+| Pulsa **Restablecer**, luego sube el presupuesto a **S/ 1 520** | El comité combina el almacén y los estantes. Con cero presupuesto recomienda reservar. |
+| Examina **Comparación → Ver la cuenta** y prueba una barrera | Verás por separado pérdida de la Caja, desembolso y mercadería conservada, además del umbral que cambia la decisión. |
 
-También puedes abrir [el cuaderno en el editor web gratuito de GitHub](https://github.dev/Arturo-GA/vigia-viru/blob/main/Vigia_Viru.ipynb) con una cuenta que tenga acceso al repositorio y al editor. La primera vez, el editor puede pedirte que inicies sesión con GitHub. [Cómo funciona github.dev](https://docs.github.com/en/codespaces/the-githubdev-web-based-editor)
+![Vista del comité de prevención](docs/mesa.png)
 
-![Mesa de atención de Vigía Virú, con la cola de negocios y la explicación que ve el asesor](docs/mesa.png)
+## Qué hay detrás
 
-## Probar el turno
+Una regresión ajustada sobre cohortes sintéticas estima el cambio de probabilidad de impago según merma y días de cierre. Un optimizador compara combinaciones de medidas dentro del dinero y tiempo disponibles. El INEI identifica los mercados. CENEPRED documenta el peligro de inundación de Puente Virú. Las afiliaciones, puntos de negocios, saldos, probabilidades, costos y efectos de cada medida son supuestos. En campo se verificarían seguridad, cotizaciones, adopción y compras. El reducido margen bancario inicial hace especialmente importante cotizar el depósito.
 
-1. En **Mesa de atención**, deja **Modelo de IA** y **Todos**. Abre **V19 · Verduras**. Mira su día de reserva, la declaración de cruce y el plazo de 30 minutos. Pulsa **Registrar atención** y **Confirmar atención**. Si es tu primera gestión, quedan 54 minutos.
-2. En **Ensayo comparativo**, selecciona **60 min**. En **Auditar el orden de atención**, alterna entre **Modelo de IA** y **Alerta distrital**. La IA atiende a V19 en el minuto 24. La alerta deja a ese negocio fuera de las primeras diez gestiones.
-3. En **Impacto y escala**, cambia el margen del comerciante, los costos de la Caja o la cobertura regional para ver cómo cambia el resultado.
+- [Concepto en Word](docs/Concepto_Viru_RIE01.docx), [guía PDF](docs/Guia_Vigia_Viru.pdf) y [plantilla del piloto de 48 horas](docs/Viru_piloto_48h.xlsx).
+- [Método y reproducción](demo_viru/protocolo.md), [fuentes del mapa](demo_viru/cartografia.md) y [ensayo histórico de la primera propuesta](prueba_viru/README.md).
+- Para desarrollo local, desde la raíz ejecuta `python -m http.server 8000 --bind 127.0.0.1 --directory demo_viru/dist` y abre `http://127.0.0.1:8000/`. El simulador funciona con los recursos incluidos.
 
-En el turno de 60 minutos, la alerta y el inventario atendieron a tiempo a **1 de 4** negocios urgentes cada uno. La regresión logística atendió a **2 de 4**. En otras 500 cohortes sintéticas, las medias fueron 0,82, 1,42 y 1,59, respectivamente. La validación con comerciantes reales sigue pendiente.
+## Mensaje para el grupo
 
-## Ejecutar en tu equipo
+Equipo, vamos a probar qué haría Caja Trujillo antes de una inundación si solo tuviera S/ 1 200. En la demo pueden comparar tres mercados y ver cuándo un almacén, estantes o una barrera protegerían más mercadería y reducirían pérdidas de la Caja. Los negocios y los montos son simulados.
 
-Con Python 3.10 o posterior, desde la raíz del clon:
+Si les falta, [acepten la invitación](https://github.com/Arturo-GA/vigia-viru/invitations). Luego [abran la demo](https://codespaces.new/Arturo-GA/vigia-viru?quickstart=1). Si aparece el editor, entren a **Puertos → 8000 → 🌐**. Prueben bajar de 30 % a 25 % la probabilidad en Luis Alberto Sánchez y miren adónde se mueve el presupuesto. [Aquí está la guía PDF](https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Guia_Vigia_Viru.pdf).
 
-```shell
-python -m http.server 8000 --bind 127.0.0.1 --directory demo_viru/dist
-```
-
-Abre [la mesa de atención en tu navegador](http://127.0.0.1:8000/). La demo funciona sin claves de API y guarda el turno manual en el navegador.
-
-## Reproducir los resultados
-
-```shell
-python prueba_viru/ensayo.py
-python demo_viru/preparar.py
-```
-
-El primer comando reconstruye el ensayo original de priorización. El segundo entrena el clasificador con 1.000 cohortes independientes, añade los plazos ficticios del turno y genera los datos de la demo. Ambos usan la biblioteca estándar de Python y las fuentes incluidas.
-
-- [Protocolo de atención a tiempo](demo_viru/protocolo.md)
-- [Qué cambia con el Comunicado n.º 5 y cuánto aporta saber la ruta](demo_viru/protocolo.md#qué-cambia-con-el-comunicado-nº-5)
-- [Análisis original de rutas y abastecimiento](prueba_viru/README.md)
-- [Los 30 negocios simulados](prueba_viru/resultados/negocios_30.csv)
-- [Fuentes, enlaces de origen y huellas SHA-256](prueba_viru/datos/fuentes.csv)
-- [Concepto del desafío y presupuesto del piloto](docs/)
+Codespaces es una computadora en el navegador. Cada cuenta personal Free tiene 120 horas-núcleo y 15 GB-mes al mes. Esta prueba de diez minutos usa veinte minutos-núcleo en la máquina de dos núcleos y cabe en la cuota si tienen saldo. **Al terminar, [vayan a sus Codespaces](https://github.com/codespaces) → ⋯ → Stop codespace** para detener el cómputo.

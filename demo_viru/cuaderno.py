@@ -1,45 +1,35 @@
-"""Empaqueta la mesa existente para el navegador o para el visor de cuadernos."""
+"""Empaqueta la misma aplicación del puerto privado para un cuaderno o navegador local."""
+import base64
 import json
 from html import escape
 from pathlib import Path
 
-
 HERE = Path(__file__).resolve().parent
-
 
 def html_autonomo():
     dist = HERE / "dist"
     page = (dist / "index.html").read_text(encoding="utf-8")
     css = (dist / "estilo.css").read_text(encoding="utf-8")
     page = page.replace('<link rel="stylesheet" href="estilo.css">', f"<style>{css}</style>")
-    for script in ("datos.js", "app.js"):
-        page = page.replace(f'<script src="{script}" defer></script>', "")
+    images = {p.stem:"data:image/jpeg;base64,"+base64.b64encode(p.read_bytes()).decode("ascii") for p in sorted((dist / "media").glob("*.jpg"))}
+    page = page.replace('<script src="datos.js">', '<script>window.VIGIA_IMAGES = '+json.dumps(images)+'</script><script src="datos.js">')
+    for script in ("datos.js", "cartografia.js", "motor.js", "mapa.js", "app.js"):
         code = (dist / script).read_text(encoding="utf-8")
-        page = page.replace("</body>", f"<script>{code}</script></body>")
+        page = page.replace(f'<script src="{script}"></script>', f"<script>{code}</script>")
     return page
 
+def marco():
+    return '<iframe title="Comité de prevención de Vigía" sandbox="allow-scripts allow-popups" style="width:100%;height:900px;border:0" srcdoc="'+escape(html_autonomo(),quote=True)+'"></iframe>'
 
-def marco_mesa():
-    focus = """<script>document.querySelector('[data-case="V19"]')?.click();</script>"""
-    page = html_autonomo().replace("</body>", focus + "</body>")
-    return ('<iframe title="Mesa de atención de Virú" sandbox="allow-scripts allow-popups" '
-            'style="width:100%;height:840px;border:0" '
-            f'srcdoc="{escape(page, quote=True)}"></iframe>')
-
-
-def mostrar_mesa():
+def mostrar():
     from IPython.display import HTML, display
-    display(HTML(marco_mesa()))
-
-
-def actualizar_cuaderno():
-    path = HERE.parent / "Vigia_Viru.ipynb"
-    book = json.loads(path.read_text(encoding="utf-8"))
-    cell = next(cell for cell in book["cells"] if cell["id"] == "mesa")
-    cell["source"] = ["from demo_viru.cuaderno import mostrar_mesa\n", "mostrar_mesa()"]
-    cell["outputs"][0]["data"]["text/html"] = [marco_mesa()]
-    path.write_text(json.dumps(book, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-
+    display(HTML(marco()))
 
 if __name__ == "__main__":
-    actualizar_cuaderno()
+    cells = [
+        dict(cell_type="markdown",id="inicio",metadata={},source=["# Vigía · Comité de prevención\n","En Codespaces abre **Puertos → 8000 → Abrir en el explorador** para usar la aplicación completa. Este cuaderno también incluye el simulador."]),
+        dict(cell_type="code",id="comite",metadata={},execution_count=1,source=["from demo_viru.cuaderno import mostrar\n","mostrar()"],
+             outputs=[dict(output_type="display_data",metadata={},data={"text/html":[marco()],"text/plain":["Vigía · Comité de prevención"]})])]
+    book=dict(nbformat=4,nbformat_minor=5,metadata={"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"}},cells=cells)
+    (HERE.parent/"Vigia_Viru.ipynb").write_text(json.dumps(book,ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
+    (HERE.parent/"Demo_Viru.html").write_text(html_autonomo(),encoding="utf-8")

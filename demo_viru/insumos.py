@@ -1,37 +1,16 @@
-"""Compara acceso a la declaración de ruta con el mismo reloj de 60 minutos."""
-import json
-from collections import Counter
-
-from preparar import HERE, cohort, ensayo, run
-
-
-def main():
-    snapshot = (HERE / "dist" / "datos.js").read_text(encoding="utf-8").strip()
-    saved = json.loads(snapshot.removeprefix("window.VIRU_DATA=").removesuffix(";"))
-    geo = ensayo.Corridor()
-    totals = Counter()
-    seeds = range(900000, 900500)
-    for seed in seeds:
-        rows = cohort(seed, geo)
-        for method in ("district", "stock", "model"):
-            totals[method] += run(rows, method, saved["weights"])["urgent"]
-
-        unknown = [dict(row, route="desconocida") for row in rows]
-        blind = run(unknown, "model", saved["weights"])
-        assert blind["ids"] == run(rows, "stock", saved["weights"])["ids"]
-        totals["model_unknown"] += blind["urgent"]
-
-        # Los plazos y el turno empiezan con la alerta, incluida la recogida de datos.
-        for delay in (5, 15):
-            delayed = [dict(row, deadline=row["deadline"] - delay) for row in rows]
-            served = run(delayed, "model", saved["weights"], budget=60 - delay)
-            totals[f"model_after_{delay}_min"] += served["urgent"]
-
-    for method in ("district", "stock", "model"):
-        assert totals[method] / len(seeds) == saved["benchmark"]["60"][method]
-    for label, count in totals.items():
-        print(f"{label:>20}  {count / len(seeds):.3f}")
-
-
-if __name__ == "__main__":
-    main()
+"""Escenarios declarados. Ningún registro de este archivo corresponde a un cliente."""
+# id, nombre, sector, puestos censados en 2016, lon, lat, participantes, clientes,
+# saldo agregado, existencias a costo, probabilidad del impacto local en 7 días,
+# PD anual base, fracción de daño y días de cierre si ocurre ese impacto.
+MERCADOS = [
+    ("las", "Luis Alberto Sánchez", "Puente Virú", 107, -78.779287, -8.423611, 20, 15, 180000, 30000, .30, .04, .50, 2),
+    ("modelo", "Modelo de Virú", "Virú", 130, -78.753465, -8.413970, 12, 6, 96000, 18000, .24, .04, .34, 1.5),
+    ("chao", "Central de Chao", "Chao", 180, -78.6776218, -8.5405770, 16, 9, 144000, 24000, .28, .05, .48, 2),
+]
+# Costo, fracción del stock dañada con la medida y días de cierre en el evento.
+MEDIDAS = {
+    "las": {"almacen": (1200, .25, 1), "estantes": (600, .39, 2), "barrera": (2600, .24, 1.2)},
+    "modelo": {"almacen": (1100, .19, .7), "estantes": (320, .14, 1.3), "barrera": (1600, .16, .9)},
+    "chao": {"almacen": (1500, .20, .9), "estantes": (700, .34, 1.9), "barrera": (1000, .20, 1.2)},
+}
+NOMBRES = {"almacen": "Almacén compartido", "estantes": "Elevación de stock", "barrera": "Barrera modular"}
