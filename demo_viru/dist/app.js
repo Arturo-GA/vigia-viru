@@ -28,6 +28,31 @@
   let estado=inicial();
   let vistaDibujada='';
   const planes={};
+  const fechaComite = '2026-11-24';
+  const cartas = {
+    pendiente: {firma:false, fin:'2026-11-26', importe:1100, cita:'Borrador sujeto a firma. Proponemos aportar S/ 1 100 a la instalación de la barrera en José Balta hasta el 26 de noviembre.'},
+    vigente: {firma:true, fin:'2026-11-26', importe:1100, cita:'Carta firmada. Nos comprometemos a pagar S/ 1 100 de la barrera en José Balta si la Caja acepta hasta el 26 de noviembre inclusive.'},
+    vencida: {firma:true, fin:'2026-11-23', importe:1100, cita:'Carta firmada. Cubriremos S/ 1 100 de la barrera en José Balta si la Caja acepta hasta el 23 de noviembre inclusive.'}
+  };
+  function revisarCarta() {
+    const carta = cartas[$('carta').value];
+    let motivo = 'La carta está firmada, vigente y cotejada.';
+    if (!carta.firma) motivo = 'Falta la firma del proveedor.';
+    else if (carta.fin < fechaComite) motivo = 'El compromiso venció antes de la reunión.';
+    else if (!$('cotejo').checked) motivo = 'Falta cotejar el texto de la carta.';
+    const aceptable = carta.firma && carta.fin >= fechaComite && $('cotejo').checked;
+    const sedes = structuredClone(window.VIGIA_DATA.mercados);
+    const barrera = med(sedes.find(m => m.id === 'balta'), 'barrera');
+    barrera.aporte = aceptable ? carta.importe : 0;
+    const riesgo = Object.fromEntries(sedes.map(m => [m.id, m.q]));
+    const plan = planificar(sedes, riesgo, estado.presupuesto, modelo, escenarios.proveedor, estado.plazo);
+    const seleccion = plan.lista.map(p => pop(p.mercado).nombre + ' · ' + med(pop(p.mercado),p.medida).nombre);
+    $('citaCarta').textContent = '«' + carta.cita + '»';
+    $('revisionCarta').textContent = motivo + ' Aporte admitido para comparar: ' + sol(barrera.aporte) + '.';
+    $('planCarta').textContent = 'Con esta evidencia: ' + (seleccion.join(' y ') || 'reservar presupuesto') + '. Gasto de la Caja: ' + sol(plan.costo) + '. Beneficio neto esperado: ' + sol(plan.neto) + '.';
+  }
+  $('carta').onchange = () => { $('cotejo').checked = false; revisarCarta(); };
+  $('cotejo').onchange = revisarCarta;
   const option=(value,name)=>new Option(name,value);
   for(const m of mercados)$('market').add(option(m.id,m.nombre+' · '+m.sector));
   for(const [id,caso] of Object.entries(escenarios)){
@@ -114,7 +139,7 @@
   function render(){
     const plan=actualizarPlanes(),m=pop(estado.id),a=med(m,estado.medida);
     const e=evaluar(m,a,estado.q[m.id],modelo,escenarios[estado.caso]);
-    ficha(m,a,e,plan);cuentas(m,a,e);tabla(plan);escala(m,a,e);verMapa();
+    ficha(m,a,e,plan);cuentas(m,a,e);tabla(plan);escala(m,a,e);verMapa();revisarCarta();
   }
   function numeric(id,set){
     const el=$(id);
@@ -131,7 +156,7 @@
   $('zoom').onclick=()=>{estado.cerca=!estado.cerca;estado.cliente=null;verMapa()};
   function explorar(ev){const b=ev.target.closest('[data-measure]');if(b){enfocar(b.dataset.market,b.dataset.measure);render();$('detalle').scrollIntoView()}}
   $('alternatives').onclick=explorar;$('plan').onclick=explorar;
-  $('reset').onclick=()=>{mercados=structuredClone(window.VIGIA_DATA.mercados);estado=inicial();vistaDibujada='';$('budget').value=1200;$('hours').value=48;$('sites').value=10;$('fixed').value=12000;render()};
+  $('reset').onclick=()=>{mercados=structuredClone(window.VIGIA_DATA.mercados);estado=inicial();vistaDibujada='';$('budget').value=1200;$('hours').value=48;$('sites').value=10;$('fixed').value=12000;$('carta').value='pendiente';$('cotejo').checked=false;render()};
   $('modeltext').textContent='Una regresión estima el aumento del impago a partir de la merma de stock y los días de cierre. Se ajustó en '+n(modelo.nTrain)+' cohortes ficticias y se evaluó en otras '+n(modelo.nTest)+'. Error absoluto medio: '+n(modelo.mae)+' puntos de probabilidad, frente a '+n(modelo.maeBase)+' al usar el promedio. Los pedidos y aportes son supuestos del comité. Un optimizador evalúa todas las combinaciones, con una medida como máximo por mercado y ejecución en paralelo. En la fase presencial se contrastaría con priorizar por saldo o por aviso distrital.';
   $('mapSource').textContent=window.VIGIA_MAP?.attribution||'Cartografía y coordenadas referenciales. Ver los créditos del mapa en el repositorio.';
   render();

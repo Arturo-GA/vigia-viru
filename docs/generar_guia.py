@@ -21,7 +21,7 @@ BILL = "https://docs.github.com/en/billing/concepts/product-billing/github-codes
 INEI = "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1447/libro.pdf"
 CEN = "https://sigrid.cenepred.gob.pe/sigridv3/documento/4101"
 PRODUCE = "https://pndp.produce.gob.pe/noticias/produce-destina-s-4-millones-para-proteger-87-mercados-de-abastos-del-norte-frente-al-fenomeno-el-nino/"
-ENFEN = "https://enfen.imarpe.gob.pe/"
+ENFEN = "https://portal.indeci.gob.pe/wp-content/uploads/2026/11/BOLET%C3%8DN-INFORMATIVO-MONITOREO-DE-PELIGROS-Y-PERSPECTIVAS-N%C2%B0320-del-16-11-2026.pdf"
 W, H = A4
 X, WIDTH = 40, W - 80
 GREEN, INK, MUTED, LIGHT, PALE, GOLD = "#114F45", "#172D2A", "#455F58", "#DBE7E0", "#EEF5EE", "#DDF099"
@@ -65,7 +65,7 @@ class Guide:
     def end(self):
         self.rect(X, 790, WIDTH, 1, LIGHT)
         self.txt(X, 804, "CAJATHÓN   /   RIE-01    •    GUÍA DEL EQUIPO", 8, True, MUTED)
-        self.txt(W - 76, 804, f"{self.number:02d}  /  08", 8, True, MUTED)
+        self.txt(W - 76, 804, f"{self.number:02d}  /  09", 8, True, MUTED)
         self.c.showPage()
 
     def sub(self, y, title):
@@ -157,7 +157,7 @@ def make_pdf():
     y = g.start("02  /  Entrar y salir", "Abre la demo desde el navegador", "GitHub aloja el proyecto privado del equipo. Un Codespace es una computadora temporal que usas desde el navegador. Puede abrirse Vigía directamente o aparecer el editor. Cada compañero usa su propia sesión.")
     y = g.step(y, 1, "Entra con tu cuenta invitada", "Si aún te falta aceptar la invitación, abre la dirección siguiente e inicia sesión. Si ya puedes ver el repositorio, continúa al paso 2.")
     y = g.url(y-10, REPO+"/invitations")
-    y = g.step(y, 2, "Crea tu sesión de prevención la primera vez", "Usa el enlace de abajo aunque hayas probado V19. La primera vez, pulsa «Create codespace» o «Create a new codespace». Solo si ya creaste una sesión de «prevencion-mercados», elige «Resume this codespace».")
+    y = g.step(y, 2, "Crea tu sesión de prevención la primera vez", "Abre el enlace de abajo con tu cuenta invitada. La primera vez pulsa «Create new codespace». Si ya creaste una sesión de «prevencion-mercados», elige «Resume this codespace».")
     y = g.url(y-10, QUICK)
     y = g.step(y, 3, "Del editor a la aplicación", "Si ves README o un cuaderno, busca «Puertos» o «Ports» en el panel inferior. En la fila 8000 pulsa el globo «Open in Browser». La demo abre en otra pestaña y dice «¿Dónde invertir antes de la lluvia?». Si no ves Puertos, pulsa Ctrl + Shift + P y busca «Ports: Focus on Ports View».")
     y = g.step(y, 4, "Cuando acabes, detén la computadora", "Abre la dirección siguiente. En la fila de tu Codespace pulsa «…» y elige «Stop codespace». Cerrar solo la pestaña puede dejar la computadora encendida.")
@@ -216,7 +216,15 @@ def make_pdf():
     g.flow(y+2, [("IA crediticia", "Estima el impago bajo cada daño."), ("Evidencia comercial", "Respalda margen y cofinanciamiento."), ("Comité", "Valida supuestos y autoriza el gasto.")])
     g.end()
 
-    y = g.start("08  /  Validación y materiales", "Qué tiene que demostrar el piloto", "En dos días el equipo puede verificar costos, condiciones y conducta observable. Los pedidos pagados, la merma tras una inundación y el impago se confirman con seguimiento.")
+    y = g.start("08  /  Expediente preventivo", "¿Podemos contar con el dinero del proveedor?", "En la demo abre Evidencia y luego «Probar una oferta del proveedor de José Balta». El presupuesto inicial es S/ 1 200 y la reunión simulada ocurre el 24 de noviembre a las 08:00.")
+    y = g.step(y, 1, "Lee la carta", "El borrador ofrece S/ 1 100 para la barrera, pero falta la firma. El comité cuenta con S/ 0 de aporte y recomienda el almacén de Virú. Aunque marques el cotejo, la firma sigue faltando.")
+    y = g.step(y, 2, "Cambia la evidencia y observa el plan", "Elige el compromiso firmado y vigente. Revisa su texto y marca el cotejo. La Caja pagaría S/ 300 por la barrera en José Balta y el beneficio esperado sería S/ 480. Cambia a la carta vencida: a la fecha de la reunión, el aporte vuelve a cero.")
+    y = g.paragraph(y, "Qué automatiza hoy la demo", "Las reglas revisan los campos de tres cartas ficticias precargadas y recalculan la inversión. En un piloto, un aviso oficial actualizado podría abrir una revisión por mercado, conservando fuente, versión y hora.")
+    y = g.paragraph(y, "Qué probaríamos con un agente de lectura", "Si llegan cartas en formatos distintos, un modelo de lenguaje (LLM) propondría campos con la cita original. La agencia revisaría la cita y el comité autorizaría el gasto. Compararíamos 20 documentos con lectura manual, tiempo de corrección y aportes aceptados por error. Seguiríamos con la plantilla si resultara más rápida o más fiable.")
+    y = g.paragraph(y, "Cuándo invertir en datos satelitales", "Al cubrir varias regiones, agregaríamos la lluvia observada por cuenca y hora. En episodios históricos reservados comprobaríamos si permite actuar con más anticipación que el aviso por sí solo, descontando el retraso de publicación. La ubicación del almacén y su seguridad se verifican en campo.")
+    g.end()
+
+    y = g.start("09  /  Validación y materiales", "Qué tiene que demostrar el piloto", "En dos días el equipo puede verificar costos, condiciones y conducta observable. Los pedidos pagados, la merma tras una inundación y el impago se confirman con seguimiento.")
     y = g.step(y, 1, "Día 1 · Recoger la línea de base", "En cada mercado, verificar cotizaciones, capacidad, plazo, permisos y quién pagaría. Usar códigos por comerciante. Registrar pedido anterior, pedido previsto, precio, giro y fecha antes de ofrecer protección.")
     y = g.step(y, 2, "Día 2 · Distinguir intención de compromiso", "Ofrecer plazas y comprobar pedidos aceptados por el proveedor. Comparar el cambio con una lista de espera similar; si los cupos son escasos, sortear entre voluntarios elegibles. Pedir carta o cotización que desglose aporte directo e inversión adicional.")
     y = g.step(y, 3, "Después · Verificar beneficio y escalar", "A 30 días revisar entrega, pago, devoluciones y saldo financiado. A 90 días revisar pagos agregados y a doce meses el impago. Comparar decisiones del modelo frente a alerta distrital y priorización por saldo, bajo igual presupuesto y en un episodio reservado.")
@@ -226,7 +234,7 @@ def make_pdf():
     y = g.para(y, "Concepto para copiar al formulario", size=9.8, bold=True)
     y = g.url(y, CONCEPT)
     y = g.sub(y+1, "Fuentes y hoja del piloto")
-    for title, url in (("INEI · Directorio Nacional de Mercados de Abastos 2016", INEI), ("Municipalidad de Chiclayo · Plan propuesto para once mercados", "https://www.gob.pe/institucion/munichiclayo/noticias/1413591-para-aprobacion-elaboran-plan-de-contingencia-y-continuidad-operativa-para-proteger-a-los-mercados-ante-la-ocurrencia-de-el-nino-costero"), ("CENEPRED · Evaluación de inundación en el sector Puente Virú", CEN), ("PRODUCE · Intervenciones públicas preventivas en mercados", PRODUCE), ("ENFEN · Comunicados oficiales sobre El Niño", ENFEN), ("Excel del piloto · Escenarios, registros y prueba en campo", REPO+"/blob/main/docs/Viru_piloto_48h.xlsx")):
+    for title, url in (("INEI · Directorio Nacional de Mercados de Abastos 2016", INEI), ("Municipalidad de Chiclayo · Plan propuesto para once mercados", "https://www.gob.pe/institucion/munichiclayo/noticias/1413591-para-aprobacion-elaboran-plan-de-contingencia-y-continuidad-operativa-para-proteger-a-los-mercados-ante-la-ocurrencia-de-el-nino-costero"), ("CENEPRED · Evaluación de inundación en el sector Puente Virú", CEN), ("PRODUCE · Intervenciones públicas preventivas en mercados", PRODUCE), ("ENFEN · Comunicado del 13 de noviembre recogido por INDECI", ENFEN), ("Excel del piloto · Escenarios, registros y prueba en campo", REPO+"/blob/main/docs/Viru_piloto_48h.xlsx")):
         y = g.link(y, title, url)
     g.end()
     g.c.save()
@@ -295,7 +303,7 @@ def make_docx():
                 cell._tc.get_or_add_tcPr().append(sh)
             continue
         tab = None
-        if line in ("## Enfoque tecnológico", "## Nivel de desarrollo esperado", "## Cuatro decisiones que puede probar el jurado", "## Alcance y expansión", "## Fuentes verificables"):
+        if line in ("## Enfoque tecnológico", "## Nivel de desarrollo esperado", "## Cuatro decisiones que puede probar el jurado", "## Alcance y expansión", "## Prueba de la automatización", "## Fuentes verificables"):
             doc.add_page_break()
         depth=len(line)-len(line.lstrip("#"))
         if depth and line[depth:depth+1]==" ":

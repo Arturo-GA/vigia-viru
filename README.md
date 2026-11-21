@@ -18,7 +18,7 @@ https://codespaces.new/Arturo-GA/vigia-viru/tree/prevencion-mercados?quickstart=
 
 | Qué te muestra GitHub | Qué debes hacer |
 |---|---|
-| **Create codespace**, la primera vez que abres **prevencion-mercados** | Pulsa **Create a new codespace** (o **Create codespace**). Esto también se aplica si antes solo usaste la demo de llamadas. |
+| Primera visita a **prevencion-mercados** | Pulsa **Create new codespace** y espera a que se abra la aplicación. |
 | **Resume codespace**, si **tú ya creaste** una para **prevencion-mercados** | Comprueba que muestra **prevencion-mercados** y pulsa **Resume this codespace**. |
 
 **3. Reconoce la pantalla.** Si ya lees **«¿Dónde invertir antes de la lluvia?»**, llegaste a la aplicación. Si ves un editor con archivos o el título **README.md**, estás en la carpeta del proyecto. Abajo, en el panel que tiene pestañas como **Terminal**, abre **Puertos** o **Ports**. Busca la fila **8000** y pulsa el **globo 🌐** de esa fila (**Abrir en el explorador / Open in Browser**). El 8000 es el número que identifica a Vigía dentro de tu computadora virtual. El enlace de la demo del paso 2 sirve a todo el equipo. La dirección que se abre con el globo es personal.
@@ -36,7 +36,7 @@ https://docs.github.com/en/billing/concepts/product-billing/github-codespaces
 
 - **No encuentro Puertos.** En el editor, pulsa **Ctrl + Shift + P** (en Mac, **Cmd + Shift + P**), busca **Ports: Focus on Ports View** y abre esa opción. Si todavía está preparando el entorno, espera a que termine.
 - **El puerto 8000 sigue sin aparecer.** Abre **Terminal → New Terminal / Nueva terminal**, escribe `bash .devcontainer/iniciar.sh` y pulsa Enter. Abre el enlace privado que aparece al final.
-- **Veo «Mesa de atención», «V19» o el cuaderno Vigia_Viru.** Estás en una sesión de la demo anterior. Abre el enlace del paso 2 en otra pestaña. La versión preventiva abre **Prevencion_Mercados.ipynb** con los cuatro escenarios y también se puede usar a pantalla completa desde **Puertos → 8000 → 🌐**.
+- **Estoy retomando una sesión y quiero la revisión más reciente.** En la terminal de la rama **prevencion-mercados**, ejecuta `git pull --ff-only` y recarga la pestaña de la aplicación. Si tienes cambios propios que impiden actualizarla, consérvalos y usa **Create a new one** en el enlace del paso 2.
 - **GitHub muestra 404 o pide iniciar sesión.** Comprueba que estás usando la cuenta invitada y que ya aceptaste la invitación al repositorio.
 
 </details>
@@ -57,6 +57,10 @@ Deja el presupuesto y el plazo iniciales. Las tarjetas de la parte superior camb
 **Dónde interviene la IA.** Un modelo entrenado con ejemplos simulados estima cómo podría cambiar la probabilidad de impago si se malogra parte de la mercadería o el negocio cierra varios días. Un cálculo posterior compara las combinaciones que caben en el presupuesto y el plazo. Antes de invertir, la Caja tendría que verificar la exposición, las compras adicionales, la capacidad de las medidas y el aporte real del proveedor.
 
 ## Material para el equipo
+
+**Prueba con una carta.** En **Evidencia → Probar una oferta del proveedor de José Balta**, una carta sin firma aporta S/ 0. Elige la firmada y vigente, lee sus condiciones y marca la casilla de cotejo. Con los recursos iniciales, el comité pasa del almacén de Virú a la barrera de José Balta. Cambia a la carta vencida y observa qué gasto vuelve a convenir. El ejercicio usa documentos ficticios precargados y recalcula al instante.
+
+**Qué implementaríamos en campo.** Una actualización de un aviso oficial abriría un expediente por mercado y episodio. La agencia comprobaría exposición y precios. Un agente documental con modelo de lenguaje (LLM) se probaría únicamente para leer cartas o cotizaciones en formatos distintos, mostrando la cita de respaldo. Los cálculos en soles y el control de vigencia usan reglas. Extenderíamos las series de lluvia a varias cuencas si aportan suficiente anticipación para ejecutar una medida. El concepto incluye cómo medir esa mejora y el costo de operarla.
 
 **Guía PDF.** Para entender el problema, abrir la aplicación y leer la pantalla paso a paso.
 
@@ -89,7 +93,7 @@ https://github.com/Arturo-GA/vigia-viru/invitations
 2. Para probar la demo, abran:
 https://codespaces.new/Arturo-GA/vigia-viru/tree/prevencion-mercados?quickstart=1
 GitHub les presta una computadora en el navegador, llamada Codespace. Cada uno tiene la suya y puede usarla sin instalar nada.
-• Primera vez en la versión preventiva, aunque hayan probado V19: pulsen «Create codespace» o «Create a new codespace».
+• Primera vez en prevención: pulsen «Create new codespace».
 • Si ya crearon una para la rama «prevencion-mercados»: pulsen «Resume this codespace».
 
 3. Si ven archivos o un documento llamado README, busquen «Puertos» (Ports) abajo. En la fila 8000, pulsen el globo 🌐. Cuando lean «¿Dónde invertir antes de la lluvia?», ya están en la demo.

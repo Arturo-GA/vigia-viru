@@ -32,4 +32,14 @@ Desde la raíz, usa `python demo_viru/preparar.py` para ajustar con semilla fija
 
 ## Piloto
 
+### Qué desencadena una nueva decisión
+
+Una agencia recibe una carta para cubrir parte del precio de una medida. En **Evidencia → Probar una oferta del proveedor de José Balta**, el coste total de la barrera procede de la cotización simulada y el aporte procede de una carta independiente. Cambiar la carta invalida el cotejo anterior. Solo cuenta el importe firmado, vigente en la fecha de reunión y cotejado con su texto. El motor repite la comparación con el presupuesto y plazo elegidos. Esta prueba conserva los demás supuestos iniciales y excluye las compras nuevas para aislar el efecto de la carta.
+
+En el piloto la clave de un expediente sería mercado + episodio. Una nueva emisión o cancelación del aviso, o una modificación de la carta, conservaría la versión anterior y activaría una sola revisión. Fichas con condiciones ambiguas, ausencia de firma, o vigencia desconocida requerirían revisión. El agente documental propuesto leería únicamente documentos autorizados y devolvería campos, cita y referencia de página. Una plantilla permite completar manualmente el mismo flujo. La agencia confirma las condiciones y el comité aprueba la inversión.
+
+Para evaluar el modelo de lenguaje mediríamos precisión de campos, aportes indebidamente aceptados y minutos por expediente incluyendo correcciones. Para evaluar lluvia satelital compararíamos decisiones por episodio y mercado con y sin esa capa, a igual presupuesto y descontando la demora de publicación. El valor incremental tendría que cubrir el costo recurrente de obtener, almacenar y revisar los datos.
+
+### Evidencia de campo
+
 Antes de recomendar un gasto, obtener del responsable una cotización segura con capacidad y fechas, comprobar protección pública o privada ya disponible, anotar quién aportaría dinero y qué ocurre si se cancela. En 48 h registrar en la plantilla pedidos previstos, reservas, órdenes verificables y acuerdos sujetos a condiciones. A los 30/90 días revisar entregas, precios, inventario y reapertura frente a puestos similares con entrada posterior. A 6–12 meses verificar saldo adicional, pagos y capital privado realmente desembolsado. Comparar asignaciones con una regla por saldo y con una por alerta distrital. Las preguntas de campo y el concepto están en la [hoja del piloto](../docs/Viru_piloto_48h.xlsx) y el [formulario preparado](../docs/Concepto_24.md).
