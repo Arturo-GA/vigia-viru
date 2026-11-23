@@ -20,18 +20,19 @@
     return elemento;
   }
 
-  function tarjeta(metodo, seleccion, razon, presupuesto) {
+  function tarjeta(metodo, seleccion, presupuesto) {
     const tarjeta = nodo("article", undefined, "card");
     const titulo = seleccion ? seleccion.nombreMercado : "Reservar el presupuesto";
-    tarjeta.append(nodo("p", metodo, "card-label"), nodo("h3", titulo));
+    const cuerpo = nodo("div", undefined, "card-body");
     const importe = seleccion
       ? seleccion.nombreMedida + " · La Caja pagaría " + dinero(seleccion.costo) + "."
       : dinero(presupuesto) + " disponibles para una alternativa posterior.";
-    tarjeta.append(nodo("p", importe));
-    const saldo = seleccion
-      ? "Neto esperado para la Caja: " + dinero(seleccion.neto) + "."
-      : "Gasto y beneficio incremental en este escenario: S/ 0.";
-    tarjeta.append(nodo("p", saldo, "card-result"), nodo("small", razon));
+    cuerpo.append(nodo("h3", titulo), nodo("p", importe));
+    const neto = seleccion?.neto ?? 0;
+    const resultado = nodo("p", undefined, "card-result");
+    resultado.append(nodo("span", "Neto esperado de la Caja"),
+      nodo("b", (neto > 0 ? "+" : "") + dinero(neto), neto > 0 ? "positivo" : neto < 0 ? "negativo" : "cero"));
+    tarjeta.append(nodo("p", metodo, "card-label"), cuerpo, resultado);
     return tarjeta;
   }
 
@@ -57,6 +58,7 @@
       celda(fila.viable ? "Viable en la prueba" : "Fuera de la selección",
         fila.horas + " horas. " + condicion)
     );
+    [...renglon.cells].forEach((celda, index) => { celda.dataset.etiqueta = columnas[index]; });
     return renglon;
   }
 
@@ -74,25 +76,23 @@
     const saldo = filas.reduce((total, fila) => total + fila.saldo, 0);
     porId("decision-loans").textContent = dinero(saldo) + " · " + clientes + " clientes";
     porId("decisions").replaceChildren(
-      tarjeta("Excel · por saldo", simple,
-        "Elige la alternativa viable en el mercado con mayor saldo prestado, aunque el beneficio sea inferior al costo.",
-        saldoDisponible),
-      tarjeta("Excel · revisión completa", completo,
-        "La hoja aplica las condiciones de elegibilidad y compara el beneficio neto con la opción de reservar.",
-        saldoDisponible),
-      tarjeta("Vigía · revisión automática", completo,
-        "Aplica los mismos criterios y expone qué restricción o importe determina la selección.",
-        saldoDisponible)
+      tarjeta("Excel · por saldo", simple, saldoDisponible),
+      tarjeta("Excel · revisión completa", completo, saldoDisponible),
+      tarjeta("Vigía · revisión automática", completo, saldoDisponible)
     );
-    const comparacion = completo
-      ? "La revisión completa en Excel y Vigía seleccionan " + completo.nombreMercado + "."
-      : "La revisión completa en Excel y Vigía dejan el presupuesto disponible.";
+    const motivos = {
+      base: "Los estantes del Modelo cuestan más de lo que la Caja espera recuperar. En Balta falta verificar la instalación y el precio supera el presupuesto.",
+      carta: "La carta reduce el gasto de la Caja. Sin la ficha sobre el acceso y la instalación, la barrera sigue pendiente.",
+      verificada: "La barrera llega justo a tiempo. El aporte confirmado reduce el gasto y hace rentable proteger José Balta en este escenario.",
+      plazo: "La barrera necesita 24 horas y quedan 23. Llegar una hora tarde deja esa opción fuera del plan."
+    };
     const diferencia = (completo?.neto ?? 0) - (simple?.neto ?? 0);
-    porId("interpretation").textContent = comparacion + " Frente a ordenar por saldo, el beneficio neto esperado cambia en " +
-      dinero(diferencia) + ". El tiempo de revisión humana y el efecto real en la cartera quedan por medir.";
+    porId("interpretation").textContent = motivos[escenario.id] + " La revisión completa en Excel y Vigía mejora el neto simulado en " +
+      dinero(diferencia) + " frente a ordenar por saldo.";
     porId("offers-explainer").textContent =
       "Una medida debe caber en el presupuesto y el plazo, además de contar con su verificación física. El dinero evitado es una estimación del escenario.";
     porId("offers").replaceChildren(...filas.map(fila => filaMedida(fila, escenario.horas)));
+    porId("next-scenario").textContent = escenario === caso.escenarios.at(-1) ? "Volver al primero" : "Siguiente escenario";
   }
 
   function fuente(item) {
@@ -115,7 +115,7 @@
   });
   porId("offers-columns").append(encabezado);
   porId("method").append(
-    nodo("p", "Cada mercado tiene una alternativa en esta prueba. Ambos métodos de Excel y Vigía comparten cartera, costos, tiempos, estimaciones y comprobaciones. La hoja por saldo prioriza el mayor monto adeudado. La revisión completa y Vigía eligen el mayor beneficio neto positivo entre las alternativas viables, o reservan los fondos."),
+    nodo("p", "Cada mercado tiene una alternativa en esta prueba. La regla de Excel por saldo es ilustrativa. El proceso habitual de Caja Trujillo está pendiente de validación. Ambas hojas y Vigía reciben los mismos datos. La revisión completa y Vigía eligen el mayor beneficio neto positivo entre las medidas que cumplen los requisitos, o reservan los fondos."),
     nodo("p", "El gasto de la Caja es el precio de la medida menos el aporte vigente. El beneficio neto es la pérdida crediticia que se evitaría menos ese gasto. Conservar el presupuesto tiene valor incremental cero en el ensayo."),
     nodo("p", "El porcentaje de equilibrio divide el gasto de la Caja por el saldo simulado del mercado. Indica qué parte de ese saldo tendría que evitar perder la Caja para cubrir el gasto de la medida. Los costos adicionales de coordinar reducirían el beneficio."),
     nodo("p", "El aviso 103 se emitió el 1 de abril de 2025 y estuvo vigente desde el 3 de abril a las 00:00 hasta el 4 de abril a las 23:59, hora peruana. Tomamos como plazo operativo las 24 horas desde el momento de la decisión hasta el inicio del aviso. El cuarto escenario reduce esa ventana a 23 horas."),
@@ -125,6 +125,10 @@
   caso.escenarios.forEach(escenario => select.add(new Option(escenario.nombre, escenario.id)));
   select.addEventListener("change", () => {
     mostrarEscenario(caso.escenarios.find(escenario => escenario.id === select.value));
+  });
+  porId("next-scenario").addEventListener("click", () => {
+    select.selectedIndex = (select.selectedIndex + 1) % select.options.length;
+    mostrarEscenario(caso.escenarios[select.selectedIndex]);
   });
   porId("sources").replaceChildren(...caso.fuentes.filter(item => !item.posterior).map(fuente));
   porId("outcome-content").append(...caso.fuentes.filter(item => item.posterior).map(fuente),

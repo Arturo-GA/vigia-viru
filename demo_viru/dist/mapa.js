@@ -9,7 +9,7 @@
   ];
   const regionDe = mercado => mercado.id === 'las' ? 'viru' : 'chiclayo';
   const nombreBreve = {las: 'Luis Alberto Sánchez', modelo: 'Modelo', balta: 'José Balta'};
-  const fuente = 'system-ui, Segoe UI, sans-serif';
+  const fuente = 'Roboto, Arial, sans-serif';
   const capas = ['field', 'town', 'water', 'street', 'road', 'market'];
   const extents = new WeakMap();
   const vistas = new WeakMap();
@@ -100,11 +100,11 @@
     const [x, y] = punto;
     const g = elemento(parent, 'g', {transform:'translate('+x+' '+y+')', 'data-market':mercado.id});
     elemento(g,'circle',{r:13, fill:'transparent'});
-    if (actual) elemento(g,'circle',{r:10, fill:'#fce9cf', stroke:'#884723','stroke-width':1});
-    elemento(g,'circle',{r:6, fill:'#b75b2b', stroke:'#fff8ed','stroke-width':1.8});
+    if (actual) elemento(g,'circle',{r:10, fill:'#ffe1db', stroke:'#8a211a','stroke-width':1});
+    elemento(g,'circle',{r:6, fill:'#ab211a', stroke:'#fff8ed','stroke-width':1.8});
     if (info) {
       const labelY = mercado.id === 'balta' ? -25 : 22;
-      const attrs = {'text-anchor':'middle', 'font-weight':700, fill:'#243d32', stroke:'#fbfbf3',
+      const attrs = {'text-anchor':'middle', 'font-weight':700, fill:'#332a27', stroke:'#fbfbf3',
                      'stroke-width':3.7, 'paint-order':'stroke', 'stroke-linejoin':'round'};
       texto(g,0,labelY,nombreBreve[mercado.id] || mercado.nombre,{...attrs,'font-size':13});
       texto(g,0,labelY+13,mercado.clientes.length+' clientes simulados',{...attrs,'font-size':10,'font-weight':500});
@@ -115,8 +115,8 @@
     const [cx,cy] = vista.xy([negocio.lon, negocio.lat]);
     const g=elemento(parent,'g',{'data-client':negocio.id});
     elemento(g,'circle',{cx,cy,r:12,fill:'transparent'});
-    if(elegido) elemento(g,'circle',{cx,cy,r:10.5,fill:'#e3f5da',stroke:'#224f3d','stroke-width':1.4});
-    elemento(g,'circle',{cx,cy,r:elegido?6.5:5.8,fill:elegido?'#153d30':'#387b5f',stroke:'#ffffff','stroke-width':1.7});
+    if(elegido) elemento(g,'circle',{cx,cy,r:10.5,fill:'#ffedaf',stroke:'#694408','stroke-width':1.4});
+    elemento(g,'circle',{cx,cy,r:elegido?6.5:5.8,fill:elegido?'#593e09':'#72521c',stroke:'#ffffff','stroke-width':1.7});
     boton(g,negocio.id+' · '+negocio.giro+' · cliente simulado',()=>seleccionar(negocio.id));
   }
 
@@ -124,9 +124,9 @@
     const [x, y, w, h] = caja;
     const cabecera = 30, alturaMapa = h - cabecera;
     const g = elemento(svg,'g',{transform:'translate('+x+' '+y+')','data-region':region.id});
-    elemento(g,'rect',{width:w,height:h,fill:'#f6f6ec'});
-    texto(g,36,20,region.ciudad,{'font-size':14,'font-weight':700,fill:'#294438'});
-    texto(g,region.id==='viru'?73:100,20,region.departamento,{'font-size':11,fill:'#526758'});
+    elemento(g,'rect',{width:w,height:h,fill:'#f6f3ef'});
+    texto(g,36,20,region.ciudad,{'font-size':14,'font-weight':700,fill:'#312726'});
+    texto(g,region.id==='viru'?73:100,20,region.departamento,{'font-size':11,fill:'#625750'});
     const lienzo = elemento(g,'svg',{y:cabecera,width:w,height:alturaMapa,viewBox:'0 0 '+w+' '+alturaMapa,overflow:'hidden'});
     elemento(lienzo,'rect',{width:w,height:alturaMapa,fill:'#e8ece0'});
     const actual = mercados.find(m => m.id === estado.id) || mercados[0];

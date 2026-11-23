@@ -3,42 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123d35">
+  <meta name="theme-color" content="#ff0901">
   <title>Vigía · Prueba comparativa de Chiclayo</title>
+  <link rel="stylesheet" href="tema.css">
   <link rel="stylesheet" href="prueba-chiclayo.css">
 </head>
 <body>
+  <a class="skip-link" href="#decision-heading">Saltar a las decisiones</a>
   <header class="top">
     <div class="shell top-inner">
-      <span class="brand">Vigía</span>
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Vigía</span>
       <span class="product">Comité de prevención</span>
-      <a data-vista="general" href="general.html">Abrir el simulador general</a>
+      <nav aria-label="Vistas"><a data-vista="general" href="general.html">Abrir el simulador general</a></nav>
     </div>
   </header>
   <main class="shell">
     <header class="intro">
-      <h1>¿Dónde actuar en Chiclayo antes de la lluvia?</h1>
-      <p>Compara una regla sencilla en Excel, una revisión completa en Excel y el cálculo de Vigía. Los tres reciben el mismo aviso de SENAMHI, la misma cartera simulada y el mismo presupuesto.</p>
-      <p>El aviso 103 alcanzó nivel naranja como máximo nacional. El mapa del 3 y 4 de abril sitúa las coordenadas referenciales de ambos mercados en nivel 1. El 25 % de probabilidad de inundación local es un supuesto del ensayo. <a href="#evidencia">Consultar las fuentes</a></p>
+      <div class="intro-copy">
+        <p class="eyebrow">Cajathón 2026 · Riesgo climático</p>
+        <h1>¿Dónde actuar en Chiclayo antes de la lluvia?</h1>
+        <p>Decide si la Caja financiaría estantes en el Modelo, una barrera en José Balta o reservaría el dinero. Excel y Vigía reciben los mismos expedientes simulados.</p>
+        <p class="fuente-breve"><a href="#evidencia">Aviso real 103 de SENAMHI</a> · Ambos mercados figuran en nivel 1 en los mapas del 3 y 4 de abril de 2025.</p>
+      </div>
+      <figure class="hero-photo"><img src="media/estantes.jpg" alt="Cajas de mercadería colocadas en estantes elevados en un mercado" width="1160" height="720"><figcaption>Estantes elevados · Imagen ilustrativa</figcaption></figure>
     </header>
     <noscript><p>Activa JavaScript para comparar las alternativas y cambiar el escenario.</p></noscript>
     <section class="bar" aria-label="Condiciones de la prueba">
       <div><span>Momento de la decisión</span><strong id="decision-date"></strong></div>
-      <div><span>Presupuesto simulado</span><strong id="decision-budget"></strong></div>
+      <div><span>Presupuesto y plazo</span><strong id="decision-budget"></strong></div>
       <div><span>Cartera simulada en estudio</span><strong id="decision-loans"></strong></div>
     </section>
-    <section class="section" aria-labelledby="decision-heading">
+    <section class="section decision-board" aria-labelledby="decision-heading">
       <div class="heading-row">
         <div>
           <h2 id="decision-heading">Qué recomienda cada método</h2>
           <p id="scenario-description"></p>
         </div>
-        <label for="scenario">Escenario de prueba
-          <select id="scenario"></select>
-        </label>
+        <div class="switches"><label for="scenario">Escenario de prueba
+          <select id="scenario" aria-describedby="scenario-description"></select>
+        </label><button type="button" id="next-scenario">Siguiente escenario</button></div>
       </div>
       <div id="decisions" class="decisions" aria-live="polite"></div>
-      <p id="interpretation" class="interpretation"></p>
+      <p id="interpretation" class="interpretation" aria-live="polite"></p>
     </section>
     <section class="section" aria-labelledby="offers-heading">
       <h2 id="offers-heading">Las dos medidas bajo revisión</h2>
@@ -58,14 +64,15 @@
     </section>
     <section class="section evidence" id="evidencia" aria-labelledby="evidence-heading">
       <h2 id="evidence-heading">Qué podía saberse al decidir</h2>
-      <div id="sources"></div>
+      <p>El aviso alcanzó naranja en parte del país. La probabilidad local del 25 % y los efectos de cada medida son supuestos del ejercicio. El desenlace periodístico se puede consultar después de decidir.</p>
+      <details><summary>Ver fuentes disponibles antes de la decisión</summary><div class="details-content" id="sources"></div></details>
       <details id="outcome">
         <summary>Revelar lo que se reportó después</summary>
         <div class="details-content" id="outcome-content"></div>
       </details>
     </section>
   </main>
-  <footer class="shell">Vigía · Cajathón 2026</footer>
+  <footer class="shell pie"><span>Vigía · Prototipo de equipo para la Cajathón 2026</span><a href="#decision-heading">Volver a la comparación</a></footer>
   <script src="datos.js"></script>
   <script src="motor.js"></script>
   <script src="caso-chiclayo.js"></script>

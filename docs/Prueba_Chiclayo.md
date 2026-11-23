@@ -45,6 +45,8 @@ El **3 de abril a las 09:59**, RPP informó desde el Mercado Modelo que el agua 
 
 ## Qué se probó y qué falta medir
 
+Para comprobar qué sucede cuando cambia el alcance de un aviso, también revisamos el siguiente que mencionó Chiclayo. La provincia aparece el 8 y 9 de abril y sale el 10. Este contraste respalda una prueba de actualización documental para la presencial. [Aviso 112 y seis consultas oficiales](fuentes/Segundo_aviso_Chiclayo.md)
+
 Las fórmulas del Excel y el cálculo de Vigía coincidieron en las cuatro decisiones. Los **S/ 555** del tercer escenario son la diferencia entre usar dos criterios distintos bajo supuestos simulados. La automatización todavía debe ganarse su lugar frente a una buena hoja de cálculo. Una mejor predicción del impago requeriría datos y validación independientes.
 
 Durante la presencial daremos a dos revisores casos nuevos con importes y plazos distintos. Uno empezará con Excel completo y el otro con Vigía. Intercambiarán herramientas en una segunda ronda con expedientes equivalentes que todavía no hayan visto. Se fijarán antes el resultado de referencia y las condiciones de descarte. El cronómetro correrá desde la entrega del aviso y los documentos hasta que el revisor entregue una decisión con su motivo. Contaremos minutos, decisiones correctas sobre el total y ofertas vencidas, inviables o sin ficha aceptadas sobre el total de casos de control. La hoja **Decisión** contiene renglones para anotar la prueba. [Desarrollo previsto para la presencial](Concepto_24.md)

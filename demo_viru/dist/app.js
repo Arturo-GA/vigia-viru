@@ -141,14 +141,34 @@
     const e=evaluar(m,a,estado.q[m.id],modelo,escenarios[estado.caso]);
     ficha(m,a,e,plan);cuentas(m,a,e);tabla(plan);escala(m,a,e);verMapa();revisarCarta();
   }
-  function numeric(id,set){
+  function numeric(id,actualizar,leer){
     const el=$(id);
-    const valor=()=>Math.max(Number(el.min),Math.min(Number(el.max),Number(el.value)||0));
-    el.addEventListener('input',()=>{set(el.step==='1'?Math.floor(valor()):valor());render()});
-    el.addEventListener('change',()=>{el.value=el.step==='1'?Math.floor(valor()):valor()});
+    el.required=true;
+    const aviso=document.createElement('small');
+    aviso.id=id+'-aviso';
+    aviso.className='field-error';
+    aviso.setAttribute('role','status');
+    el.closest('label').append(aviso);
+    el.setAttribute('aria-describedby',aviso.id);
+    el.addEventListener('input',()=>{
+      const valido=el.validity.valid && Number.isFinite(el.valueAsNumber);
+      el.setAttribute('aria-invalid',String(!valido));
+      aviso.textContent=valido?'':'Ingresa un valor entre '+el.min+' y '+el.max+'. El cálculo conserva el último valor válido.';
+      if(valido){actualizar(el.valueAsNumber);render()}
+    });
+    el.addEventListener('blur',()=>{
+      el.value=leer();
+      el.removeAttribute('aria-invalid');
+      aviso.textContent='';
+    });
   }
-  for(const [id,key] of Object.entries(campos))numeric(id,v=>{med(pop(estado.id),estado.medida)[key]=v});
-  numeric('budget',v=>estado.presupuesto=v);numeric('fixed',v=>estado.fijo=v);numeric('sites',v=>estado.sedes=v);
+  for(const [id,key] of Object.entries(campos)){
+    const medida=()=>med(pop(estado.id),estado.medida);
+    numeric(id,v=>{medida()[key]=v},()=>medida()[key]);
+  }
+  numeric('budget',v=>estado.presupuesto=v,()=>estado.presupuesto);
+  numeric('fixed',v=>estado.fijo=v,()=>estado.fijo);
+  numeric('sites',v=>estado.sedes=v,()=>estado.sedes);
   $('hours').onchange=e=>{estado.plazo=Number(e.target.value);render()};
   $('prob').oninput=e=>{estado.q[estado.id]=Number(e.target.value)/100;render()};
   $('market').onchange=e=>{enfocar(e.target.value);estado.cerca=true;render()};

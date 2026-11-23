@@ -10,7 +10,7 @@ El agua que entra a un puesto puede arruinar las existencias compradas a crédit
 
 ## Concepto de solución
 
-Al recibir un aviso, Vigía identifica los mercados que merecen revisión, reúne su cartera agregada y compara medidas que puedan ejecutarse a tiempo. La agencia confirma el lugar, el precio y las condiciones. El comité ve el beneficio esperado frente a esperar, el costo máximo que puede pagar y el motivo de cada descarte. Puede reservar los fondos, pedir una cotización mejor o autorizar una medida mediante el procedimiento de la Caja.
+Al recibir un aviso, Vigía identifica los mercados que merecen revisión, reúne su cartera agregada y compara medidas que puedan ejecutarse a tiempo. La agencia confirma el lugar, el precio y las condiciones. Riesgos recibe el costo máximo justificable y el motivo de cada descarte. Si existe un presupuesto autorizado, deriva la recomendación al responsable del gasto. Si la Caja solo coordina prevención, la misma ficha indica cuánto cofinanciamiento buscar y qué debe verificar el aliado antes de actuar. El circuito institucional queda por confirmar con el Owner.
 
 ## Impacto esperado
 
@@ -18,7 +18,7 @@ En el ejercicio de Chiclayo hay 15 créditos ficticios y S/ 280 000 de saldo. Da
 
 ## Enfoque tecnológico
 
-El prototipo usa una regresión ajustada con ejemplos sintéticos para relacionar la merma y los días de cierre con el riesgo de impago. Las reglas de gasto comprueban costo, aporte, verificación técnica y plazo. La probabilidad local de inundación se introduce como supuesto. Excel reproduce las mismas cuentas. La oportunidad tecnológica es mantener varios expedientes actualizados cuando cambian los avisos, las ofertas y las horas disponibles. La aprobación del gasto corresponde al comité.
+El prototipo usa una regresión ajustada con ejemplos sintéticos para relacionar la merma y los días de cierre con el riesgo de impago. Las reglas de gasto comprueban costo, aporte, verificación técnica y plazo. La probabilidad local de inundación se introduce como supuesto. Excel reproduce las mismas cuentas. La oportunidad tecnológica es mantener varios expedientes actualizados cuando cambian los avisos, las ofertas y las horas disponibles. Cada recomendación queda sujeta a revisión y autorización humana.
 
 ## Tecnología preexistente
 
@@ -36,7 +36,7 @@ En la presencial construiremos la entrada de un aviso y una tabla que el prototi
 
 ## Factibilidad y dependencias
 
-Podemos completar ambas jornadas con fuentes públicas y una tabla sintética, sin entrevistar a comerciantes ni recibir datos personales. A los Owners pediríamos la **unidad geográfica que realmente manejan**, una regla de derivación o aprobación y, si pueden facilitarlo, conteo y saldo por zona con fecha de corte. Si la Caja solo identifica distritos, las sedes quedarían pendientes de cotejo antes de imputarles cartera. Para un piloto real se requieren un responsable autorizado, cotización, inspección segura y capacidad disponible. Comparar después daños de inventario, reapertura y recuperación de créditos entre grupos comparables permitiría revisar el modelo. Las compras nuevas y la inversión externa se medirían mediante pedidos o desembolsos verificables.
+Podemos completar ambas jornadas con fuentes públicas y una tabla sintética. A Tecnología le pediríamos el nivel geográfico disponible y el destino del reporte de Riesgos. Si solo existen saldos por distrito, las sedes quedan pendientes de cotejo. En un piloto real se necesitan cotización, capacidad, plazo con holgura, verificación de obras públicas ya financiadas y un responsable autorizado. Mediríamos días hasta reabrir, mercadería perdida y pagos a 6–12 meses entre grupos comparables. Pedidos y aportes efectivamente pagados permitirían contrastar la hipótesis de mayor inversión.
 
 ## Resumen para un campo único
 

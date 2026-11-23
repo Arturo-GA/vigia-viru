@@ -9,15 +9,33 @@ HERE = Path(__file__).resolve().parent
 DIST = HERE / "dist"
 
 
+def recurso_incrustado(nombre):
+    archivo = DIST / "media" / nombre
+    tipo = {".woff2": "font/woff2", ".jpg": "image/jpeg"}[archivo.suffix]
+    return "data:" + tipo + ";base64," + base64.b64encode(archivo.read_bytes()).decode("ascii")
+
+
+def hoja_incrustada(nombre):
+    css = (DIST / nombre).read_text(encoding="utf-8")
+    if "roboto-latin.woff2" in css:
+        licencia = (DIST / "media/Roboto-LICENSE.txt").read_text(encoding="utf-8")
+        css = "/*\n" + licencia.replace("*/", "* /") + "\n*/\n" + css
+    return "<style>" + css + "</style>"
+
+
 def pagina_incrustada(nombre):
     page = (DIST / nombre).read_text(encoding="utf-8")
     if nombre == "general.html":
-        images = {p.stem: "data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode("ascii")
+        images = {p.stem: recurso_incrustado(p.name)
                   for p in sorted((DIST / "media").glob("*.jpg"))}
         page = page.replace('<script src="datos.js">', '<script>window.VIGIA_IMAGES = ' +
                             json.dumps(images) + '</script><script src="datos.js">')
     page = re.sub(r'<link rel="stylesheet" href="([\w.-]+)">',
-                  lambda match: "<style>" + (DIST / match[1]).read_text(encoding="utf-8") + "</style>", page)
+                  lambda match: hoja_incrustada(match[1]), page)
+    page = re.sub(r'url\(["\']?media/([\w.-]+\.woff2)["\']?\)',
+                  lambda match: 'url("' + recurso_incrustado(match[1]) + '")', page)
+    page = re.sub(r'src="media/([\w.-]+\.jpg)"',
+                  lambda match: 'src="' + recurso_incrustado(match[1]) + '"', page)
     page = re.sub(r'<script src="([\w.-]+)"></script>',
                   lambda match: "<script>" + (DIST / match[1]).read_text(encoding="utf-8") + "</script>", page)
     page = re.sub(r'data-vista="(\w+)" href="[\w.-]+"', r'data-vista="\1" href="#vista-\1"', page)

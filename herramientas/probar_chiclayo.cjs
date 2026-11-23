@@ -37,4 +37,19 @@ assert.equal(comparar(comprobado).filas[1].neto, 0);
 assert.equal(comparar(comprobado).completo, null);
 barrera.aporte = 620.01;
 assert.equal(comparar(comprobado).completo.neto, 0.01);
-console.log('4 decisiones reproducidas. Presupuesto exacto, punto de equilibrio y céntimo positivo verificados.');
+const modelo = ctx.VIGIA_DATA.mercados.find(m => m.id === 'modelo');
+const estantes = modelo.medidas.find(m => m.id === 'estantes');
+estantes.aporte = 900;
+assert.equal(comparar(comprobado).filas[0].aporte, 0, 'La carta de Balta corresponde solo a su barrera');
+
+// El simulador de campaña también debe reservar si el margen no alcanza un céntimo.
+Object.assign(estantes, {costo: 825, compras: 1, financiado: 10, meses: 1, margen: 5});
+const motor = ctx.VIGIA_MOTOR;
+function planDeCompras() {
+  return motor.planificar([modelo], {modelo: .25}, 1200, ctx.VIGIA_DATA.modelo, motor.escenarios.compras, 6);
+}
+assert.equal(planDeCompras().lista.length, 0);
+estantes.compras = 24;
+assert.equal(planDeCompras().neto, .01);
+assert.equal(planDeCompras().lista[0].medida, 'estantes');
+console.log('Decisiones históricas y de campaña, alcance de la carta, presupuesto y redondeo a céntimos verificados.');
