@@ -1,8 +1,8 @@
 {
-  "name": "Vigía · Reservas de abastecimiento",
+  "name": "Vigía · Reserva colectiva de Chiclayo",
   "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
   "forwardPorts": [8000],
-  "portsAttributes": {"8000": {"label": "Vigía · Reservas ante las lluvias", "onAutoForward": "openBrowserOnce"}},
+  "portsAttributes": {"8000": {"label": "Vigía · Mesa del comité de Chiclayo", "onAutoForward": "openBrowserOnce"}},
   "customizations": {"codespaces": {"openFiles": ["Prevencion_Mercados.ipynb"]}},
   "postStartCommand": "bash .devcontainer/iniciar.sh --actualizar",
   "postAttachCommand": "bash .devcontainer/iniciar.sh"
