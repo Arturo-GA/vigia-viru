@@ -1,49 +1,40 @@
-# Vigía | Prueba de reservas ante cierres simultáneos
+# Vigía | Prevención compartida para mercados
 
-**Primer concepto estudiado para RIE-01 · Microfinanzas resilientes al clima**
+**Concepto para el 24 · RIE-01 · Microfinanzas resilientes al clima**
 
-El ensayo posterior con servicios reales de encomiendas llevó al mismo resultado que la revisión convencional. El equipo dejó esta versión como antecedente. Para decidir qué plantear el 24, el expediente vigente reúne la prueba con depósitos reales de Caja Trujillo, los dos corredores que ameritan verificación y el dictamen sobre capital de trabajo contingente. [Leer la investigación más reciente](../evidencia/credito-clima/README.md)
+Vigía ayuda a Caja Trujillo a decidir si vale la pena respaldar una medida colectiva para proteger mercadería antes de una lluvia. La asociación del mercado organiza a los puestos, el proveedor confirma qué puede entregar y la Caja evalúa la parte que requiere su apoyo. La primera versión resuelve una decisión en un solo sector de un mercado. País, entidad y campaña del ensayo financiero se documentan en la [comparación histórica](../evidencia/multicampana/README.md).
 
-## 1. Problema que abordamos
+## Problema y caso de uso
 
-Un mercado puede contratar a dos proveedores y seguir dependiendo del mismo tramo o del mismo almacén. Con lluvias intensas, varias rutas pueden quedar interrumpidas a la vez. Los negocios que se quedan sin un respaldo utilizable pueden perder mercadería, ventas y capital de trabajo. Riesgos necesita distinguir qué contingencia merece evaluarse antes de la temporada y en qué parte de su cartera se concentra la exposición residual.
+El 1 de abril de 2025 SENAMHI emitió el aviso 103. Los puntos referenciales de los mercados Modelo y José Balta de Chiclayo quedaron en nivel 1 en el cruce diario del equipo. El 3 de abril un reportero de RPP encontró agua en el sector de verduras del Modelo. Un comerciante estimó unos 32 puestos afectados. Antes del agua, una asociación habría necesitado saber qué mercadería mover, qué espacio seguro estaba disponible y a qué hora debía comenzar. El aviso y el reportaje permiten reproducir el contexto. Se desconocen las pérdidas individuales y cuáles de esos puestos eran clientes de Caja Trujillo. [Aviso de SENAMHI](https://www.gob.pe/institucion/senamhi/informes-publicaciones/6709709-aviso-meteorologico-n-103-2025-dz2) · [Cruce de los dos mercados](fuentes/Aviso_103_Chiclayo.md) · [Reporte de RPP desde el mercado](https://rpp.pe/peru/lambayeque/area-de-verduras-del-mercado-modelo-de-chiclayo-se-inunda-tras-mas-de-seis-horas-de-lluvias-noticia-1626048)
 
-## 2. Solución y usuario
+Una protección compartida tiene un costo fijo. Un puesto puede querer participar y aun así no poder costear solo el traslado a un lugar seco. La decisión del comité es si respalda la parte pendiente de una reserva **antes de que venza**, con cupos, aportes y condiciones que las partes puedan comprobar. La modalidad de respaldo y las facultades de aprobación deben confirmarse con la Caja. En el prototipo nadie contrae deuda, reserva dinero ni contrata en nombre de terceros.
 
-Antes de comprometer dinero, Riesgos somete las reservas propuestas por agencias, asociaciones o proveedores a los mismos cierres. La prueba identifica qué mercancía queda accesible, si alcanza para los negocios previstos y si dos propuestas reclaman la misma capacidad. Compara las combinaciones dentro del presupuesto e indica qué condición cambiaría la selección. La asociación y sus operadores validan costos, inventario, caducidad y acceso final. La Caja decidiría qué respaldos estudiar o derivar de acuerdo con sus facultades y políticas.
+## Cómo se toma la decisión
 
-## 3. Impacto esperado y evidencia
+1. **Antes de las lluvias**, la asociación propone un espacio seco, accesible y adecuado para el producto. El proveedor indica capacidad en jabas, costo total con traslado, condiciones de cancelación y última hora viable para retirar y dejar la carga a resguardo. La agencia registra con quién debe confirmarse la operación.
+2. **Al recibirse el aviso**, cada puesto participante confirma cuántas jabas necesita mover y cuánto aportaría. Vigía cuenta jabas y participantes únicos, comprueba capacidad y calcula el aporte pendiente. Si faltan confirmaciones decisivas, muestra quién puede resolver cada una y hasta cuándo.
+3. **El comité ve una ficha** con puestos y unidades con cupo, gasto y aporte solicitado, capacidad restante, hora límite y fuentes. Puede respaldar una cantidad menor, pedir una confirmación o dejar vencer la oferta. El consentimiento de cada participante y una decisión humana preceden a cualquier compromiso real.
+4. **Después del traslado**, el operador registra recepción a tiempo, unidades rechazadas, daños y costo real. Un cupo confirmado y una jaba recibida cuentan como resultados distintos. En una prueba de campo habría que observar el valor de la mercadería a la llegada y el desenlace de comercios comparables.
 
-El indicador de preparación es el número de **comercios únicos que conservan una alternativa operativa en el peor escenario evaluado**, junto con su costo y los negocios que siguen sin respaldo. La demo permite modificar presupuesto y disponibilidad del almacén para 24 comercios ficticios. En un piloto habría que observar cuántos recibieron la mercadería dentro del plazo y con qué margen después de fletes, merma y costo de la reserva. Para la Caja se medirían por separado sus costos y resultados crediticios en grupos comparables.
+**Ejemplo para explicar la decisión.** Supongamos un traslado con capacidad suficiente que cuesta S/240 en total. Ocho puestos comprometen S/20 cada uno. Quedan S/80 por cubrir. Con un tope de apoyo autorizado de S/60, falta un aporte de S/20. Si se confirma a tiempo y hay espacio para las unidades adicionales, la operación pasa a evaluación. Si el almacén pierde capacidad o el camión ya salió, se recalcula cuántas jabas siguen teniendo alternativa. Precio, aportes, tope y participantes son supuestos del ejercicio. El umbral de S/20 mide lo que falta para pagar la oferta. La rentabilidad para el banco requiere evidencia aparte.
 
-El cambio de enfoque surgió de una comparación con partes reales de Piura. Cada edición del COEN documenta cuatro tramos interrumpidos simultáneamente. Con ocho grupos sintéticos de seis mercados por episodio, dos comparadores independientes de IA en rol de analista alcanzaron el mismo óptimo que el sistema. El empate motivó ensayar otra decisión: identificar antes de las lluvias un respaldo contratado que fallaría por compartir la misma vía o reserva. La utilidad frente al proceso actual de la Caja y las pérdidas que podrían evitarse requieren evidencia operativa. [Ensayo reproducible y fuentes](Ensayo_multicorte.md)
+**Por qué decidiría la Caja.** La asociación puede organizar y pagar el traslado por su cuenta. La Caja interviene cuando queda un faltante y existe cartera suya potencialmente expuesta. Al completar la ficha, una agencia podría introducir un solo saldo agregado de los participantes clientes, sin compartir nombres. Por ejemplo, ante un costo definitivo de S/60 y S/60.000 de cartera vinculada, la acción tendría que reducir la pérdida esperada de esa cartera en más de S/60 (0,10 % del saldo), además de cubrir el costo operativo, para convenirle financieramente. Son cifras ilustrativas. Si el apoyo es un préstamo recuperable, Riesgos usaría su costo esperado neto. Si se desconocen eficacia, costo o cartera vinculada, el expediente conserva el umbral pendiente de validar. Una decisión de aporte social tendría presupuesto y criterio propios.
 
-## 4. Enfoque tecnológico
+## Tecnología y trabajo presencial
 
-La demo relaciona mercado, proveedor, ruta y recurso disponible. Evalúa cierres y capacidad, cuenta negocios distintos y compara planes viables. La selección de la combinación y el cálculo del costo usan reglas auditables. Para documentos heterogéneos, en la presencial proponemos probar un lector asistido por IA que extraiga el tramo de un parte y la reserva física, cantidad, vigencia y restricciones de una oferta. Cada dato tendrá una cita y una procedencia que pueda revisar una persona. La duplicación de un recurso o una vigencia dudosa deberá resolverse antes de contar capacidad.
+El equipo ya cuenta con el aviso georreferenciado, el ensayo de reservas, las comparaciones históricas y una interfaz anterior. La funcionalidad nueva será **convertir una oferta documentada y las confirmaciones individuales en una reserva colectiva evaluable**, retirando capacidad en cuanto deje de estar disponible. Cada revisión conservará la hora y el documento que cambió la decisión.
 
-## 5. Componentes preexistentes
+- **Día 1.** Usar el aviso histórico y cargar dos versiones de una oferta. Un lector con modelo de lenguaje extraerá precio, unidad, cupo, condiciones y hora límite con el fragmento que los respalda. Si el texto solo promete cotizar, mostrará «entrega pendiente de confirmar». Un proveedor de Lambayeque, por ejemplo, anuncia que responderá una solicitud en menos de 24 horas. Ese plazo corresponde a la cotización. [Publicación del proveedor](https://palletsstandard.com.pe/cotizacion/)
+- **Día 2.** Incorporar las confirmaciones y el cálculo verificable, cambiar cupos o aportes y ejecutar los mismos casos sin revelar el desenlace. Participantes y ofertas de prueba estarán identificados como simulados. El equipo podrá operar desde Lima con fichas digitales, un modelo autorizado o un modelo local y documentos públicos. Una plantilla manual permitirá continuar si el lector falla.
+- **Responsabilidad de la IA.** Proponer campos con cita y señalar ambigüedades al leer versiones distintas de documentos. Las reglas verifican dinero, cupos, permisos, horas y duplicados. La idoneidad del almacén, su acceso y la entrega exigen confirmación del operador. Si los proveedores trabajan bien con un formulario estructurado, el lector puede resultar prescindible.
 
-El equipo aporta el ensayo con boletines históricos de 2017 y 2023, el simulador local de decisiones preventivas, sus datos sintéticos, un cálculo independiente de referencia y la interfaz privada en Codespaces. También cuenta con una primera demo de priorización y un lector experimental de frases de tránsito de un solo tramo. Las fuentes públicas conservan sus respectivas autorías. La tipografía Roboto se distribuye con su [licencia](../demo_viru/dist/media/Roboto-LICENSE.txt). El equipo identificará la revisión de partida y documentará las condiciones de cada componente que incorpore.
+## Cómo se gana o pierde la prueba
 
-## 6. Desarrollo nuevo en la presencial
+El mismo aviso, cupos, presupuesto, documentos, actualizaciones y tiempo se entregarán a un analista con una buena plantilla y a otro con Vigía. Alternarán método y casos con versiones diferentes para reducir el aprendizaje de respuestas. Se reservarán casos que ninguna persona haya visto. Una ficha de control preparada por separado indicará qué ofertas vencían, qué aportes existían y qué capacidad podía contarse.
 
-El jurado podrá aportar un parte oficial previamente reservado y dos ofertas ficticias o autorizadas en un formato acordado. Construiremos el ingreso de estos documentos, la extracción de hechos con su cita, la revisión de posibles duplicados del mismo recurso y el registro de cambios. Cuando llegue una oferta corregida, el sistema deberá recalcular la capacidad, retirar compromisos incompatibles y explicar si cambia el plan. Se podrá exportar el resultado con fuentes, condiciones pendientes y autorización requerida.
+El indicador principal del ejercicio será **jabas asignadas a un traslado viable antes del cierre, al mismo costo**, con el número de puestos únicos atendidos al lado. Se registrarán también el gasto autorizado, los compromisos inviables, el tiempo de revisión y el costo de usar IA. Una decisión con cupo duplicado o entrega sin confirmar cuenta como error aunque sea rápida. Si la plantilla alcanza el mismo resultado y costo, el ejercicio respalda la coordinación colectiva y deja sin justificar la capa de IA.
 
-## 7. Nivel de desarrollo al cierre
+El piloto físico mediría jabas efectivamente recibidas y margen preservado después de flete, reserva y merma. Para la Caja se compararían recuperación neta y costos frente a una práctica comparable. La primera prueba solo acredita funcionamiento. Ampliar a otro mercado exigiría confirmar un operador, un espacio, comercios interesados y quién puede autorizar el respaldo. Sin un actor que quiera asumir esa función, conservaríamos el resultado como prototipo.
 
-El primer día integraremos un formato de documento con una ficha de mercado y una unidad común de capacidad. El segundo mostraremos que una corrección de ruta, vigencia o inventario modifica una decisión. Un lote reservado incluirá una oferta duplicada, otra que llegue demasiado tarde y una válida en un cierre simple cuyo respaldo sea inaccesible con cierres simultáneos. Compararemos con especialistas que dispongan de las mismas fichas y herramientas. Entregaremos el prototipo, historial de versiones, resultados de validación y expediente exportado.
-
-## 8. Factibilidad y dependencias
-
-Desde Lima podemos reproducir cierres publicados y probar el funcionamiento con ofertas y cartera sintéticas. Para pasar a un piloto, Tecnología tendría que confirmar qué agregados por mercado y giro se pueden vincular al ejercicio y quién recibiría la evaluación. Un proveedor o una asociación deberá confirmar de forma verificable la ubicación y capacidad disponibles, el precio completo y los compromisos previos. A la instancia competente de la Caja le corresponde verificar finalidad, elegibilidad y modalidad de una posible inversión. Si faltan esas confirmaciones, la salida es una brecha que investigar. Un despliegue posterior debería demostrar que el valor atribuible supera los costos de alta, reserva, renovación, operación y revisión.
-
-**Demo interactiva privada**
-
-https://codespaces.new/Arturo-GA/vigia-viru/tree/comite-preventivo?quickstart=1
-
-**Bases y formulario del equipo**
-
-https://cajathon.cajatrujillo.com.pe/bases/
-
-https://cajathon.cajatrujillo.com.pe/equipos/#concepto
+Las bases evalúan impacto potencial (30 %), alineación (25 %), viabilidad técnica (25 %) y factibilidad de construcción (20 %) en la selección virtual. [Bases, secciones 3.3 y 3.4](https://cajathon.cajatrujillo.com.pe/bases/)
