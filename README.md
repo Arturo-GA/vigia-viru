@@ -2,6 +2,12 @@
 
 **RIE-01 · Microfinanzas resilientes al clima · Cajathón 2026**
 
+## Resultado de la prueba con registros de Sechura
+
+La cosecha y la saturación de las plantas están documentadas. Los registros encontrados no permiten calcular las ventas adicionales atribuibles a la IA durante la emergencia de marzo de 2023. Descartamos usar esa promesa en el pitch. También probamos si el modelo ayuda a elegir cuándo pedir una verificación del fondo marino antes de financiar una siembra. En las 12 semanas evaluadas tras entrenar hasta 2017, tanto el modelo como las dos reglas identificaron condiciones adversas en 10 visitas. El expediente contiene las fuentes y las decisiones semanales.
+
+https://github.com/Arturo-GA/vigia-viru/tree/main/evidencia/sechura-lotes-y-siembra
+
 ## Cuando el aviso ya llegó
 
 En Sechura, el gremio conocía el peligro y los maricultores adelantaron la cosecha. Las plantas quedaron sin capacidad para recibir todo el producto. En Juliaca hubo comerciantes que levantaron la mercadería y aun así perdieron existencias. El equipo reconstruyó qué podía saber una Caja antes del daño y comparó una lectura de IA con una regla para comprometer fondos.
