@@ -1,0 +1,41 @@
+departamento,provincia,anio,codigo_causa,causa,fichas
+APURIMAC,ANDAHUAYLAS,2024,11,Otros que por su naturaleza ocasionen de manera imprevisible la interrupción de la vía,1
+APURIMAC,ANDAHUAYLAS,2024,2,Pérdida de plataforma por acción de la naturaleza,1
+APURIMAC,ANDAHUAYLAS,2024,6,Erosión de plataforma,3
+APURIMAC,ANDAHUAYLAS,2024,7,Refuerzos de defensa ribereña para evitar la erosión de plataforma,1
+APURIMAC,ANDAHUAYLAS,2025,11,Otros que por su naturaleza ocasionen de manera imprevisible la interrupción de la vía,2
+APURIMAC,ANDAHUAYLAS,2025,9,Atención puntual y/o instalación de estructuras provisionales por deterioro o colapso de puentes,2
+AYACUCHO,HUAMANGA,2025,6,Erosión de plataforma,7
+CAJAMARCA,CHOTA,2024,1,Derrumbe mayor a 200 m3 por evento,1
+CAJAMARCA,CHOTA,2024,11,Otros que por su naturaleza ocasionen de manera imprevisible la interrupción de la vía,2
+CAJAMARCA,CHOTA,2025,11,Otros que por su naturaleza ocasionen de manera imprevisible la interrupción de la vía,5
+CAJAMARCA,CHOTA,2025,2,Pérdida de plataforma por acción de la naturaleza,8
+CAJAMARCA,CHOTA,2025,6,Erosión de plataforma,4
+CAJAMARCA,CHOTA,2025,9,Atención puntual y/o instalación de estructuras provisionales por deterioro o colapso de puentes,4
+CAJAMARCA,CUTERVO,2024,10,Asentamiento de plataforma por fallas geológicas,1
+CAJAMARCA,CUTERVO,2024,11,Otros que por su naturaleza ocasionen de manera imprevisible la interrupción de la vía,3
+CAJAMARCA,CUTERVO,2024,2,Pérdida de plataforma por acción de la naturaleza,3
+CAJAMARCA,CUTERVO,2024,9,Atención puntual y/o instalación de estructuras provisionales por deterioro o colapso de puentes,2
+CAJAMARCA,CUTERVO,2025,1,Derrumbe mayor a 200 m3 por evento,20
+CAJAMARCA,CUTERVO,2025,11,Otros que por su naturaleza ocasionen de manera imprevisible la interrupción de la vía,15
+CAJAMARCA,CUTERVO,2025,2,Pérdida de plataforma por acción de la naturaleza,14
+CAJAMARCA,CUTERVO,2025,4,Atención de aludes de lodo y piedras (huaycos) que por su naturaleza sean imposible cubicarlos,2
+CAJAMARCA,CUTERVO,2025,6,Erosión de plataforma,4
+CAJAMARCA,CUTERVO,2025,9,Atención puntual y/o instalación de estructuras provisionales por deterioro o colapso de puentes,4
+ICA,ICA,2024,4,Atención de aludes de lodo y piedras (huaycos) que por su naturaleza sean imposible cubicarlos,1
+ICA,ICA,2025,4,Atención de aludes de lodo y piedras (huaycos) que por su naturaleza sean imposible cubicarlos,2
+JUNIN,CHANCHAMAYO,2024,4,Atención de aludes de lodo y piedras (huaycos) que por su naturaleza sean imposible cubicarlos,1
+JUNIN,CHANCHAMAYO,2025,4,Atención de aludes de lodo y piedras (huaycos) que por su naturaleza sean imposible cubicarlos,9
+JUNIN,CHANCHAMAYO,2025,6,Erosión de plataforma,9
+JUNIN,TARMA,2024,4,Atención de aludes de lodo y piedras (huaycos) que por su naturaleza sean imposible cubicarlos,1
+MOQUEGUA,MARISCAL NIETO,2024,2,Pérdida de plataforma por acción de la naturaleza,1
+MOQUEGUA,MARISCAL NIETO,2024,4,Atención de aludes de lodo y piedras (huaycos) que por su naturaleza sean imposible cubicarlos,1
+MOQUEGUA,MARISCAL NIETO,2025,11,Otros que por su naturaleza ocasionen de manera imprevisible la interrupción de la vía,3
+MOQUEGUA,MARISCAL NIETO,2025,2,Pérdida de plataforma por acción de la naturaleza,1
+PASCO,PASCO,2024,1,Derrumbe mayor a 200 m3 por evento,2
+PASCO,PASCO,2024,3,"Desborde de río, acequias",1
+PASCO,PASCO,2024,6,Erosión de plataforma,1
+PASCO,PASCO,2025,1,Derrumbe mayor a 200 m3 por evento,4
+PASCO,PASCO,2025,4,Atención de aludes de lodo y piedras (huaycos) que por su naturaleza sean imposible cubicarlos,2
+PASCO,PASCO,2025,6,Erosión de plataforma,15
+TUMBES,TUMBES,2024,3,"Desborde de río, acequias",1

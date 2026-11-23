@@ -1,6 +1,14 @@
-# Vigía | ¿Qué reserva de abastecimiento resistiría varios cortes?
+# Vigía | Decisiones de inversión ante inundaciones
 
 **RIE-01 · Microfinanzas resilientes al clima · Cajathón 2026**
+
+## Qué financiaría el equipo hoy
+
+Dos huaicos de 2025 en la carretera CA-114 de Cutervo aparecen en los reportes viales de Provías. Los campos viales que solemos consultar en otra fuente estaban a cero. La primera decisión sería verificar qué comercios de la Caja dependen de esa ruta. La investigación compara también cuánta capacidad reservar y a quién ofrecer capital de trabajo antes de las lluvias. Aquí están las decisiones concretas, las pruebas frente a reglas sencillas, las objeciones de cinco perfiles bancarios y el criterio para invertir en un piloto.
+
+https://github.com/Arturo-GA/vigia-viru/tree/main/evidencia/credito-clima
+
+## Demostración anterior de abastecimiento
 
 Dos proveedores pueden ofrecer camiones distintos y depender de la misma carretera. Dos contratos también pueden prometer el mismo espacio de almacén. Vigía ayuda a Riesgos a probar esas alternativas **antes de la temporada de lluvias** e identificar qué reserva tendría sentido evaluar con la agencia y el operador del mercado. En la demo tú eliges el presupuesto y las reservas para un grupo de 24 comercios simulados.
 

@@ -1,6 +1,8 @@
 # Vigía | Prueba de reservas ante cierres simultáneos
 
-**Concepto para RIE-01 · Microfinanzas resilientes al clima**
+**Primer concepto estudiado para RIE-01 · Microfinanzas resilientes al clima**
+
+El ensayo posterior con servicios reales de encomiendas llevó al mismo resultado que la revisión convencional. El equipo dejó esta versión como antecedente. Para decidir qué plantear el 24, el expediente vigente reúne la prueba con depósitos reales de Caja Trujillo, los dos corredores que ameritan verificación y el dictamen sobre capital de trabajo contingente. [Leer la investigación más reciente](../evidencia/credito-clima/README.md)
 
 ## 1. Problema que abordamos
 

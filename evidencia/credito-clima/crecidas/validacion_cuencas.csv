@@ -1,0 +1,253 @@
+cuenca,arriba,abajo,desde,hasta,rezago,metodo,umbral_aforo,umbral_aviso,dias_emisibles,avisos,aciertos,falsos,desconocidos,evaluables
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2014,2017-12-28,0,lineal_dos_aforos,0.316,0.20507247814775492,954,16,8,8,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2018,2021-12-28,0,lineal_dos_aforos,0.316,0.20507247814775492,890,27,5,20,2,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2022,2025-12-28,0,lineal_dos_aforos,0.316,0.20507247814775492,1143,20,1,19,0,4
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2014,2017-12-28,0,analogos_dos_aforos,0.316,0.16027726892410563,954,5,2,3,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2018,2021-12-28,0,analogos_dos_aforos,0.316,0.16027726892410563,890,3,1,2,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2022,2025-12-28,0,analogos_dos_aforos,0.316,0.16027726892410563,1143,4,0,4,0,4
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2014,2017-12-28,0,logistica_dos_aforos,0.316,0.05193138840766944,954,17,9,8,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2018,2021-12-28,0,logistica_dos_aforos,0.316,0.05193138840766944,890,22,6,15,1,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2022,2025-12-28,0,logistica_dos_aforos,0.316,0.05193138840766944,1143,11,0,11,0,4
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2014,2017-12-28,0,boosting_dos_aforos,0.316,0.1026920752725852,954,9,3,6,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2018,2021-12-28,0,boosting_dos_aforos,0.316,0.1026920752725852,890,13,2,11,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2022,2025-12-28,0,boosting_dos_aforos,0.316,0.1026920752725852,1143,8,2,6,0,4
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2014,2017-12-28,0,persistencia,0.316,0.2593840714285715,954,8,4,4,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2018,2021-12-28,0,persistencia,0.316,0.2593840714285715,890,20,4,14,2,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2022,2025-12-28,0,persistencia,0.316,0.2593840714285715,1143,11,0,11,0,4
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2014,2017-12-28,0,sens_lineal_un_aforo,0.316,0.1909749068018212,954,17,6,11,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2018,2021-12-28,0,sens_lineal_un_aforo,0.316,0.1909749068018212,890,28,4,22,2,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2022,2025-12-28,0,sens_lineal_un_aforo,0.316,0.1909749068018212,1143,26,1,25,0,4
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2014,2017-12-28,0,sens_nivel_mas_tendencia,0.316,0.23324955952380946,954,13,7,6,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2018,2021-12-28,0,sens_nivel_mas_tendencia,0.316,0.23324955952380946,890,24,4,18,2,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2022,2025-12-28,0,sens_nivel_mas_tendencia,0.316,0.23324955952380946,1143,21,2,19,0,4
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2014,2017-12-28,1,lineal_dos_aforos,0.316,0.2311913703723717,953,14,2,12,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2018,2021-12-28,1,lineal_dos_aforos,0.316,0.2311913703723717,889,26,4,20,2,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2022,2025-12-28,1,lineal_dos_aforos,0.316,0.2311913703723717,1144,14,1,13,0,4
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2014,2017-12-28,1,analogos_dos_aforos,0.316,0.07802900325002497,953,15,3,12,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2018,2021-12-28,1,analogos_dos_aforos,0.316,0.07802900325002497,889,21,2,18,1,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2022,2025-12-28,1,analogos_dos_aforos,0.316,0.07802900325002497,1144,13,2,11,0,4
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2014,2017-12-28,1,logistica_dos_aforos,0.316,inf,953,0,0,0,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2018,2021-12-28,1,logistica_dos_aforos,0.316,inf,889,0,0,0,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2022,2025-12-28,1,logistica_dos_aforos,0.316,inf,1144,0,0,0,0,4
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2014,2017-12-28,1,boosting_dos_aforos,0.316,0.05775512354312764,953,12,2,9,1,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2018,2021-12-28,1,boosting_dos_aforos,0.316,0.05775512354312764,889,19,3,16,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2022,2025-12-28,1,boosting_dos_aforos,0.316,0.05775512354312764,1144,10,2,8,0,4
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2014,2017-12-28,1,persistencia,0.316,0.24391000000000007,953,9,2,7,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2018,2021-12-28,1,persistencia,0.316,0.24391000000000007,889,23,4,17,2,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2022,2025-12-28,1,persistencia,0.316,0.24391000000000007,1144,15,0,15,0,4
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2014,2017-12-28,1,sens_lineal_un_aforo,0.316,0.2527189401910379,953,6,2,4,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2018,2021-12-28,1,sens_lineal_un_aforo,0.316,0.2527189401910379,889,21,3,16,2,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2022,2025-12-28,1,sens_lineal_un_aforo,0.316,0.2527189401910379,1144,13,1,12,0,4
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2014,2017-12-28,1,sens_nivel_mas_tendencia,0.316,0.22799999999999998,953,15,4,11,0,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2018,2021-12-28,1,sens_nivel_mas_tendencia,0.316,0.22799999999999998,889,26,5,19,2,10
+Cuenca Quilca - Vitor - Chili,Sumbay,Puente El Diablo,2022,2025-12-28,1,sens_nivel_mas_tendencia,0.316,0.22799999999999998,1144,23,2,21,0,4
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2014,2017-12-28,0,lineal_dos_aforos,0.316,0.3029916830952866,900,8,4,4,0,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2018,2021-12-28,0,lineal_dos_aforos,0.316,0.3029916830952866,1008,4,1,2,1,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2022,2025-12-28,0,lineal_dos_aforos,0.316,0.3029916830952866,969,3,1,2,0,4
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2014,2017-12-28,0,analogos_dos_aforos,0.316,0.06053519820889001,900,18,6,12,0,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2018,2021-12-28,0,analogos_dos_aforos,0.316,0.06053519820889001,1008,22,5,16,1,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2022,2025-12-28,0,analogos_dos_aforos,0.316,0.06053519820889001,969,23,0,23,0,4
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2014,2017-12-28,0,logistica_dos_aforos,0.316,0.07279946959906719,900,14,6,8,0,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2018,2021-12-28,0,logistica_dos_aforos,0.316,0.07279946959906719,1008,12,3,8,1,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2022,2025-12-28,0,logistica_dos_aforos,0.316,0.07279946959906719,969,17,2,15,0,4
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2014,2017-12-28,0,boosting_dos_aforos,0.316,0.21995030926886824,900,7,2,5,0,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2018,2021-12-28,0,boosting_dos_aforos,0.316,0.21995030926886824,1008,8,2,5,1,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2022,2025-12-28,0,boosting_dos_aforos,0.316,0.21995030926886824,969,8,4,4,0,4
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2014,2017-12-28,0,persistencia,0.316,0.26089221428571446,900,8,4,4,0,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2018,2021-12-28,0,persistencia,0.316,0.26089221428571446,1008,16,3,12,1,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2022,2025-12-28,0,persistencia,0.316,0.26089221428571446,969,11,0,11,0,4
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2014,2017-12-28,0,sens_lineal_un_aforo,0.316,0.18800613703288466,900,16,5,11,0,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2018,2021-12-28,0,sens_lineal_un_aforo,0.316,0.18800613703288466,1008,25,3,21,1,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2022,2025-12-28,0,sens_lineal_un_aforo,0.316,0.18800613703288466,969,25,1,24,0,4
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2014,2017-12-28,0,sens_nivel_mas_tendencia,0.316,0.2292760357142854,900,12,6,6,0,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2018,2021-12-28,0,sens_nivel_mas_tendencia,0.316,0.2292760357142854,1008,24,4,19,1,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2022,2025-12-28,0,sens_nivel_mas_tendencia,0.316,0.2292760357142854,969,21,2,19,0,4
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2014,2017-12-28,1,lineal_dos_aforos,0.316,0.2864908447812148,899,9,2,7,0,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2018,2021-12-28,1,lineal_dos_aforos,0.316,0.2864908447812148,1007,7,0,6,1,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2022,2025-12-28,1,lineal_dos_aforos,0.316,0.2864908447812148,969,11,0,11,0,4
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2014,2017-12-28,1,analogos_dos_aforos,0.316,0.11787240450719895,899,12,4,7,1,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2018,2021-12-28,1,analogos_dos_aforos,0.316,0.11787240450719895,1007,4,0,4,0,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2022,2025-12-28,1,analogos_dos_aforos,0.316,0.11787240450719895,969,8,0,8,0,4
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2014,2017-12-28,1,logistica_dos_aforos,0.316,0.13357393785213395,899,14,3,10,1,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2018,2021-12-28,1,logistica_dos_aforos,0.316,0.13357393785213395,1007,6,1,4,1,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2022,2025-12-28,1,logistica_dos_aforos,0.316,0.13357393785213395,969,15,3,12,0,4
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2014,2017-12-28,1,boosting_dos_aforos,0.316,0.11961276418371948,899,7,3,4,0,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2018,2021-12-28,1,boosting_dos_aforos,0.316,0.11961276418371948,1007,8,2,6,0,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2022,2025-12-28,1,boosting_dos_aforos,0.316,0.11961276418371948,969,6,2,4,0,4
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2014,2017-12-28,1,persistencia,0.316,0.24754535714285725,899,9,2,7,0,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2018,2021-12-28,1,persistencia,0.316,0.24754535714285725,1007,18,4,13,1,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2022,2025-12-28,1,persistencia,0.316,0.24754535714285725,969,13,1,12,0,4
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2014,2017-12-28,1,sens_lineal_un_aforo,0.316,0.19125352831613662,899,15,3,12,0,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2018,2021-12-28,1,sens_lineal_un_aforo,0.316,0.19125352831613662,1007,25,5,19,1,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2022,2025-12-28,1,sens_lineal_un_aforo,0.316,0.19125352831613662,969,26,2,24,0,4
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2014,2017-12-28,1,sens_nivel_mas_tendencia,0.316,0.188,899,17,5,12,0,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2018,2021-12-28,1,sens_nivel_mas_tendencia,0.316,0.188,1007,25,5,19,1,10
+Cuenca Quilca - Vitor - Chili,Tingo Grande,Puente El Diablo,2022,2025-12-28,1,sens_nivel_mas_tendencia,0.316,0.188,969,28,2,26,0,4
+Cuenca Chillón,Obrajillo,Puente Magdalena,2014,2017-12-28,0,lineal_dos_aforos,1.373,0.865675509383135,1302,5,2,3,0,11
+Cuenca Chillón,Obrajillo,Puente Magdalena,2018,2021-12-28,0,lineal_dos_aforos,1.373,0.865675509383135,1106,7,3,4,0,12
+Cuenca Chillón,Obrajillo,Puente Magdalena,2022,2025-12-28,0,lineal_dos_aforos,1.373,0.865675509383135,1188,7,2,5,0,17
+Cuenca Chillón,Obrajillo,Puente Magdalena,2014,2017-12-28,0,analogos_dos_aforos,1.373,0.3877082467752168,1302,2,2,0,0,11
+Cuenca Chillón,Obrajillo,Puente Magdalena,2018,2021-12-28,0,analogos_dos_aforos,1.373,0.3877082467752168,1106,0,0,0,0,12
+Cuenca Chillón,Obrajillo,Puente Magdalena,2022,2025-12-28,0,analogos_dos_aforos,1.373,0.3877082467752168,1188,0,0,0,0,17
+Cuenca Chillón,Obrajillo,Puente Magdalena,2014,2017-12-28,0,logistica_dos_aforos,1.373,0.1853894977579305,1302,14,2,12,0,11
+Cuenca Chillón,Obrajillo,Puente Magdalena,2018,2021-12-28,0,logistica_dos_aforos,1.373,0.1853894977579305,1106,19,7,12,0,12
+Cuenca Chillón,Obrajillo,Puente Magdalena,2022,2025-12-28,0,logistica_dos_aforos,1.373,0.1853894977579305,1188,16,6,10,0,17
+Cuenca Chillón,Obrajillo,Puente Magdalena,2014,2017-12-28,0,boosting_dos_aforos,1.373,0.41442700332622556,1302,8,4,4,0,11
+Cuenca Chillón,Obrajillo,Puente Magdalena,2018,2021-12-28,0,boosting_dos_aforos,1.373,0.41442700332622556,1106,4,0,3,1,12
+Cuenca Chillón,Obrajillo,Puente Magdalena,2022,2025-12-28,0,boosting_dos_aforos,1.373,0.41442700332622556,1188,7,1,6,0,17
+Cuenca Chillón,Obrajillo,Puente Magdalena,2014,2017-12-28,0,persistencia,1.373,1.3311111666666657,1302,5,2,3,0,11
+Cuenca Chillón,Obrajillo,Puente Magdalena,2018,2021-12-28,0,persistencia,1.373,1.3311111666666657,1106,3,1,2,0,12
+Cuenca Chillón,Obrajillo,Puente Magdalena,2022,2025-12-28,0,persistencia,1.373,1.3311111666666657,1188,10,2,8,0,17
+Cuenca Chillón,Obrajillo,Puente Magdalena,2014,2017-12-28,0,sens_lineal_un_aforo,1.373,0.856057186482112,1302,6,3,3,0,11
+Cuenca Chillón,Obrajillo,Puente Magdalena,2018,2021-12-28,0,sens_lineal_un_aforo,1.373,0.856057186482112,1106,10,4,6,0,12
+Cuenca Chillón,Obrajillo,Puente Magdalena,2022,2025-12-28,0,sens_lineal_un_aforo,1.373,0.856057186482112,1188,13,4,9,0,17
+Cuenca Chillón,Obrajillo,Puente Magdalena,2014,2017-12-28,0,sens_nivel_mas_tendencia,1.373,1.343414821428572,1302,14,4,10,0,11
+Cuenca Chillón,Obrajillo,Puente Magdalena,2018,2021-12-28,0,sens_nivel_mas_tendencia,1.373,1.343414821428572,1106,19,7,12,0,12
+Cuenca Chillón,Obrajillo,Puente Magdalena,2022,2025-12-28,0,sens_nivel_mas_tendencia,1.373,1.343414821428572,1188,18,9,9,0,17
+Cuenca Chillón,Obrajillo,Puente Magdalena,2014,2017-12-28,1,lineal_dos_aforos,1.373,0.8239320332504709,1302,9,1,7,1,11
+Cuenca Chillón,Obrajillo,Puente Magdalena,2018,2021-12-28,1,lineal_dos_aforos,1.373,0.8239320332504709,1106,13,1,11,1,12
+Cuenca Chillón,Obrajillo,Puente Magdalena,2022,2025-12-28,1,lineal_dos_aforos,1.373,0.8239320332504709,1188,11,3,8,0,17
+Cuenca Chillón,Obrajillo,Puente Magdalena,2014,2017-12-28,1,analogos_dos_aforos,1.373,0.15603080753580223,1302,9,1,8,0,11
+Cuenca Chillón,Obrajillo,Puente Magdalena,2018,2021-12-28,1,analogos_dos_aforos,1.373,0.15603080753580223,1106,5,0,4,1,12
+Cuenca Chillón,Obrajillo,Puente Magdalena,2022,2025-12-28,1,analogos_dos_aforos,1.373,0.15603080753580223,1188,12,1,11,0,17
+Cuenca Chillón,Obrajillo,Puente Magdalena,2014,2017-12-28,1,logistica_dos_aforos,1.373,0.1780450536836888,1302,9,1,7,1,11
+Cuenca Chillón,Obrajillo,Puente Magdalena,2018,2021-12-28,1,logistica_dos_aforos,1.373,0.1780450536836888,1106,6,1,4,1,12
+Cuenca Chillón,Obrajillo,Puente Magdalena,2022,2025-12-28,1,logistica_dos_aforos,1.373,0.1780450536836888,1188,10,2,8,0,17
+Cuenca Chillón,Obrajillo,Puente Magdalena,2014,2017-12-28,1,boosting_dos_aforos,1.373,0.31307848930552257,1302,5,1,4,0,11
+Cuenca Chillón,Obrajillo,Puente Magdalena,2018,2021-12-28,1,boosting_dos_aforos,1.373,0.31307848930552257,1106,4,0,4,0,12
+Cuenca Chillón,Obrajillo,Puente Magdalena,2022,2025-12-28,1,boosting_dos_aforos,1.373,0.31307848930552257,1188,9,0,9,0,17
+Cuenca Chillón,Obrajillo,Puente Magdalena,2014,2017-12-28,1,persistencia,1.373,1.3311111666666657,1302,5,1,4,0,11
+Cuenca Chillón,Obrajillo,Puente Magdalena,2018,2021-12-28,1,persistencia,1.373,1.3311111666666657,1106,3,0,3,0,12
+Cuenca Chillón,Obrajillo,Puente Magdalena,2022,2025-12-28,1,persistencia,1.373,1.3311111666666657,1188,10,0,10,0,17
+Cuenca Chillón,Obrajillo,Puente Magdalena,2014,2017-12-28,1,sens_lineal_un_aforo,1.373,0.8492668635621137,1302,7,1,5,1,11
+Cuenca Chillón,Obrajillo,Puente Magdalena,2018,2021-12-28,1,sens_lineal_un_aforo,1.373,0.8492668635621137,1106,7,0,7,0,12
+Cuenca Chillón,Obrajillo,Puente Magdalena,2022,2025-12-28,1,sens_lineal_un_aforo,1.373,0.8492668635621137,1188,11,3,8,0,17
+Cuenca Chillón,Obrajillo,Puente Magdalena,2014,2017-12-28,1,sens_nivel_mas_tendencia,1.373,1.4519921309523796,1302,6,2,3,1,11
+Cuenca Chillón,Obrajillo,Puente Magdalena,2018,2021-12-28,1,sens_nivel_mas_tendencia,1.373,1.4519921309523796,1106,14,1,13,0,12
+Cuenca Chillón,Obrajillo,Puente Magdalena,2022,2025-12-28,1,sens_nivel_mas_tendencia,1.373,1.4519921309523796,1188,12,1,11,0,17
+Cuenca Chillón,Puente Magdalena,Agua Azul,2014,2017-12-28,0,lineal_dos_aforos,0.334,0.2707017492903966,1147,17,5,12,0,11
+Cuenca Chillón,Puente Magdalena,Agua Azul,2018,2021-12-28,0,lineal_dos_aforos,0.334,0.2707017492903966,1114,14,3,11,0,10
+Cuenca Chillón,Puente Magdalena,Agua Azul,2022,2025-12-28,0,lineal_dos_aforos,0.334,0.2707017492903966,598,6,4,2,0,4
+Cuenca Chillón,Puente Magdalena,Agua Azul,2014,2017-12-28,0,analogos_dos_aforos,0.334,0.11719388202182125,1147,17,5,12,0,11
+Cuenca Chillón,Puente Magdalena,Agua Azul,2018,2021-12-28,0,analogos_dos_aforos,0.334,0.11719388202182125,1114,13,4,9,0,10
+Cuenca Chillón,Puente Magdalena,Agua Azul,2022,2025-12-28,0,analogos_dos_aforos,0.334,0.11719388202182125,598,9,2,7,0,4
+Cuenca Chillón,Puente Magdalena,Agua Azul,2014,2017-12-28,0,logistica_dos_aforos,0.334,0.2695569866812889,1147,13,5,8,0,11
+Cuenca Chillón,Puente Magdalena,Agua Azul,2018,2021-12-28,0,logistica_dos_aforos,0.334,0.2695569866812889,1114,8,2,6,0,10
+Cuenca Chillón,Puente Magdalena,Agua Azul,2022,2025-12-28,0,logistica_dos_aforos,0.334,0.2695569866812889,598,5,2,3,0,4
+Cuenca Chillón,Puente Magdalena,Agua Azul,2014,2017-12-28,0,boosting_dos_aforos,0.334,0.3451805455454064,1147,9,4,5,0,11
+Cuenca Chillón,Puente Magdalena,Agua Azul,2018,2021-12-28,0,boosting_dos_aforos,0.334,0.3451805455454064,1114,3,1,2,0,10
+Cuenca Chillón,Puente Magdalena,Agua Azul,2022,2025-12-28,0,boosting_dos_aforos,0.334,0.3451805455454064,598,2,0,2,0,4
+Cuenca Chillón,Puente Magdalena,Agua Azul,2014,2017-12-28,0,persistencia,0.334,0.28047214285714295,1147,14,4,10,0,11
+Cuenca Chillón,Puente Magdalena,Agua Azul,2018,2021-12-28,0,persistencia,0.334,0.28047214285714295,1114,14,3,11,0,10
+Cuenca Chillón,Puente Magdalena,Agua Azul,2022,2025-12-28,0,persistencia,0.334,0.28047214285714295,598,4,2,2,0,4
+Cuenca Chillón,Puente Magdalena,Agua Azul,2014,2017-12-28,0,sens_lineal_un_aforo,0.334,0.27157266424560766,1147,16,5,11,0,11
+Cuenca Chillón,Puente Magdalena,Agua Azul,2018,2021-12-28,0,sens_lineal_un_aforo,0.334,0.27157266424560766,1114,14,3,11,0,10
+Cuenca Chillón,Puente Magdalena,Agua Azul,2022,2025-12-28,0,sens_lineal_un_aforo,0.334,0.27157266424560766,598,6,4,2,0,4
+Cuenca Chillón,Puente Magdalena,Agua Azul,2014,2017-12-28,0,sens_nivel_mas_tendencia,0.334,0.37330671428571466,1147,11,5,6,0,11
+Cuenca Chillón,Puente Magdalena,Agua Azul,2018,2021-12-28,0,sens_nivel_mas_tendencia,0.334,0.37330671428571466,1114,5,2,3,0,10
+Cuenca Chillón,Puente Magdalena,Agua Azul,2022,2025-12-28,0,sens_nivel_mas_tendencia,0.334,0.37330671428571466,598,3,1,2,0,4
+Cuenca Chillón,Puente Magdalena,Agua Azul,2014,2017-12-28,1,lineal_dos_aforos,0.334,0.259268243355878,1146,18,7,11,0,11
+Cuenca Chillón,Puente Magdalena,Agua Azul,2018,2021-12-28,1,lineal_dos_aforos,0.334,0.259268243355878,1114,15,2,13,0,10
+Cuenca Chillón,Puente Magdalena,Agua Azul,2022,2025-12-28,1,lineal_dos_aforos,0.334,0.259268243355878,599,6,0,6,0,4
+Cuenca Chillón,Puente Magdalena,Agua Azul,2014,2017-12-28,1,analogos_dos_aforos,0.334,0.0994495009661625,1146,17,5,12,0,11
+Cuenca Chillón,Puente Magdalena,Agua Azul,2018,2021-12-28,1,analogos_dos_aforos,0.334,0.0994495009661625,1114,18,4,14,0,10
+Cuenca Chillón,Puente Magdalena,Agua Azul,2022,2025-12-28,1,analogos_dos_aforos,0.334,0.0994495009661625,599,10,0,10,0,4
+Cuenca Chillón,Puente Magdalena,Agua Azul,2014,2017-12-28,1,logistica_dos_aforos,0.334,0.1025419667405064,1146,19,7,12,0,11
+Cuenca Chillón,Puente Magdalena,Agua Azul,2018,2021-12-28,1,logistica_dos_aforos,0.334,0.1025419667405064,1114,18,3,15,0,10
+Cuenca Chillón,Puente Magdalena,Agua Azul,2022,2025-12-28,1,logistica_dos_aforos,0.334,0.1025419667405064,599,10,0,10,0,4
+Cuenca Chillón,Puente Magdalena,Agua Azul,2014,2017-12-28,1,boosting_dos_aforos,0.334,0.13063322060498128,1146,13,3,10,0,11
+Cuenca Chillón,Puente Magdalena,Agua Azul,2018,2021-12-28,1,boosting_dos_aforos,0.334,0.13063322060498128,1114,7,1,6,0,10
+Cuenca Chillón,Puente Magdalena,Agua Azul,2022,2025-12-28,1,boosting_dos_aforos,0.334,0.13063322060498128,599,10,2,8,0,4
+Cuenca Chillón,Puente Magdalena,Agua Azul,2014,2017-12-28,1,persistencia,0.334,0.29082619047619046,1146,13,3,10,0,11
+Cuenca Chillón,Puente Magdalena,Agua Azul,2018,2021-12-28,1,persistencia,0.334,0.29082619047619046,1114,11,3,8,0,10
+Cuenca Chillón,Puente Magdalena,Agua Azul,2022,2025-12-28,1,persistencia,0.334,0.29082619047619046,599,4,0,4,0,4
+Cuenca Chillón,Puente Magdalena,Agua Azul,2014,2017-12-28,1,sens_lineal_un_aforo,0.334,0.25814225205903596,1146,18,7,11,0,11
+Cuenca Chillón,Puente Magdalena,Agua Azul,2018,2021-12-28,1,sens_lineal_un_aforo,0.334,0.25814225205903596,1114,16,2,14,0,10
+Cuenca Chillón,Puente Magdalena,Agua Azul,2022,2025-12-28,1,sens_lineal_un_aforo,0.334,0.25814225205903596,599,6,0,6,0,4
+Cuenca Chillón,Puente Magdalena,Agua Azul,2014,2017-12-28,1,sens_nivel_mas_tendencia,0.334,0.27593535714285694,1146,19,7,12,0,11
+Cuenca Chillón,Puente Magdalena,Agua Azul,2018,2021-12-28,1,sens_nivel_mas_tendencia,0.334,0.27593535714285694,1114,17,2,15,0,10
+Cuenca Chillón,Puente Magdalena,Agua Azul,2022,2025-12-28,1,sens_nivel_mas_tendencia,0.334,0.27593535714285694,599,7,0,7,0,4
+Cuenca Rímac,Rio Blanco,Chosica,2014,2017-12-28,0,lineal_dos_aforos,2.77625,1.2468888272675573,1240,14,6,8,0,9
+Cuenca Rímac,Rio Blanco,Chosica,2018,2021-12-28,0,lineal_dos_aforos,2.77625,1.2468888272675573,1345,11,2,9,0,5
+Cuenca Rímac,Rio Blanco,Chosica,2022,2025-12-28,0,lineal_dos_aforos,2.77625,1.2468888272675573,487,8,1,7,0,2
+Cuenca Rímac,Rio Blanco,Chosica,2014,2017-12-28,0,analogos_dos_aforos,2.77625,0.13007674866597352,1240,16,6,10,0,9
+Cuenca Rímac,Rio Blanco,Chosica,2018,2021-12-28,0,analogos_dos_aforos,2.77625,0.13007674866597352,1345,18,2,16,0,5
+Cuenca Rímac,Rio Blanco,Chosica,2022,2025-12-28,0,analogos_dos_aforos,2.77625,0.13007674866597352,487,10,1,9,0,2
+Cuenca Rímac,Rio Blanco,Chosica,2014,2017-12-28,0,logistica_dos_aforos,2.77625,0.2127016267995255,1240,12,6,6,0,9
+Cuenca Rímac,Rio Blanco,Chosica,2018,2021-12-28,0,logistica_dos_aforos,2.77625,0.2127016267995255,1345,14,2,12,0,5
+Cuenca Rímac,Rio Blanco,Chosica,2022,2025-12-28,0,logistica_dos_aforos,2.77625,0.2127016267995255,487,7,1,6,0,2
+Cuenca Rímac,Rio Blanco,Chosica,2014,2017-12-28,0,boosting_dos_aforos,2.77625,0.11366548055024163,1240,19,8,11,0,9
+Cuenca Rímac,Rio Blanco,Chosica,2018,2021-12-28,0,boosting_dos_aforos,2.77625,0.11366548055024163,1345,19,2,17,0,5
+Cuenca Rímac,Rio Blanco,Chosica,2022,2025-12-28,0,boosting_dos_aforos,2.77625,0.11366548055024163,487,13,1,12,0,2
+Cuenca Rímac,Rio Blanco,Chosica,2014,2017-12-28,0,persistencia,2.77625,2.35,1240,15,3,12,0,9
+Cuenca Rímac,Rio Blanco,Chosica,2018,2021-12-28,0,persistencia,2.77625,2.35,1345,9,2,7,0,5
+Cuenca Rímac,Rio Blanco,Chosica,2022,2025-12-28,0,persistencia,2.77625,2.35,487,6,1,5,0,2
+Cuenca Rímac,Rio Blanco,Chosica,2014,2017-12-28,0,sens_lineal_un_aforo,2.77625,1.2473507336823308,1240,14,6,8,0,9
+Cuenca Rímac,Rio Blanco,Chosica,2018,2021-12-28,0,sens_lineal_un_aforo,2.77625,1.2473507336823308,1345,11,2,9,0,5
+Cuenca Rímac,Rio Blanco,Chosica,2022,2025-12-28,0,sens_lineal_un_aforo,2.77625,1.2473507336823308,487,8,1,7,0,2
+Cuenca Rímac,Rio Blanco,Chosica,2014,2017-12-28,0,sens_nivel_mas_tendencia,2.77625,2.234725,1240,20,8,12,0,9
+Cuenca Rímac,Rio Blanco,Chosica,2018,2021-12-28,0,sens_nivel_mas_tendencia,2.77625,2.234725,1345,20,2,18,0,5
+Cuenca Rímac,Rio Blanco,Chosica,2022,2025-12-28,0,sens_nivel_mas_tendencia,2.77625,2.234725,487,12,1,11,0,2
+Cuenca Rímac,Rio Blanco,Chosica,2014,2017-12-28,1,lineal_dos_aforos,2.77625,1.2401036476124394,1240,12,1,11,0,9
+Cuenca Rímac,Rio Blanco,Chosica,2018,2021-12-28,1,lineal_dos_aforos,2.77625,1.2401036476124394,1345,10,0,10,0,5
+Cuenca Rímac,Rio Blanco,Chosica,2022,2025-12-28,1,lineal_dos_aforos,2.77625,1.2401036476124394,488,8,0,8,0,2
+Cuenca Rímac,Rio Blanco,Chosica,2014,2017-12-28,1,analogos_dos_aforos,2.77625,0.1291535574164373,1240,13,3,10,0,9
+Cuenca Rímac,Rio Blanco,Chosica,2018,2021-12-28,1,analogos_dos_aforos,2.77625,0.1291535574164373,1345,18,1,17,0,5
+Cuenca Rímac,Rio Blanco,Chosica,2022,2025-12-28,1,analogos_dos_aforos,2.77625,0.1291535574164373,488,12,2,10,0,2
+Cuenca Rímac,Rio Blanco,Chosica,2014,2017-12-28,1,logistica_dos_aforos,2.77625,0.18769911965429198,1240,5,1,4,0,9
+Cuenca Rímac,Rio Blanco,Chosica,2018,2021-12-28,1,logistica_dos_aforos,2.77625,0.18769911965429198,1345,5,0,5,0,5
+Cuenca Rímac,Rio Blanco,Chosica,2022,2025-12-28,1,logistica_dos_aforos,2.77625,0.18769911965429198,488,4,0,4,0,2
+Cuenca Rímac,Rio Blanco,Chosica,2014,2017-12-28,1,boosting_dos_aforos,2.77625,0.17739713811405936,1240,8,2,6,0,9
+Cuenca Rímac,Rio Blanco,Chosica,2018,2021-12-28,1,boosting_dos_aforos,2.77625,0.17739713811405936,1345,12,1,11,0,5
+Cuenca Rímac,Rio Blanco,Chosica,2022,2025-12-28,1,boosting_dos_aforos,2.77625,0.17739713811405936,488,6,0,6,0,2
+Cuenca Rímac,Rio Blanco,Chosica,2014,2017-12-28,1,persistencia,2.77625,2.4688034999999977,1240,13,2,11,0,9
+Cuenca Rímac,Rio Blanco,Chosica,2018,2021-12-28,1,persistencia,2.77625,2.4688034999999977,1345,8,0,8,0,5
+Cuenca Rímac,Rio Blanco,Chosica,2022,2025-12-28,1,persistencia,2.77625,2.4688034999999977,488,4,0,4,0,2
+Cuenca Rímac,Rio Blanco,Chosica,2014,2017-12-28,1,sens_lineal_un_aforo,2.77625,1.2385338450209917,1240,12,1,11,0,9
+Cuenca Rímac,Rio Blanco,Chosica,2018,2021-12-28,1,sens_lineal_un_aforo,2.77625,1.2385338450209917,1345,10,0,10,0,5
+Cuenca Rímac,Rio Blanco,Chosica,2022,2025-12-28,1,sens_lineal_un_aforo,2.77625,1.2385338450209917,488,8,0,8,0,2
+Cuenca Rímac,Rio Blanco,Chosica,2014,2017-12-28,1,sens_nivel_mas_tendencia,2.77625,inf,1240,0,0,0,0,9
+Cuenca Rímac,Rio Blanco,Chosica,2018,2021-12-28,1,sens_nivel_mas_tendencia,2.77625,inf,1345,0,0,0,0,5
+Cuenca Rímac,Rio Blanco,Chosica,2022,2025-12-28,1,sens_nivel_mas_tendencia,2.77625,inf,488,0,0,0,0,2
+Cuenca Sama,Coruca,La Tranca,2014,2017-12-28,0,lineal_dos_aforos,0.33809999999999946,0.2781155519351242,1187,18,6,12,0,12
+Cuenca Sama,Coruca,La Tranca,2018,2021-12-28,0,lineal_dos_aforos,0.33809999999999946,0.2781155519351242,1283,15,1,14,0,12
+Cuenca Sama,Coruca,La Tranca,2022,2025-12-28,0,lineal_dos_aforos,0.33809999999999946,0.2781155519351242,1342,14,5,9,0,9
+Cuenca Sama,Coruca,La Tranca,2014,2017-12-28,0,analogos_dos_aforos,0.33809999999999946,0.20606381970777915,1187,18,7,11,0,12
+Cuenca Sama,Coruca,La Tranca,2018,2021-12-28,0,analogos_dos_aforos,0.33809999999999946,0.20606381970777915,1283,11,3,8,0,12
+Cuenca Sama,Coruca,La Tranca,2022,2025-12-28,0,analogos_dos_aforos,0.33809999999999946,0.20606381970777915,1342,12,4,8,0,9
+Cuenca Sama,Coruca,La Tranca,2014,2017-12-28,0,logistica_dos_aforos,0.33809999999999946,0.1937043585146481,1187,17,6,11,0,12
+Cuenca Sama,Coruca,La Tranca,2018,2021-12-28,0,logistica_dos_aforos,0.33809999999999946,0.1937043585146481,1283,15,2,13,0,12
+Cuenca Sama,Coruca,La Tranca,2022,2025-12-28,0,logistica_dos_aforos,0.33809999999999946,0.1937043585146481,1342,13,4,9,0,9
+Cuenca Sama,Coruca,La Tranca,2014,2017-12-28,0,boosting_dos_aforos,0.33809999999999946,0.2508715146319575,1187,14,2,12,0,12
+Cuenca Sama,Coruca,La Tranca,2018,2021-12-28,0,boosting_dos_aforos,0.33809999999999946,0.2508715146319575,1283,10,5,5,0,12
+Cuenca Sama,Coruca,La Tranca,2022,2025-12-28,0,boosting_dos_aforos,0.33809999999999946,0.2508715146319575,1342,10,1,9,0,9
+Cuenca Sama,Coruca,La Tranca,2014,2017-12-28,0,persistencia,0.33809999999999946,0.2867626190476176,1187,15,5,10,0,12
+Cuenca Sama,Coruca,La Tranca,2018,2021-12-28,0,persistencia,0.33809999999999946,0.2867626190476176,1283,13,1,12,0,12
+Cuenca Sama,Coruca,La Tranca,2022,2025-12-28,0,persistencia,0.33809999999999946,0.2867626190476176,1342,14,3,11,0,9
+Cuenca Sama,Coruca,La Tranca,2014,2017-12-28,0,sens_lineal_un_aforo,0.33809999999999946,0.27827596169938484,1187,18,6,12,0,12
+Cuenca Sama,Coruca,La Tranca,2018,2021-12-28,0,sens_lineal_un_aforo,0.33809999999999946,0.27827596169938484,1283,13,2,11,0,12
+Cuenca Sama,Coruca,La Tranca,2022,2025-12-28,0,sens_lineal_un_aforo,0.33809999999999946,0.27827596169938484,1342,12,5,7,0,9
+Cuenca Sama,Coruca,La Tranca,2014,2017-12-28,0,sens_nivel_mas_tendencia,0.33809999999999946,0.3875068571428565,1187,12,6,6,0,12
+Cuenca Sama,Coruca,La Tranca,2018,2021-12-28,0,sens_nivel_mas_tendencia,0.33809999999999946,0.3875068571428565,1283,5,1,4,0,12
+Cuenca Sama,Coruca,La Tranca,2022,2025-12-28,0,sens_nivel_mas_tendencia,0.33809999999999946,0.3875068571428565,1342,3,1,2,0,9
+Cuenca Sama,Coruca,La Tranca,2014,2017-12-28,1,lineal_dos_aforos,0.33809999999999946,0.2654095738358489,1186,19,7,12,0,12
+Cuenca Sama,Coruca,La Tranca,2018,2021-12-28,1,lineal_dos_aforos,0.33809999999999946,0.2654095738358489,1283,15,1,14,0,12
+Cuenca Sama,Coruca,La Tranca,2022,2025-12-28,1,lineal_dos_aforos,0.33809999999999946,0.2654095738358489,1342,18,2,16,0,9
+Cuenca Sama,Coruca,La Tranca,2014,2017-12-28,1,analogos_dos_aforos,0.33809999999999946,0.12595256366966262,1186,18,6,12,0,12
+Cuenca Sama,Coruca,La Tranca,2018,2021-12-28,1,analogos_dos_aforos,0.33809999999999946,0.12595256366966262,1283,20,5,15,0,12
+Cuenca Sama,Coruca,La Tranca,2022,2025-12-28,1,analogos_dos_aforos,0.33809999999999946,0.12595256366966262,1342,24,5,19,0,9
+Cuenca Sama,Coruca,La Tranca,2014,2017-12-28,1,logistica_dos_aforos,0.33809999999999946,0.2684719800980852,1186,12,4,8,0,12
+Cuenca Sama,Coruca,La Tranca,2018,2021-12-28,1,logistica_dos_aforos,0.33809999999999946,0.2684719800980852,1283,8,1,7,0,12
+Cuenca Sama,Coruca,La Tranca,2022,2025-12-28,1,logistica_dos_aforos,0.33809999999999946,0.2684719800980852,1342,5,0,5,0,9
+Cuenca Sama,Coruca,La Tranca,2014,2017-12-28,1,boosting_dos_aforos,0.33809999999999946,0.21340057425237857,1186,16,4,12,0,12
+Cuenca Sama,Coruca,La Tranca,2018,2021-12-28,1,boosting_dos_aforos,0.33809999999999946,0.21340057425237857,1283,15,5,10,0,12
+Cuenca Sama,Coruca,La Tranca,2022,2025-12-28,1,boosting_dos_aforos,0.33809999999999946,0.21340057425237857,1342,13,1,12,0,9
+Cuenca Sama,Coruca,La Tranca,2014,2017-12-28,1,persistencia,0.33809999999999946,0.2951214285714286,1186,13,3,10,0,12
+Cuenca Sama,Coruca,La Tranca,2018,2021-12-28,1,persistencia,0.33809999999999946,0.2951214285714286,1283,10,1,9,0,12
+Cuenca Sama,Coruca,La Tranca,2022,2025-12-28,1,persistencia,0.33809999999999946,0.2951214285714286,1342,13,1,12,0,9
+Cuenca Sama,Coruca,La Tranca,2014,2017-12-28,1,sens_lineal_un_aforo,0.33809999999999946,0.2652523738576258,1186,19,7,12,0,12
+Cuenca Sama,Coruca,La Tranca,2018,2021-12-28,1,sens_lineal_un_aforo,0.33809999999999946,0.2652523738576258,1283,15,2,13,0,12
+Cuenca Sama,Coruca,La Tranca,2022,2025-12-28,1,sens_lineal_un_aforo,0.33809999999999946,0.2652523738576258,1342,13,0,13,0,9
+Cuenca Sama,Coruca,La Tranca,2014,2017-12-28,1,sens_nivel_mas_tendencia,0.33809999999999946,0.31,1186,17,6,11,0,12
+Cuenca Sama,Coruca,La Tranca,2018,2021-12-28,1,sens_nivel_mas_tendencia,0.33809999999999946,0.31,1283,16,6,10,0,12
+Cuenca Sama,Coruca,La Tranca,2022,2025-12-28,1,sens_nivel_mas_tendencia,0.33809999999999946,0.31,1342,13,1,12,0,9

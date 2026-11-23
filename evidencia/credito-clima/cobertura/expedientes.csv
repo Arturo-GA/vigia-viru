@@ -1,0 +1,4 @@
+id_provias,departamento,provincia,distrito,fecha_ocurrencia,fecha_reporte,fecha_rehabilitacion,ruta,km_inicio,km_fin,causa,saldo_sbs_previo_millones_soles,filas_geo_dia_distrito,filas_geo_con_dano_vial,dia_alternativo_utc,filas_geo_dia_alt
+36083,TUMBES,TUMBES,SAN JUAN DE LA VIRGEN,2024-02-12,2024-02-12,2024-02-14,TU-101,45+400,,"Desborde de río, acequias",28.28,0,0,2024-02-13,0
+36349,CAJAMARCA,CUTERVO,QUEROCOTILLO,2025-02-26,2025-02-26,2025-02-27,CA-114,49+200,49+400,Atención de aludes de lodo y piedras (huaycos) que por su naturaleza sean imposible cubicarlos,39.54,0,0,2025-02-27,0
+36382,CAJAMARCA,CUTERVO,QUEROCOTILLO,2025-03-07,2025-03-07,2025-03-07,CA-114,26+680,26+780,Atención de aludes de lodo y piedras (huaycos) que por su naturaleza sean imposible cubicarlos,39.54,0,0,2025-03-08,0

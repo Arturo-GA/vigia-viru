@@ -1,0 +1,36 @@
+cuenca,arriba_id,abajo_id,arriba,abajo,norte,dias_1998,anios_1998,dias_2014,anios_2014,dias_2018,anios_2018,dias_2022,anios_2022,elegible
+Cuenca Quilca - Vitor - Chili,PE_472ED434,PE_204707,Sumbay,Puente El Diablo,False,1012,10,986,4,983,4,1254,4,True
+Cuenca Tambo,PE_204905,PE_240108,La Pascana,Puente Santa Rosa,False,3095,11,839,3,301,1,0,0,False
+Cuenca Quilca - Vitor - Chili,PE_472EE1AE,PE_204707,Tingo Grande,Puente El Diablo,False,1904,10,927,4,1092,4,1080,4,True
+Cuenca Chira,PE_47E0D438,PE_47E09732,Alamor,La Ardilla,True,0,0,0,0,359,1,1297,4,False
+Cuenca Tumbes,PE_47E01126,PE_4724A3F6,Cabo Inga,El Tigre,True,0,0,1077,4,1230,4,1153,4,False
+Cuenca Chira,PE_47E9177A,PE_47E09732,El Ciruelo,La Ardilla,True,0,0,0,0,368,1,991,4,False
+Cuenca Tumbes,PE_4724A3F6,PE_47E024BC,El Tigre,Puente Tumbes,True,0,0,653,3,1333,4,771,4,False
+Cuenca Piura,PE_47E074C0,PE_47E0415A,Hacienda Barrios,Puente Nacara,True,0,0,0,0,39,1,480,4,False
+Cuenca Chira,PE_47E09732,PE_47E0B1DE,La Ardilla,Puente Simon Rodriguez,True,0,0,0,0,156,1,1243,4,False
+Cuenca Chira,PE_47E0C74E,PE_47E9177A,Puente Internacional Macara,El Ciruelo,True,0,0,0,0,583,2,1102,4,False
+Cuenca Piura,PE_47E0415A,PE_47E0522C,Puente Nacara,Tambogrande,True,0,0,0,0,16,0,358,3,False
+Cuenca Piura,PE_47E08444,PE_47E0415A,San Pedro,Puente Nacara,True,0,0,0,0,39,1,519,4,False
+Cuenca Piura,PE_47E0522C,PE_201201,Tambogrande,Puente Sanchez Cerro,True,0,0,460,3,16,0,62,1,False
+Cuenca Chancay-Lambayeque,PE_4724D566,PE_47E1D6C2,Cirato,Puente San Carlos,True,0,0,0,0,632,2,421,2,False
+Cuenca Chancay-Lambayeque,PE_47E1E358,PE_4724D566,Puente Amban,Cirato,True,0,0,923,3,1408,4,475,2,False
+Cuenca Chancay-Lambayeque,PE_47E1D6C2,PE_200907,Puente San Carlos,Racarumi,True,0,0,0,0,644,2,413,2,False
+Cuenca Chancay-Lambayeque,PE_47E207A4,PE_47E1E358,Tongod,Puente Amban,True,0,0,862,3,1312,4,487,2,False
+Cuenca Chillón,PE_47E9F488,PE_111151,Obrajillo,Puente Magdalena,False,3864,12,1408,4,1226,4,1338,4,True
+Cuenca Chillón,PE_472B90FE,PE_47E9F488,Pariacancha,Obrajillo,False,0,0,0,0,376,2,1341,4,False
+Cuenca Huaura,PE_110139,PE_4724966C,Picoy,Sayan,False,0,0,0,0,111,1,1454,4,False
+Cuenca Chillón,PE_111151,PE_212500,Puente Magdalena,Agua Azul,False,2116,9,1216,4,1190,4,638,2,True
+Cuenca Rímac,PE_212604,PE_202906,Rio Blanco,Chosica,False,4350,16,1322,4,1363,4,493,2,True
+Cuenca Chancay - Huaral,PE_47E257D8,PE_47E22148,Vichaycocha,Puente Callantama,False,0,0,0,0,0,0,818,3,False
+Cuenca Ica,PE_213504,PE_213500,El Tambo Huamani,Los Molinos,False,861,9,121,1,20,0,681,4,False
+Cuenca Caplina,PE_47E143A0,PE_47E195C8,Caplina,Challata,False,0,0,32,1,594,3,523,4,False
+Cuenca Locumba,PE_47E1654C,PE_47E186BE,Coranchay,Puente Viejo,False,0,0,0,0,188,1,1053,4,False
+Cuenca Sama,PE_47E1A052,PE_4722F344,Coruca,La Tranca,False,2325,9,1257,4,1338,4,1391,4,True
+Cuenca Sama,PE_47E150D6,PE_47E1A052,Puente Talapalca,Coruca,False,0,0,39,1,1215,4,1391,4,False
+Cuenca Chancay-Lambayeque,PE_47E1C5B4,PE_4724D566,Canad,Cirato,True,0,0,975,3,1389,4,1413,4,False
+Cuenca Chira,PE_4723C424,PE_47E09732,Bocatoma La Zamba,La Ardilla,True,0,0,0,0,0,0,838,4,False
+Cuenca Lurín,PE_47A00F5E,PE_212700,Antioquia,Antapucro,False,0,0,0,0,0,0,439,2,False
+Cuenca Rímac,PE_47A03AC4,PE_472E24B0,Autisha,Santa Eulalia,False,0,0,0,0,0,0,0,0,False
+Cuenca Chancay - Huaral,PE_47E22148,PE_47E214D2,Puente Callantama,Santo Domingo,False,0,0,0,0,0,0,661,3,False
+Cuenca Santa,PE_211404,PE_211408,San Pedro,Condorcerro,True,0,0,0,0,0,0,666,3,False
+Cuenca Rímac,PE_472E24B0,PE_202906,Santa Eulalia,Chosica,False,357,2,0,0,0,0,0,0,False

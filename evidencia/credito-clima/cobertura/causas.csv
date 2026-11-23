@@ -1,0 +1,18 @@
+nivel,codigo_causa,causa,fichas
+norte_con_oficina,1,Derrumbe mayor a 200 m3 por evento,21
+norte_con_oficina,10,Asentamiento de plataforma por fallas geológicas,1
+norte_con_oficina,11,Otros que por su naturaleza ocasionen de manera imprevisible la interrupción de la vía,25
+norte_con_oficina,2,Pérdida de plataforma por acción de la naturaleza,25
+norte_con_oficina,3,"Desborde de río, acequias",1
+norte_con_oficina,4,Atención de aludes de lodo y piedras (huaycos) que por su naturaleza sean imposible cubicarlos,2
+norte_con_oficina,6,Erosión de plataforma,8
+norte_con_oficina,9,Atención puntual y/o instalación de estructuras provisionales por deterioro o colapso de puentes,10
+peru_con_oficina,1,Derrumbe mayor a 200 m3 por evento,27
+peru_con_oficina,10,Asentamiento de plataforma por fallas geológicas,1
+peru_con_oficina,11,Otros que por su naturaleza ocasionen de manera imprevisible la interrupción de la vía,31
+peru_con_oficina,2,Pérdida de plataforma por acción de la naturaleza,28
+peru_con_oficina,3,"Desborde de río, acequias",2
+peru_con_oficina,4,Atención de aludes de lodo y piedras (huaycos) que por su naturaleza sean imposible cubicarlos,19
+peru_con_oficina,6,Erosión de plataforma,43
+peru_con_oficina,7,Refuerzos de defensa ribereña para evitar la erosión de plataforma,1
+peru_con_oficina,9,Atención puntual y/o instalación de estructuras provisionales por deterioro o colapso de puentes,12
