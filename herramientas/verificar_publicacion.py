@@ -14,6 +14,7 @@ REPO = "Arturo-GA/vigia-viru"
 DEMO = f"https://codespaces.new/{REPO}/tree/comite-preventivo?quickstart=1"
 FORM = "docs/Concepto_24.md"
 GUIDE = "docs/Guia_Vigia_Viru.pdf"
+DEFENSA = "docs/Defensa_Vigia.pdf"
 WORD = "docs/Concepto_Viru_RIE01.docx"
 SHEET = "docs/Viru_piloto_48h.xlsx"
 COMPARACION = "docs/Comparacion_Chiclayo.xlsx"
@@ -72,9 +73,13 @@ def main():
     if portable.exists():
         assert portable.read_text(encoding="utf-8") == html_autonomo()
     entrada = (app_dir / "dist/index.html").read_text(encoding="utf-8")
-    assert 'id="decisions"' in entrada and 'href="general.html"' in entrada
-    print(f"Entrada del equipo validada en README, concepto, Word y PDF ({len(guide.pages)} páginas). "
-          "Enlaces internos, vínculos de Excel y contenido del cuaderno comprobados.")
+    assert 'url=expediente.html' in entrada and 'href="expediente.html"' in entrada
+    assert (ROOT / DEFENSA).is_file() and len(PdfReader(ROOT / DEFENSA).pages) > 0
+    assert DEFENSA in (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "lector-partes.js" in (app_dir / "dist/expediente.html").read_text(encoding="utf-8")
+    assert not re.search(r'<script\s[^>]*src=|<link[^>]*rel="stylesheet"', html_autonomo())
+    print("Entrada actual, cuaderno, enlaces privados y PDF de defensa verificados. "
+          f"Guía financiera de {len(guide.pages)} páginas y anexos históricos disponibles.")
 
 
 if __name__ == "__main__":

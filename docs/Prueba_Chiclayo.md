@@ -2,7 +2,7 @@
 
 Imagina que integras el comité de Riesgos el **2 de abril de 2025 a las 00:00, hora peruana**. SENAMHI acaba de emitir el aviso 103 y quedan 24 horas para el inicio de su vigencia. Tienes **S/ 1 200** y dos expedientes. Puedes elevar la mercadería en el Mercado Modelo, financiar una barrera en el mercado José Balta o reservar los fondos. La hora del comité, los créditos y los expedientes son ficticios.
 
-**Para probarlo.** Abre la demo privada. En **«¿Dónde actuar en Chiclayo antes de la lluvia?»** cambia de **«Sin aporte»** a **«Solo carta»**, después a **«Carta y ficha técnica»** y finalmente a **«Quedan 23 horas»**. También puedes revisar todas las cuentas en la pestaña **Decisión** del Excel y cambiar los valores amarillos en **Supuestos** o **Cartera**. [Abrir la demo en Codespaces](https://codespaces.new/Arturo-GA/vigia-viru/tree/comite-preventivo?quickstart=1) · [Abrir la ficha del Excel en GitHub](Comparacion_Chiclayo.xlsx)
+**Antecedente financiero.** Para reproducir esta prueba, abre el puerto privado **8000** y añade `/prueba-chiclayo.html` a su dirección. En esa pantalla, cambia de **«Sin aporte»** a **«Solo carta»**, después a **«Carta y ficha técnica»** y finalmente a **«Quedan 23 horas»**. También puedes revisar las cuentas en la pestaña **Decisión** del Excel y cambiar los valores amarillos en **Supuestos** o **Cartera**. [Abrir el Codespace privado](https://codespaces.new/Arturo-GA/vigia-viru/tree/comite-preventivo?quickstart=1) · [Abrir la ficha del Excel en GitHub](Comparacion_Chiclayo.xlsx)
 
 ## Qué información recibió el comité
 

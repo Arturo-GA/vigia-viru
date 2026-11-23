@@ -11,7 +11,7 @@ const {chromium} = require(path.join(process.argv[2], 'playwright'));
     const errors=[];
     page.on('pageerror',err=>errors.push(err.message));
     const url=process.argv[4] || pathToFileURL(path.resolve('demo_viru/dist/index.html')).href;
-    await page.goto(url);
+    await page.goto(new URL('prueba-chiclayo.html', url).href);
     await page.locator('#scenario').selectOption('verificada');
     assert.match(await page.locator('#decisions').innerText(), /José Balta/);
     assert.equal(await page.locator('#outcome').evaluate(el=>el.open),false);
@@ -97,29 +97,21 @@ const {chromium} = require(path.join(process.argv[2], 'playwright'));
     assert.match(await page.locator('#mapinfo').innerText(),/BALTA-01/);
     if(fs.existsSync('Demo_Viru.html')){
       await page.goto(pathToFileURL(path.resolve('Demo_Viru.html')).href);
-      const portable=page.frameLocator('#vista');
-      await portable.locator('#scenario').selectOption('plazo');
-      assert.match(await portable.locator('#decisions .card').last().innerText(),/Reservar el presupuesto/);
-      await portable.getByRole('link',{name:'Abrir el simulador general'}).click();
-      await portable.locator('[data-case="ambos"]').click();
-      assert.ok((await portable.locator('#plan').innerText()).includes('1,005'));
-      assert.ok(await portable.locator('#photo').evaluate(el=>el.complete&&el.naturalWidth>0));
-      await portable.getByRole('link',{name:'Volver a la prueba de Chiclayo'}).click();
-      assert.match(await portable.locator('h1').innerText(), /Chiclayo/);
+      await page.locator('#ver-decision').click();
+      assert.ok(await page.locator('#prioridad').innerText());
     }
     const cuaderno=JSON.parse(fs.readFileSync('Prevencion_Mercados.ipynb','utf8'));
     const salida=cuaderno.cells.find(cell=>cell.cell_type==='code').outputs[0].data['text/html'].join('');
     await page.setContent(salida);
-    const incrustada=page.frameLocator('iframe[title="Prueba comparativa de Chiclayo"]').frameLocator('#vista');
-    await incrustada.locator('#scenario').selectOption('verificada');
-    assert.match(await incrustada.locator('#decisions .card').last().innerText(),/José Balta/);
-    assert.match(await incrustada.locator('.intro').innerText(),/nivel 1/);
-    await incrustada.getByRole('link',{name:'Abrir el simulador general'}).click();
-    await incrustada.locator('[data-case="compras"]').click();
-    assert.match(await incrustada.locator('#plan').innerText(),/Modelo de Chiclayo/);
-    await incrustada.getByRole('link',{name:'Volver a la prueba de Chiclayo'}).click();
-    await incrustada.locator('#scenario').selectOption('carta');
-    assert.match(await incrustada.locator('#decisions .card').last().innerText(),/Reservar el presupuesto/);
+    const incrustada=page.frameLocator('iframe[title="Vigía · Riesgo de abastecimiento"]');
+    await incrustada.locator('#ver-decision').click();
+    const antes = await incrustada.locator('#prioridad').innerText();
+    assert.ok(antes);
+    await incrustada.locator('#probar-salida').click();
+    if (await incrustada.locator('#resultado').isHidden()) {
+      await incrustada.locator('#ver-decision').click();
+    }
+    assert.notEqual(await incrustada.locator('#prioridad').innerText(), antes);
     assert.deepEqual(errors,[]);
     console.log('4 scenarios, market selection, map, third-party investment, caps, short credit, budget, time, scale, desktop/mobile and offline packaging verified.');
   } finally { await browser.close(); }

@@ -1,8 +1,8 @@
 {
-  "name": "Vigía · Comité de prevención",
+  "name": "Vigía · Riesgo de abastecimiento",
   "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
   "forwardPorts": [8000],
-  "portsAttributes": {"8000": {"label": "Vigía · Inversión preventiva", "onAutoForward": "openBrowserOnce"}},
+  "portsAttributes": {"8000": {"label": "Vigía · Grupos expuestos", "onAutoForward": "openBrowserOnce"}},
   "customizations": {"codespaces": {"openFiles": ["Prevencion_Mercados.ipynb"]}},
   "postStartCommand": "bash .devcontainer/iniciar.sh --actualizar",
   "postAttachCommand": "bash .devcontainer/iniciar.sh"

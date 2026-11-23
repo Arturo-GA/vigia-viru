@@ -1,36 +1,50 @@
-# Qué evidencia necesita Vigía para llegar a la final
+# Cómo demostrar que Vigía mejora una decisión de Riesgos
 
-La pregunta decisiva para el equipo es quién usaría la recomendación y qué podría hacer con ella antes de la lluvia. Hoy podemos enseñar una decisión reproducible con datos públicos y una cartera ficticia. Para pasar de un caso ilustrativo a un piloto necesitamos conocer la decisión que toma la Caja, cuánto cuesta ejecutarla y qué mejora frente a su proceso actual.
+La primera demo permite resolver un ejercicio en forma independiente, ver la decisión de referencia y cambiar la evidencia. Una jugada acertada demuestra que comprendimos ese caso. Para atribuir una ventaja a Vigía hay que compararlo con profesionales que tengan la misma información y observar si alguna oportunidad adicional llega a tiempo.
 
-| Criterio para elegir finalistas | Qué podemos mostrar | Qué prueba falta |
+## Prueba de dos minutos para el equipo
+
+1. Da a un integrante la demo en su estado inicial y pide que elija qué grupo verificaría con un solo cupo. Puede reservarlo si ninguna opción se puede ejecutar. Que lea las fichas y registre su elección antes de revelar el resultado.
+2. Revisa su decisión junto a la referencia. ¿Había un grupo con dependencia histórica pero sin confirmación actual? ¿El proveedor se había adelantado? Si hay empate, regístralo.
+3. Cambia el estado del camión a despachado. Señala cuál es la diferencia entre seguir expuesto y poder cambiar un pedido. Repite con poco inventario y con una segunda entrega que aún dependa de la vía interrumpida.
+4. Pide que elija un texto para el lector local. Inspeccionen el fragmento y el estado que propone antes de aplicarlo. Al probar una reapertura, fíjense qué grupo cambia y por qué. Anoten los textos ambiguos o mal clasificados para la prueba posterior.
+
+## Cinco preguntas de jurado
+
+| Perfil | Pregunta a responder en vivo | Evidencia necesaria |
 |---|---|---|
-| Impacto potencial · 30 % | Frente a esperar, el escenario cofinanciado pasa de S/ 9 320 a S/ 8 840 de pérdida esperada más gasto. | Sustituir al menos un supuesto decisivo por evidencia. Medir el precio total instalado y el plazo, o averiguar el saldo que la Caja puede identificar confiablemente. |
-| Alineación · 25 % | La propuesta conecta el daño a mercadería con la continuidad del negocio y la exposición de cartera. | Identificar el reporte existente, quién recibe la recomendación y una acción que esa área sí puede iniciar. |
-| Viabilidad técnica · 25 % | La aplicación y el Excel reproducen las cuatro decisiones. Contrastamos un segundo aviso elegido por fecha. Chiclayo sale de su lista provincial el tercer día. | Medir errores con un episodio independiente y mercados con desenlace comprobado. Un mercado sin seguimiento queda con estado desconocido. |
-| Factibilidad de construcción · 20 % | La demo funciona sin conexión después de cargarse. Se puede probar desde Lima y trabajar con datos agregados. | Demostrar en la presencial que se puede importar un aviso nuevo, revisar sus cambios y emitir una decisión con trazabilidad dentro de dos jornadas. |
+| Riesgos | ¿Cómo cambia una prioridad con una sola verificación disponible? | Mostrar evidencia vigente, plazo útil y grupo seleccionado antes y después de la actualización. |
+| Comerciante | ¿Podría perder una venta si acepto dividir el despacho? | Revisar existencias, costo de una segunda entrega, plazo y decisión voluntaria por cada pedido. |
+| Operaciones | ¿Quién puede verificar o actuar cuando queda poco tiempo? | Identificar contacto y responsable. Descontar el tiempo de verificar y ejecutar. Registrar quién ya alertó al grupo. |
+| Datos e IA | ¿Qué aporta leer el parte frente a buscar palabras y aplicar reglas? | Un documento desconocido con cita, un caso de abstención y una comparación con idéntico cruce de grupos y sin el lector aprendido. |
+| Implementación y jurado técnico | ¿Cuál es el avance presencial? | Declarar demo y lector actuales como previos. Importar un archivo externo reservado y asociar sus versiones, fuente y hora; demostrar el cambio en vivo y exportar el expediente. |
 
-Los cuatro pesos corresponden a la **selección de finalistas**. [Bases oficiales, secciones 3.3 y 3.4](https://cajathon.cajatrujillo.com.pe/bases/)
+## Diseño de comparación presencial
 
-## Primero, confirmar la decisión con Tecnología
+### Qué ocurrió en la primera revisión del prototipo
 
-Mensaje que puede enviar el equipo: «Estamos diseñando Vigía para apoyar a Riesgos cuando llega un aviso de lluvias. Sin compartir datos de clientes, ¿qué reporte o pantalla consulta hoy el equipo y a quién se deriva el resultado? ¿El punto del negocio se conoce por mercado, distrito o solo agencia? ¿Qué registro nos permitiría saber después si la alerta terminó en una acción? Si esa acción la define otra área, nos basta con saber cuál».
+Cinco perfiles de jurado simulados con IA revisaron la primera demo. El ejercicio utilizó una cartera ficticia. La prueba ciega de escritorio entregó solo las fichas y la regla de asignación a otra IA en rol de analista. Encontró el vínculo indirecto del Modelo y coincidió con Vigía en las dos decisiones. Como resultado de esa prueba, el expediente ahora pregunta por separado qué vínculos vio el participante y a qué grupo asignaría el cupo.
 
-Si solo existe ubicación por agencia, la primera versión puede ordenar zonas para revisión. Una agencia no equivale a la dirección del comercio. Si la Caja no dispone de una partida preventiva, el caso de uso pasa a ser identificar dónde coordinar protección con el mercado, el municipio o un proveedor. En esa modalidad conviene medir expedientes derivados y acciones verificadas a tiempo antes de prometer rentabilidad bancaria.
+| Revisión | Cambio y comprobación |
+|---|---|
+| Riesgos | Un pedido ya despachado cierra la opción de modificarlo. Los 8 mayoristas y 6 minoristas siguen expuestos al tramo. Se comprobó la reasignación y la reserva del cupo en escenarios vencidos o con evidencia contradictoria. |
+| Comerciante | Se explicita que cada comerciante puede decidir si participa. La agencia debe contrastar existencias, costo y condiciones. El caso permite mantener el pedido para evitar un faltante. Para el piloto, validar el texto de contacto con la Caja y explicar el alcance de la consulta antes de pedir información. |
+| IA y evaluación | El lector confundía propuestas con hechos. Se incorporaron comprobaciones de alcance, una gramática de afirmaciones completas y cotejo humano. El primer lote pasó de 5 a 13 criterios cumplidos entre 14 frases. En el lote inédito cumplió 12 de 14, reconoció 3 de 5 estados claros y se abstuvo en los otros dos. Cero aperturas o cierres categóricos equivocados en ese lote. Los resultados describen solo estas frases de práctica. |
+| Implementación | El puerto 8000 y el cuaderno guardado abren el expediente. El concepto declara la primera demo como previa y reserva un avance técnico verificable para la presencial. |
+| Usabilidad | Al mover el control del camión al propio resultado, se verificó el cambio de prioridad y el foco de lectura en Chrome a 320, 375 y 1280 píxeles. Tras revelar cualquier escenario de la cartera, las siguientes elecciones se etiquetan como práctica. |
 
-## Segundo, poner a prueba el costo y el plazo
+Las [frases y expectativas](../herramientas/casos_lector.json) permiten repetir el control con `node herramientas/probar_expediente.cjs`. Las 28 frases se han publicado después de la revisión. Un ensayo posterior de generalización necesita otro lote reservado. El consentimiento de comerciantes, la anticipación frente al canal habitual y el ahorro crediticio quedan pendientes de un piloto.
 
-En el Modelo, los estantes tendrían que **costarle a la Caja menos de S/ 825** para dejar un beneficio crediticio positivo con los supuestos del ejercicio. En José Balta, para una barrera de S/ 1 400 que evitaría S/ 780, el aporte externo debe **superar S/ 620**. Con S/ 620 exactos conviene guardar el dinero bajo la regla acordada. Un aporte de S/ 1 100 deja S/ 480 netos, pero la instalación simulada consume las 24 horas enteras. Una hora de demora cambia la decisión. [Cuentas y supuestos](Prueba_Chiclayo.md)
+### Ensayo con usuarios
 
-Como referencia de escala para un piloto futuro, el catálogo de Sodimac mostraba a S/ 159,90 un estante Fixser de cinco niveles y señalaba falta de stock en línea. Cuatro unidades representarían S/ 639,60. Si ese número resultara suficiente para proteger el inventario modelado, quedarían S/ 185,40 hasta el umbral de la Caja para cubrir traslado, armado y coordinación. Falta comprobar capacidad útil, altura sobre el agua, ubicación, disponibilidad local y plazo. Esta referencia de catálogo consultada en noviembre de 2026 queda fuera del ensayo de abril de 2025. [Ficha del proveedor, SKU 3948056](https://modulos.sodimac.com.pe/sodimac-pe/product/3948056/Estante-de-Metal-Fixser-5-Niveles-40x90x176cm-Gris/3948056)
+Una persona que no desarrolle el lector reserva episodios completos y define con un revisor qué tramos y decisiones pueden comprobarse. Evitar que partes del mismo evento se usen para preparar y evaluar el clasificador. Si una hora no es verificable, el caso queda identificado como tal. Incluir cierre, reapertura parcial, parte contradictorio, grupo sin relación confirmada, pedido ya despachado y falta de inventario.
 
-La Municipalidad de Chiclayo incluyó al Modelo y a José Balta entre once mercados prioritarios en una propuesta publicada en julio de 2026. Antes de escoger un piloto hay que saber qué obra se ejecutó, qué acceso cubre y qué inventario queda expuesto. Una barrera requiere revisar drenaje, evacuación y posibles efectos en los puestos vecinos. Un responsable local debe confirmar la instalación. [Propuesta municipal](https://www.gob.pe/institucion/munichiclayo/noticias/1413591-para-aprobacion-elaboran-plan-de-contingencia-y-continuidad-operativa-para-proteger-a-los-mercados-ante-la-ocurrencia-de-el-nino-costero)
+Los participantes reciben las mismas fuentes, reglas, mapa, reloj y cupo. Alternan casos equivalentes usando el proceso habitual y Vigía sin repetir el mismo desenlace. Los resultados deben identificar por separado a los participantes reales y a la referencia de reglas. Incluir oportunidades detectadas a tiempo sobre el total evaluable, falsas intervenciones, oportunidades omitidas, abstenciones, empates y minutos hasta la decisión. Un mismo cierre que afecta muchos negocios cuenta como un episodio para medir desempeño.
 
-## Tercero, medir una mejora frente al Excel que sí usaría un analista
+**Señal para continuar.** Como umbral interno en el ensayo pequeño, proponemos cero acciones sugeridas en controles inviables y por lo menos una oportunidad adicional o una decisión incorrecta corregida a tiempo frente al comparador más fuerte. Un empate también es un resultado útil. Después se puede abrir un piloto en observación para registrar cuándo se entera el proveedor y cuándo podría reaccionar una agencia.
 
-**Antes de presentar el concepto.** Dos personas que no hayan visto el ejercicio pueden probarlo remotamente. Darles la demo y preguntar de forma individual qué condición falta cuando solo existe la carta, por qué cambia la decisión al perder una hora y de dónde sale el 25 %. Registrar segundos, aciertos sobre tres y la frase que confundió a cada persona. Esto mide comprensión de la propuesta.
+## Qué pedir al Owner
 
-**En la presencial.** Preparar dos lotes inéditos y equivalentes con una cotización vigente, una vencida y una medida sin tiempo suficiente en cada lote. La persona A resuelve el primero con Excel completo y el segundo con Vigía. La persona B usa las herramientas en orden inverso. Fijar de antemano la respuesta correcta y empezar el reloj cuando se entregan los documentos. Registrar minutos hasta entregar el acta, decisiones correctas sobre el total y gastos improcedentes aceptados sobre el total de controles. Meta de seguridad: cero aprobaciones improcedentes. Si Excel resulta igual de rápido y fiable, habrá que identificar un paso manual concreto que el producto sí pueda mejorar.
+«¿Con qué precisión puede identificar Riesgos el mercado y el giro del negocio? ¿La procedencia del abastecimiento se registra en algún campo utilizable? ¿A qué área llegaría una verificación colectiva y qué registro permitiría comprobar cuándo se recibió y se resolvió?»
 
-Ya contrastamos un segundo documento útil para ensayar esa actualización. El primer aviso nacional de precipitación emitido después del 4 de abril de 2025 que incluyó a Chiclayo fue el 112. La provincia figura el 8 y 9 y sale de la lista del 10. El punto de ambos mercados sigue en Nivel 1. Por eso se debe conservar la versión y el ámbito de cada fecha. Los daños en esas dos sedes siguen sin verificar. [Selección cronológica y seis consultas oficiales](fuentes/Segundo_aviso_Chiclayo.md)
-
-**En un piloto operativo posterior.** Estimar el costo completo de coordinar una campaña, registrar cuántos puestos recibieron protección antes del aviso y cuántos reabrieron. Comparar inventario perdido, días de cierre y pagos posteriores con grupos comparables. El monto de los préstamos, la mercadería preservada y el aporte del proveedor son magnitudes distintas. La inversión futura solo entraría al cálculo cuando haya pedidos, desembolsos o saldos nuevos verificables.
+Las bases reservan 35 % de la nota final para impacto y 35 % para funcionalidad y validación técnica. Además, la funcionalidad crítica debe alcanzar al menos 3 de 5 y el equipo debe acreditar un desarrollo nuevo o una adaptación sustantiva durante las jornadas. [Bases, secciones 3 a 5](https://cajathon.cajatrujillo.com.pe/bases/)

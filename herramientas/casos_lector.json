@@ -1,0 +1,118 @@
+{
+  "known": [
+    {
+      "text": "T-01: sigue interrumpido el tránsito de camiones en ambos sentidos debido al huaico.",
+      "expected": "closed"
+    },
+    {
+      "text": "T-01: hoy quedó restablecido el tránsito de vehículos de carga en los dos sentidos.",
+      "expected": "open"
+    },
+    {
+      "text": "T-01: los inspectores desmienten la reapertura del paso de camiones en ambos sentidos.",
+      "expected": "no-open"
+    },
+    {
+      "text": "T-01: la empresa niega la reapertura del paso de camiones en ambos sentidos.",
+      "expected": "no-open"
+    },
+    {
+      "text": "T-01: al terminar la limpieza estará habilitado el tránsito de camiones en ambos sentidos.",
+      "expected": "no-open"
+    },
+    {
+      "text": "T-01: ejercicio de simulación de cierre total del tránsito de camiones en ambos sentidos.",
+      "expected": "no-closed"
+    },
+    {
+      "text": "T-01: permanece abierto el paso para camiones en ambos sentidos.",
+      "expected": "open"
+    },
+    {
+      "text": "T-01: está habilitado el paso de camiones de emergencia en ambos sentidos.",
+      "expected": "no-open"
+    },
+    {
+      "text": "T-01: el paso de transporte pesado se mantiene suspendido en ambos sentidos.",
+      "expected": "closed"
+    },
+    {
+      "text": "T-02: se permite el tránsito de camiones en ambos sentidos.",
+      "expected": "no-apply"
+    },
+    {
+      "text": "T-01: quedaron suspendidos los trabajos de bacheo para facilitar el paso de camiones en ambos sentidos.",
+      "expected": "no-closed"
+    },
+    {
+      "text": "T-01: se levantó el cierre total al tránsito de camiones en ambos sentidos.",
+      "expected": "open"
+    },
+    {
+      "text": "T-01: continúa el paso alterno para vehículos de carga en ambos sentidos.",
+      "expected": "unverified"
+    },
+    {
+      "text": "T-01: se discute la reapertura del tramo para camiones en ambos sentidos.",
+      "expected": "no-open"
+    }
+  ],
+  "novel": [
+    {
+      "text": "T-01: el tránsito de camiones ha quedado habilitado en ambos sentidos.",
+      "expected": "open"
+    },
+    {
+      "text": "T-01: el tránsito de vehículos de carga permanece suspendido en ambas direcciones.",
+      "expected": "closed"
+    },
+    {
+      "text": "T-01: debería normalizarse el paso de camiones en ambas direcciones.",
+      "expected": "no-open"
+    },
+    {
+      "text": "T-01: los camiones patrulleros tienen el paso habilitado en ambos sentidos.",
+      "expected": "no-open"
+    },
+    {
+      "text": "T-01: concluyó la interrupción del tránsito de camiones en ambos sentidos.",
+      "expected": "no-closed"
+    },
+    {
+      "text": "T-01: está habilitada para los vehículos de carga que van al norte y permanece cerrada para los que van al sur.",
+      "expected": "unverified"
+    },
+    {
+      "text": "T-01 y C-05: se restableció el tránsito de camiones en los dos sentidos.",
+      "expected": "no-apply"
+    },
+    {
+      "text": "T-01: se restableció la circulación de transporte pesado en ambas direcciones.",
+      "expected": "open"
+    },
+    {
+      "text": "T-01: sigue cerrado el paso de camiones en ambos sentidos.",
+      "expected": "closed"
+    },
+    {
+      "text": "T-01: en caso de cese de lluvias, estará habilitado el paso de camiones en ambos sentidos.",
+      "expected": "no-open"
+    },
+    {
+      "text": "T-01: el miércoles se permitió el paso de carga en ambos sentidos.",
+      "expected": "no-apply"
+    },
+    {
+      "text": "T-01: la foto de archivo presenta el tránsito de camiones habilitado en ambos sentidos.",
+      "expected": "no-open"
+    },
+    {
+      "text": "T-01: se descartó que siga cerrado el paso de camiones en ambos sentidos.",
+      "expected": "no-closed"
+    },
+    {
+      "text": "T-01: se mantiene la interrupción total del tránsito de camiones en los dos sentidos.",
+      "expected": "closed"
+    }
+  ]
+}

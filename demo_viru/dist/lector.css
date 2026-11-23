@@ -1,0 +1,16 @@
+#lector-partes { padding-block: 0 2.5rem; }
+.lector-box { border: 1px solid #ded8d4; border-radius: .7rem; background: #fff; }
+.lector-box > summary { color: #79211e; padding: 1rem 1.25rem; font-weight: 750; cursor: pointer; }
+.lector-body { max-width: 48rem; padding: 0 1.25rem 1.25rem; }
+.lector-body label { display: block; font-weight: 650; margin: 1rem 0 .3rem; }
+.lector-body select, .lector-body textarea { color: #241d1d; background-color: white; font: inherit; border: 1px solid #a99c9b; border-radius: .4rem; padding: .6rem; max-width: 100%; }
+.lector-body textarea { display: block; width: 100%; line-height: 1.45; resize: vertical; }
+.lector-body button { margin-block: .75rem; font: inherit; font-weight: 650; cursor: pointer; background: #83231e; color: white; border: 0; border-radius: .4rem; padding: .55rem .9rem; }
+.lector-body button:disabled { opacity: .58; cursor: default; }
+.lector-body [hidden] { display: none; }
+.lector-body p { line-height: 1.5; }
+#lector-resultado:not(:empty) { border-left: .2rem solid #bd7927; padding: .5rem .8rem; background: #fff8ea; }
+#lector-resultado blockquote { margin: .35rem 0; color: #504744; overflow-wrap: anywhere; }
+.lector-metodo { margin-top: 1rem; font-size: .89rem; color: #574944; }
+.lector-metodo summary { cursor: pointer; }
+.lector-metodo p { margin-top: .4rem; }

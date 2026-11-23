@@ -1,47 +1,45 @@
-# Vigía para la prevención de pérdidas en mercados
+# Vigía | Una interrupción puede afectar a varios mercados
 
-**Cajathón 2026 · RIE-01 · Microfinanzas resilientes al clima**
+**Concepto para RIE-01 · Microfinanzas resilientes al clima**
 
-**Decisión que proponemos a Caja Trujillo.** Cuando llega un aviso de lluvias, ¿conviene pagar una medida antes de que empiece el evento, buscar un aporte o reservar el dinero? Vigía muestra al comité el costo para la Caja, la pérdida que podría evitar en los préstamos y la mercadería que podrían conservar los comerciantes. Deja a la vista qué dato puede cambiar la elección.
+## 1. Problema que abordamos
 
-## Problema abordado
+Dos negocios de mercados distintos pueden abastecerse del mismo corredor. Una interrupción pondría en riesgo mercadería y ventas en ambos, incluso cuando en sus locales no llueve. La cartera agregada por distrito puede ocultar esa dependencia. Para actuar, Riesgos necesita saber qué grupos comparten la exposición, a cuáles ya avisó su proveedor y dónde aún hay un pedido modificable.
 
-El agua que entra a un puesto puede arruinar las existencias compradas a crédito. Cuando varios negocios del mismo mercado pierden mercadería o cierran a la vez, se acumula el riesgo para la Caja. Una provincia puede figurar en un aviso aunque dos mercados tengan accesos, costos y medidas de protección distintos. El comité necesita saber dónde todavía puede actuar y qué desembolso se justifica.
+## 2. Solución y usuario
 
-## Concepto de solución
+Vigía ayuda a Riesgos a decidir qué grupo verificar primero con el personal y el tiempo disponibles. Un parte vial, la procedencia del producto y las condiciones del pedido respaldan la revisión. La agencia o asociación confirma la relación comercial actual. El proveedor verifica hasta cuándo puede modificar la entrega, a qué costo y con qué alternativa viable. Cada comerciante decide mantener o fraccionar su propio pedido. Si el despacho ya salió, la exposición sigue en el expediente y la oportunidad de modificar ese lote se cierra.
 
-Al recibir un aviso, Vigía identifica los mercados que merecen revisión, reúne su cartera agregada y compara medidas que puedan ejecutarse a tiempo. La agencia confirma el lugar, el precio y las condiciones. Riesgos recibe el costo máximo justificable y el motivo de cada descarte. Si existe un presupuesto autorizado, deriva la recomendación al responsable del gasto. Si la Caja solo coordina prevención, la misma ficha indica cuánto cofinanciamiento buscar y qué debe verificar el aliado antes de actuar. El circuito institucional queda por confirmar con el Owner.
+## 3. Impacto esperado
 
-## Impacto esperado
+El indicador propuesto es **grupos con una oportunidad confirmada detectados mientras aún hay tiempo para actuar, con el mismo número de verificaciones**. Registrar también errores, tiempos, abstenciones y casos sin desenlace verificable. En la muestra de una investigación de 2019, 15 de 30 mayoristas de papa de Moshoqueque indicaron Cutervo como procedencia. El estudio describe ventas desde Moshoqueque a los mercados Modelo de Chiclayo y Lambayeque. Esto respalda el mecanismo de exposición compartida. Para saber cuántos clientes actuales involucra se necesitarían vínculos vigentes. [UNPRG, tabla 5 y canales de comercialización](https://repositorio.unprg.edu.pe/handle/20.500.12893/10951?show=full)
 
-En el ejercicio de Chiclayo hay 15 créditos ficticios y S/ 280 000 de saldo. Dar prioridad al mercado con más saldo lleva a los estantes del Modelo. Cuestan S/ 900 frente a S/ 825 de pérdida crediticia evitada. La revisión completa reserva los fondos. Si un proveedor cubre S/ 1 100 de la barrera de José Balta, una ficha confirma que se puede instalar y quedan 24 horas, la Caja aportaría S/ 300 para evitar S/ 780 de pérdida. El saldo favorable sería S/ 480. Esa medida también preservaría en promedio S/ 2 813 en mercadería, según los supuestos. Un estudio de campo tendría que medir los resultados. [Prueba y cuentas](Prueba_Chiclayo.md)
+## 4. Enfoque tecnológico
 
-## Enfoque tecnológico
+La primera demo usa un lector experimental local que clasifica fragmentos de partes de un corredor a partir de ejemplos de lenguaje. Comprueba el tramo y las condiciones antes de aplicar una interpretación. Un cruce de relaciones y reglas explícitas decide qué verificar, usando hora límite, tiempo de revisión, estado del despacho y evidencia. La selección humana puede coincidir con la referencia de reglas completas. La propuesta para la presencial añade la ingestión de un documento externo y el seguimiento de sus revisiones, con fuente y fecha de publicación.
 
-El prototipo usa una regresión ajustada con ejemplos sintéticos para relacionar la merma y los días de cierre con el riesgo de impago. Las reglas de gasto comprueban costo, aporte, verificación técnica y plazo. La probabilidad local de inundación se introduce como supuesto. Excel reproduce las mismas cuentas. La oportunidad tecnológica es mantener varios expedientes actualizados cuando cambian los avisos, las ofertas y las horas disponibles. Cada recomendación queda sujeta a revisión y autorización humana.
+## 5. Componentes preexistentes
 
-## Tecnología preexistente
+El equipo aporta esta primera demo, sus escenarios y su lector de texto local, la interfaz de prueba para un usuario, el cuaderno de Codespaces y el simulador financiero anterior. Las fichas precargadas del ejercicio son sintéticas. Las fuentes históricas citadas conservan su autoría. La distribución usa la tipografía Roboto con su [licencia](../demo_viru/dist/media/Roboto-LICENSE.txt). Se identificará la revisión de partida y se anotará origen, licencia y uso autorizado de cualquier componente adicional. [Defensa y antecedentes](Defensa_Vigia.pdf)
 
-Presentamos como trabajo previo un simulador de tres mercados, una reconstrucción del aviso 103 de SENAMHI de abril de 2025, dos expedientes precargados de Chiclayo y un Excel editable. La prueba comprueba qué decisión resulta de cuatro combinaciones de documentos y tiempo. El aviso, el mapa y la noticia posterior son reales. Los saldos, la probabilidad local, las cotizaciones, las fichas y los efectos económicos son simulados. [Excel de la prueba](Comparacion_Chiclayo.xlsx) · [Escenarios de campaña](Escenarios_de_campana.md)
+## 6. Desarrollo nuevo en la presencial
 
-## Funcionalidad crítica
+El jurado podrá entregar un **archivo oficial previamente reservado y su actualización**. Construiremos la importación de un formato elegido con los mentores, extracción con cita y hora de publicación, y conciliación de versiones. El prototipo deberá distinguir cuándo dos partes hablan del mismo tramo y período, conservar los datos en conflicto y permitir la revisión de un analista. La actualización cambiará los grupos a verificar y permitirá exportar el historial y las razones de cada cambio. La prueba utilizará documentos que el equipo implementador no haya usado para preparar el lector.
 
-En la presencial construiremos la entrada de un aviso y una tabla que el prototipo nunca haya visto. Un revisor verá el documento, su fecha, vigencia, zona y versión junto a los mercados que se pudieron ubicar. Una actualización deberá recalcular la decisión y conservar la versión anterior con su motivo. Cuando falte un dato indispensable, aparecerá una tarea concreta para la agencia. Para cartas de formatos diversos, probaremos un lector asistido por un modelo de lenguaje que devuelva monto, vigencia y cita. Trabajará con documentos ficticios o autorizados y requerirá cotejo humano.
+## 7. Nivel de desarrollo al cierre
 
-## Nivel de desarrollo esperado
+Un corredor, al menos dos grupos de cartera sintética y un caso de uso de extremo a extremo. La primera jornada se dedicará a la importación y vinculación de evidencias. En la segunda, a actualizaciones, revisión humana y ensayo ciego con los mismos documentos, tiempo y cupo para cada método. Entregaremos la demo funcional, resultados con denominadores, expediente exportado, documentación y commits de las jornadas. Ante una fuente ambigua el expediente debe señalar qué información resolvería el caso.
 
-**Primera jornada.** Importar un aviso público y un CSV agregado por mercado, validar sus campos, identificar la precisión geográfica disponible y generar un expediente revisable. Utilizar una segunda versión del aviso para comprobar que actualiza el mismo episodio sin duplicar decisiones. Guardar qué fuente y versión respaldaron cada dato.
+## 8. Factibilidad, dependencias y piloto
 
-**Segunda jornada.** Incorporar una cotización u oferta nueva, probar vencimientos, ficha incompleta y tiempo insuficiente, y exportar el acta con gasto, alternativa descartada y supuestos. Dos integrantes resolverán casos equivalentes en orden alternado con Excel completo y con Vigía. Publicaremos los minutos hasta una decisión revisada, las coincidencias y los gastos improcedentes aceptados, con sus denominadores. La meta de seguridad es cero aprobaciones improcedentes en los casos de control.
+Desde Lima podemos construir el prototipo con fuentes públicas y grupos simulados. Para un piloto, preguntaríamos a Tecnología qué dato agregado identifica mercado, giro y procedencia, qué responsable recibe la derivación y cómo se registra su hora. El modelo de lenguaje, si se evalúa en la presencial, procesará únicamente los documentos permitidos por la Caja. La asociación valida las dependencias, sin recibir saldos personales. En una primera etapa el piloto solo observaría decisiones, pedidos modificables y hora de aviso del proveedor. Más adelante compararíamos ventas perdidas, merma, fletes y margen del comerciante y, por separado, pérdidas crediticias y costos de operación de la Caja. [Plan de prueba](Preparar_la_final.md)
 
-## Factibilidad y dependencias
+**Demo interactiva privada**
 
-Podemos completar ambas jornadas con fuentes públicas y una tabla sintética. A Tecnología le pediríamos el nivel geográfico disponible y el destino del reporte de Riesgos. Si solo existen saldos por distrito, las sedes quedan pendientes de cotejo. En un piloto real se necesitan cotización, capacidad, plazo con holgura, verificación de obras públicas ya financiadas y un responsable autorizado. Mediríamos días hasta reabrir, mercadería perdida y pagos a 6–12 meses entre grupos comparables. Pedidos y aportes efectivamente pagados permitirían contrastar la hipótesis de mayor inversión.
+https://codespaces.new/Arturo-GA/vigia-viru/tree/comite-preventivo?quickstart=1
 
-## Resumen para un campo único
+**Bases y formulario del equipo**
 
-Vigía ayuda a Caja Trujillo a decidir dónde financiar prevención antes de una lluvia y cuándo conviene reservar el presupuesto. Reprodujimos un aviso real de Chiclayo con 15 créditos simulados. El mercado de mayor saldo tendría un resultado de −S/ 75. Una barrera en otro mercado podría dejar S/ 480 netos si se confirma el aporte privado, la viabilidad técnica y el plazo. Una revisión completa en Excel llega a la misma conclusión. En la presencial construiremos la carga de un aviso y una cartera nuevos, el manejo de versiones y la lectura revisada de ofertas. Mediremos el tiempo y los errores frente a Excel. El impacto real sobre los comerciantes y la cartera requerirá un piloto posterior.
+https://cajathon.cajatrujillo.com.pe/bases/
 
-**Demo privada.** [https://codespaces.new/Arturo-GA/vigia-viru/tree/comite-preventivo?quickstart=1](https://codespaces.new/Arturo-GA/vigia-viru/tree/comite-preventivo?quickstart=1)
-
-**Referencias.** [Aviso SENAMHI 103](https://www.gob.pe/institucion/senamhi/informes-publicaciones/6709709-aviso-meteorologico-n-103-2025-dz2) · [Reporte del Mercado Modelo](https://rpp.pe/peru/lambayeque/area-de-verduras-del-mercado-modelo-de-chiclayo-se-inunda-tras-mas-de-seis-horas-de-lluvias-noticia-1626048) · [Bases del certamen, sección 3.3](https://cajathon.cajatrujillo.com.pe/bases/)
+https://cajathon.cajatrujillo.com.pe/equipos/#concepto

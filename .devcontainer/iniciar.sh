@@ -1,23 +1,25 @@
 #!/usr/bin/env bash
 set -eu
 cd "$(dirname "$0")/.."
-if [[ "${1:-}" == "--actualizar" && -n "${CODESPACE_NAME:-}" && "$(git branch --show-current)" == "comite-preventivo" ]]; then
+branch=$(git branch --show-current)
+if [[ "${1:-}" == "--actualizar" && -n "${CODESPACE_NAME:-}" && "$branch" =~ ^(comite-preventivo|prevencion-mercados|main)$ ]]; then
   if [[ -n "$(git status --porcelain)" ]]; then
     echo "Tienes cambios locales. Vigía abrirá tu copia de trabajo."
-  elif ! git fetch --quiet origin refs/heads/comite-preventivo; then
+  elif ! git fetch --quiet origin "refs/heads/$branch"; then
     echo "Sin conexión con el repositorio. Se usará la revisión local."
   elif ! git merge --ff-only FETCH_HEAD; then
     echo "La rama tiene cambios propios. Se usará la revisión local."
   fi
 fi
-if ! curl -fsS -o /dev/null http://127.0.0.1:8000/index.html; then
+demo_url=http://127.0.0.1:8000/expediente.html
+if ! curl -fsS -o /dev/null "$demo_url" 2>/dev/null; then
   nohup python -m http.server 8000 --bind 127.0.0.1 --directory demo_viru/dist >/tmp/vigia-viru.log 2>&1 </dev/null &
   for intento in {1..25}; do
-    if curl -fsS -o /dev/null http://127.0.0.1:8000/index.html 2>/dev/null; then break; fi
+    if curl -fsS -o /dev/null "$demo_url" 2>/dev/null; then break; fi
     sleep 0.2
   done
 fi
-curl -fsS -o /dev/null http://127.0.0.1:8000/index.html
+curl -fsS -o /dev/null "$demo_url"
 if [[ -n "${CODESPACE_NAME:-}" ]]; then
-  echo "Abre la demo privada en https://${CODESPACE_NAME}-8000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}/"
+  echo "Abre el expediente privado en https://${CODESPACE_NAME}-8000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}/expediente.html"
 fi
