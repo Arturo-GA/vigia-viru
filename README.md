@@ -1,21 +1,20 @@
-# Vigía | ¿Qué grupo puede proteger su próximo pedido?
+# Vigía | ¿Qué reserva de abastecimiento resistiría varios cortes?
 
 **RIE-01 · Microfinanzas resilientes al clima · Cajathón 2026**
 
-Una carretera se interrumpe. Dos mercados en distritos distintos reciben pedidos en camiones distintos que pasan por el mismo tramo. El equipo de Riesgos de Caja Trujillo tiene tiempo para verificar un grupo antes de que los proveedores despachen. En esta demo tú eliges a quién dedicar ese tiempo y compruebas qué ocurre cuando uno de los camiones ya salió.
+Dos proveedores pueden ofrecer camiones distintos y depender de la misma carretera. Dos contratos también pueden prometer el mismo espacio de almacén. Vigía ayuda a Riesgos a probar esas alternativas **antes de la temporada de lluvias** e identificar qué reserva tendría sentido evaluar con la agencia y el operador del mercado. En la demo tú eliges el presupuesto y las reservas para un grupo de 24 comercios simulados.
 
 **Abrir la demo privada en el navegador**
 
 https://codespaces.new/Arturo-GA/vigia-viru/tree/comite-preventivo?quickstart=1
 
-## Probarla en dos minutos
+## Probarla en tres minutos
 
-1. Abre el expediente inicial. Lee las fichas de los grupos y el parte disponible. Revisa la ruta confirmada, hasta qué hora es modificable el pedido y si el proveedor ya avisó. Una relación histórica sirve para investigar su vigencia.
-2. **Elige antes de revelar a Vigía** para ensayar como analista. Primero puedes marcar todos los grupos con una dependencia vigente de T-01. Luego elige el único grupo que verificarías. La demo contrasta por separado qué vínculo detectaste y qué decisión tomaste. Solo la primera lectura de esta cartera en la sesión sirve como intento sin revelar. También puedes ir directo a la decisión.
-3. Cambia el escenario a **camión que ya salió**. Compara a quién asigna la Caja su única verificación. El grupo original puede seguir expuesto aunque haya vencido esa oportunidad comercial. Prueba después la falta de stock o el aviso que el proveedor ya entregó por su cuenta.
-4. En el lector de partes, prueba un texto de cierre y después una actualización de reapertura. Revisa qué interpreta, qué deja pendiente y cómo cambia la decisión cuando aplicas el parte.
+1. En **Antes de las lluvias**, elige medidas con el presupuesto disponible y compara tu plan con la combinación que deja más comercios con una alternativa en el peor de los tres escenarios.
+2. Cambia de un cierre aislado a cuatro cortes y retira la confirmación del almacén. Comprueba qué promesa se cae por falta de capacidad o porque también está interrumpida la vía de respaldo.
+3. En **Durante los cortes**, selecciona el boletín de 2017 o de 2023. Tienes tres verificaciones de 12 minutos. Lee las rutas y los plazos de los ocho grupos de seis mercados, elige un orden y revela la comparación. Puedes acceder directamente a esta vista añadiendo `/multicorte.html#prueba` al dominio de tu puerto privado.
 
-Las dependencias documentadas en fuentes públicas se distinguen de las fichas del ejercicio. Los grupos, pedidos, confirmaciones, plazos y desenlaces comerciales son ficticios. La referencia de un analista con reglas completas puede empatar con Vigía. Una elección distinta de la tuya identifica una diferencia en esa partida. La superioridad sobre profesionales y el ahorro real requieren pruebas independientes.
+**Qué ocurrió en la prueba.** Cada uno de dos analistas simulados con IA llegó al mismo resultado óptimo que Vigía en ambos episodios. La prueba justificó cambiar el foco hacia preparar alternativas físicamente independientes antes del desastre. Los boletines y las sedes de los mercados son reales. Las relaciones con proveedores, los clientes, los pedidos, los costos y los acuerdos de respaldo son supuestos. El contador mide cuántos negocios del ejercicio conservan una opción. El piloto tendría que verificar pedidos efectivamente atendidos, pérdidas y costo para la Caja. [Ensayo, fuentes y resultados](docs/Ensayo_multicorte.md)
 
 ## Entrar y detener Codespaces
 
@@ -34,13 +33,13 @@ En un Codespace limpio y ya abierto en **comite-preventivo**, ejecuta `git pull 
 
 ## Material del equipo
 
-- **Defensa en PDF.** Guion del pitch, objeciones del jurado, evidencia histórica y alcance de la primera demo. https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Defensa_Vigia.pdf
-- **Concepto actualizado.** Alcance actual y trabajo que se propone para la presencial. https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Concepto_24.md
-- **Prueba con jurado.** Cómo ensayar con un analista, medir oportunidades y decidir si continuar. https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Preparar_la_final.md
+- **Concepto actualizado para compartir.** La decisión de la Caja y qué desarrollaría el equipo en la presencial. https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Concepto_24.md
+- **Defensa en PDF.** Guion de presentación del nuevo enfoque de reservas ante cortes simultáneos. https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Defensa_Vigia.pdf
+- **Ensayo de cuatro cortes simultáneos.** Datos reales y simulados, método de comparación y resultados. https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Ensayo_multicorte.md
 
-### Antecedentes financieros
+### Antecedentes
 
-El [ensayo histórico de Chiclayo](docs/Prueba_Chiclayo.md) compara cómo evaluar barreras y estantes con un Excel completo. La [guía del simulador anterior](docs/Guia_Vigia_Viru.pdf) y la [campaña de tres mercados](docs/Escenarios_de_campana.md) documentan ese trabajo. En el puerto privado siguen disponibles las rutas `/prueba-chiclayo.html` y `/general.html` para reproducirlo.
+La [revisión del primer expediente](docs/Preparar_la_final.md) documenta la etapa de priorización con un solo corte. Puedes reproducirla en `/un-corte.html` dentro del puerto privado. El [ensayo histórico de Chiclayo](docs/Prueba_Chiclayo.md) y la [guía financiera anterior](docs/Guia_Vigia_Viru.pdf) documentan el simulador de barreras y estantes, disponible en `/prueba-chiclayo.html` y `/general.html`.
 
 ### Desarrollo local
 

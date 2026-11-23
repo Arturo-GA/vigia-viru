@@ -11,7 +11,7 @@ if [[ "${1:-}" == "--actualizar" && -n "${CODESPACE_NAME:-}" && "$branch" =~ ^(c
     echo "La rama tiene cambios propios. Se usará la revisión local."
   fi
 fi
-demo_url=http://127.0.0.1:8000/expediente.html
+demo_url=http://127.0.0.1:8000/multicorte.html
 if ! curl -fsS -o /dev/null "$demo_url" 2>/dev/null; then
   nohup python -m http.server 8000 --bind 127.0.0.1 --directory demo_viru/dist >/tmp/vigia-viru.log 2>&1 </dev/null &
   for intento in {1..25}; do
@@ -21,5 +21,5 @@ if ! curl -fsS -o /dev/null "$demo_url" 2>/dev/null; then
 fi
 curl -fsS -o /dev/null "$demo_url"
 if [[ -n "${CODESPACE_NAME:-}" ]]; then
-  echo "Abre el expediente privado en https://${CODESPACE_NAME}-8000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}/expediente.html"
+  echo "Abre la demo privada en https://${CODESPACE_NAME}-8000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}/multicorte.html"
 fi

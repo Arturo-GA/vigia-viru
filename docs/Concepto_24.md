@@ -1,38 +1,40 @@
-# Vigía | Una interrupción puede afectar a varios mercados
+# Vigía | Prueba de reservas ante cierres simultáneos
 
 **Concepto para RIE-01 · Microfinanzas resilientes al clima**
 
 ## 1. Problema que abordamos
 
-Dos negocios de mercados distintos pueden abastecerse del mismo corredor. Una interrupción pondría en riesgo mercadería y ventas en ambos, incluso cuando en sus locales no llueve. La cartera agregada por distrito puede ocultar esa dependencia. Para actuar, Riesgos necesita saber qué grupos comparten la exposición, a cuáles ya avisó su proveedor y dónde aún hay un pedido modificable.
+Un mercado puede contratar a dos proveedores y seguir dependiendo del mismo tramo o del mismo almacén. Con lluvias intensas, varias rutas pueden quedar interrumpidas a la vez. Los negocios que se quedan sin un respaldo utilizable pueden perder mercadería, ventas y capital de trabajo. Riesgos necesita distinguir qué contingencia merece evaluarse antes de la temporada y en qué parte de su cartera se concentra la exposición residual.
 
 ## 2. Solución y usuario
 
-Vigía ayuda a Riesgos a decidir qué grupo verificar primero con el personal y el tiempo disponibles. Un parte vial, la procedencia del producto y las condiciones del pedido respaldan la revisión. La agencia o asociación confirma la relación comercial actual. El proveedor verifica hasta cuándo puede modificar la entrega, a qué costo y con qué alternativa viable. Cada comerciante decide mantener o fraccionar su propio pedido. Si el despacho ya salió, la exposición sigue en el expediente y la oportunidad de modificar ese lote se cierra.
+Antes de comprometer dinero, Riesgos somete las reservas propuestas por agencias, asociaciones o proveedores a los mismos cierres. La prueba identifica qué mercancía queda accesible, si alcanza para los negocios previstos y si dos propuestas reclaman la misma capacidad. Compara las combinaciones dentro del presupuesto e indica qué condición cambiaría la selección. La asociación y sus operadores validan costos, inventario, caducidad y acceso final. La Caja decidiría qué respaldos estudiar o derivar de acuerdo con sus facultades y políticas.
 
-## 3. Impacto esperado
+## 3. Impacto esperado y evidencia
 
-El indicador propuesto es **grupos con una oportunidad confirmada detectados mientras aún hay tiempo para actuar, con el mismo número de verificaciones**. Registrar también errores, tiempos, abstenciones y casos sin desenlace verificable. En la muestra de una investigación de 2019, 15 de 30 mayoristas de papa de Moshoqueque indicaron Cutervo como procedencia. El estudio describe ventas desde Moshoqueque a los mercados Modelo de Chiclayo y Lambayeque. Esto respalda el mecanismo de exposición compartida. Para saber cuántos clientes actuales involucra se necesitarían vínculos vigentes. [UNPRG, tabla 5 y canales de comercialización](https://repositorio.unprg.edu.pe/handle/20.500.12893/10951?show=full)
+El indicador de preparación es el número de **comercios únicos que conservan una alternativa operativa en el peor escenario evaluado**, junto con su costo y los negocios que siguen sin respaldo. La demo permite modificar presupuesto y disponibilidad del almacén para 24 comercios ficticios. En un piloto habría que observar cuántos recibieron la mercadería dentro del plazo y con qué margen después de fletes, merma y costo de la reserva. Para la Caja se medirían por separado sus costos y resultados crediticios en grupos comparables.
+
+El cambio de enfoque surgió de una comparación con partes reales de Piura. Cada edición del COEN documenta cuatro tramos interrumpidos simultáneamente. Con ocho grupos sintéticos de seis mercados por episodio, dos comparadores independientes de IA en rol de analista alcanzaron el mismo óptimo que el sistema. El empate motivó ensayar otra decisión: identificar antes de las lluvias un respaldo contratado que fallaría por compartir la misma vía o reserva. La utilidad frente al proceso actual de la Caja y las pérdidas que podrían evitarse requieren evidencia operativa. [Ensayo reproducible y fuentes](Ensayo_multicorte.md)
 
 ## 4. Enfoque tecnológico
 
-La primera demo usa un lector experimental local que clasifica fragmentos de partes de un corredor a partir de ejemplos de lenguaje. Comprueba el tramo y las condiciones antes de aplicar una interpretación. Un cruce de relaciones y reglas explícitas decide qué verificar, usando hora límite, tiempo de revisión, estado del despacho y evidencia. La selección humana puede coincidir con la referencia de reglas completas. La propuesta para la presencial añade la ingestión de un documento externo y el seguimiento de sus revisiones, con fuente y fecha de publicación.
+La demo relaciona mercado, proveedor, ruta y recurso disponible. Evalúa cierres y capacidad, cuenta negocios distintos y compara planes viables. La selección de la combinación y el cálculo del costo usan reglas auditables. Para documentos heterogéneos, en la presencial proponemos probar un lector asistido por IA que extraiga el tramo de un parte y la reserva física, cantidad, vigencia y restricciones de una oferta. Cada dato tendrá una cita y una procedencia que pueda revisar una persona. La duplicación de un recurso o una vigencia dudosa deberá resolverse antes de contar capacidad.
 
 ## 5. Componentes preexistentes
 
-El equipo aporta esta primera demo, sus escenarios y su lector de texto local, la interfaz de prueba para un usuario, el cuaderno de Codespaces y el simulador financiero anterior. Las fichas precargadas del ejercicio son sintéticas. Las fuentes históricas citadas conservan su autoría. La distribución usa la tipografía Roboto con su [licencia](../demo_viru/dist/media/Roboto-LICENSE.txt). Se identificará la revisión de partida y se anotará origen, licencia y uso autorizado de cualquier componente adicional. [Defensa y antecedentes](Defensa_Vigia.pdf)
+El equipo aporta el ensayo con boletines históricos de 2017 y 2023, el simulador local de decisiones preventivas, sus datos sintéticos, un cálculo independiente de referencia y la interfaz privada en Codespaces. También cuenta con una primera demo de priorización y un lector experimental de frases de tránsito de un solo tramo. Las fuentes públicas conservan sus respectivas autorías. La tipografía Roboto se distribuye con su [licencia](../demo_viru/dist/media/Roboto-LICENSE.txt). El equipo identificará la revisión de partida y documentará las condiciones de cada componente que incorpore.
 
 ## 6. Desarrollo nuevo en la presencial
 
-El jurado podrá entregar un **archivo oficial previamente reservado y su actualización**. Construiremos la importación de un formato elegido con los mentores, extracción con cita y hora de publicación, y conciliación de versiones. El prototipo deberá distinguir cuándo dos partes hablan del mismo tramo y período, conservar los datos en conflicto y permitir la revisión de un analista. La actualización cambiará los grupos a verificar y permitirá exportar el historial y las razones de cada cambio. La prueba utilizará documentos que el equipo implementador no haya usado para preparar el lector.
+El jurado podrá aportar un parte oficial previamente reservado y dos ofertas ficticias o autorizadas en un formato acordado. Construiremos el ingreso de estos documentos, la extracción de hechos con su cita, la revisión de posibles duplicados del mismo recurso y el registro de cambios. Cuando llegue una oferta corregida, el sistema deberá recalcular la capacidad, retirar compromisos incompatibles y explicar si cambia el plan. Se podrá exportar el resultado con fuentes, condiciones pendientes y autorización requerida.
 
 ## 7. Nivel de desarrollo al cierre
 
-Un corredor, al menos dos grupos de cartera sintética y un caso de uso de extremo a extremo. La primera jornada se dedicará a la importación y vinculación de evidencias. En la segunda, a actualizaciones, revisión humana y ensayo ciego con los mismos documentos, tiempo y cupo para cada método. Entregaremos la demo funcional, resultados con denominadores, expediente exportado, documentación y commits de las jornadas. Ante una fuente ambigua el expediente debe señalar qué información resolvería el caso.
+El primer día integraremos un formato de documento con una ficha de mercado y una unidad común de capacidad. El segundo mostraremos que una corrección de ruta, vigencia o inventario modifica una decisión. Un lote reservado incluirá una oferta duplicada, otra que llegue demasiado tarde y una válida en un cierre simple cuyo respaldo sea inaccesible con cierres simultáneos. Compararemos con especialistas que dispongan de las mismas fichas y herramientas. Entregaremos el prototipo, historial de versiones, resultados de validación y expediente exportado.
 
-## 8. Factibilidad, dependencias y piloto
+## 8. Factibilidad y dependencias
 
-Desde Lima podemos construir el prototipo con fuentes públicas y grupos simulados. Para un piloto, preguntaríamos a Tecnología qué dato agregado identifica mercado, giro y procedencia, qué responsable recibe la derivación y cómo se registra su hora. El modelo de lenguaje, si se evalúa en la presencial, procesará únicamente los documentos permitidos por la Caja. La asociación valida las dependencias, sin recibir saldos personales. En una primera etapa el piloto solo observaría decisiones, pedidos modificables y hora de aviso del proveedor. Más adelante compararíamos ventas perdidas, merma, fletes y margen del comerciante y, por separado, pérdidas crediticias y costos de operación de la Caja. [Plan de prueba](Preparar_la_final.md)
+Desde Lima podemos reproducir cierres publicados y probar el funcionamiento con ofertas y cartera sintéticas. Para pasar a un piloto, Tecnología tendría que confirmar qué agregados por mercado y giro se pueden vincular al ejercicio y quién recibiría la evaluación. Un proveedor o una asociación deberá confirmar de forma verificable la ubicación y capacidad disponibles, el precio completo y los compromisos previos. A la instancia competente de la Caja le corresponde verificar finalidad, elegibilidad y modalidad de una posible inversión. Si faltan esas confirmaciones, la salida es una brecha que investigar. Un despliegue posterior debería demostrar que el valor atribuible supera los costos de alta, reserva, renovación, operación y revisión.
 
 **Demo interactiva privada**
 

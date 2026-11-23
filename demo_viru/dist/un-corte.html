@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#aa1e18">
+  <title>Vigía · Decisión preventiva de abastecimiento</title>
+  <link rel="stylesheet" href="tema.css">
+  <link rel="stylesheet" href="expediente.css">
+  <link rel="stylesheet" href="lector.css">
+</head>
+<body>
+  <a class="skip-link" href="#decision">Saltar a la decisión</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Vigía</span>
+      <span class="product">Antecedente · Un solo corte</span>
+      <nav aria-label="Secciones"><a href="multicorte.html">Abrir la demo actual</a><a href="#lector-partes">Probar un parte</a><a href="#fuentes">Fuentes</a></nav>
+    </div>
+  </header>
+  <main id="decision" class="shell">
+    <header class="intro-exp">
+      <div class="intro-exp-copy">
+        <p class="eyebrow">Lambayeque · Simulacro de abastecimiento</p>
+        <h1>¿A qué grupo verificar primero?</h1>
+        <p>Una vía se interrumpe. La Caja puede dedicar su próxima gestión a un solo grupo de comerciantes. Elige dónde aún se podría proteger un pedido y compara tu decisión con Vigía.</p>
+        <div class="atajos-exp"><button type="button" id="ver-resumen" class="btn-exp btn-primario">Ver decisión de Vigía</button>
+        <a id="atajo-turno" href="#eleccion">Hacer mi elección</a></div>
+      </div>
+      <div class="turno-exp" aria-label="Condiciones del turno simulado">
+        <div><span>Cupo de verificación</span><strong>1 grupo</strong></div>
+        <div><span>Hora de decisión</span><strong id="reloj">—</strong></div>
+      </div>
+    </header>
+    <noscript><p class="alerta-script">Activa JavaScript para probar los cambios de escenario y comparar decisiones.</p></noscript>
+    <section class="controles-exp" aria-label="Cambiar la situación del simulacro">
+      <div class="escenario-input"><label for="escenario">Situación del turno</label><select id="escenario"></select></div>
+      <div class="control-context"><p id="resumen-escenario"></p><p id="procedencia-escenario" hidden></p></div>
+      <button type="button" id="probar-salida" class="btn-exp btn-simple">El camión ya salió</button>
+    </section>
+    <div class="espacio-decision">
+      <div class="archivo-exp">
+        <section aria-labelledby="titulo-grupos">
+          <div class="titulo-linea"><h2 id="titulo-grupos">Grupos en revisión</h2><span>Cartera simulada</span></div>
+          <p class="descripcion-exp">Los conteos representan comercios ficticios. Verificar un grupo abre una consulta con la agencia y el proveedor.</p>
+          <div id="grupos" class="grupos-exp"></div>
+        </section>
+        <section class="seccion-partes" aria-labelledby="titulo-partes">
+          <div class="titulo-linea"><h2 id="titulo-partes">Documentos del turno</h2><span>Insumos simulados</span></div>
+          <p class="descripcion-exp">Lee los partes y las fichas en su orden de llegada. Tú y Vigía reciben la misma información.</p>
+          <button type="button" id="abrir-partes" class="btn-exp btn-simple boton-partes" aria-controls="documentos" aria-expanded="false">Desplegar todos los documentos</button>
+          <div id="documentos"></div>
+        </section>
+      </div>
+      <aside class="mesa-exp" aria-label="Tomar y comparar una decisión">
+        <section id="eleccion" class="panel-exp">
+          <p class="eyebrow">Tu turno</p>
+          <h2>Elige un grupo</h2>
+          <p class="descripcion-exp">Puedes guardar tu elección antes de revelar la respuesta o ir directamente a la decisión.</p>
+          <details id="regla" class="regla-exp"><summary>Criterio para decidir</summary>
+            <p>Busca un vínculo vigente con el tramo y un pedido que aún se pueda modificar. Revisa las existencias, la segunda entrega y si el proveedor ya resolvió el caso. Resta 15 minutos de gestión al tiempo hasta el vencimiento. Prioriza la menor holgura positiva y, en caso de empate, el grupo más numeroso. Puedes reservar el cupo.</p>
+          </details>
+          <form id="form-eleccion">
+            <fieldset id="dependencias">
+              <legend>¿Qué grupos dependen actualmente del tramo T-01?</legend>
+              <p>Opcional. Marca todos los vínculos que encontraste para compararlos con el expediente.</p>
+              <div id="checks-grupos"></div>
+            </fieldset>
+            <fieldset id="opciones"><legend>¿Qué grupo verificarías?</legend>
+              <div id="radios-grupos"></div>
+            </fieldset>
+            <button id="comparar" type="submit" class="btn-exp btn-primario">Comparar mi decisión</button>
+          </form>
+          <button type="button" id="ver-decision" class="btn-exp btn-texto">Ver decisión de Vigía sin elegir</button>
+          <p id="modo-intento" class="bajada-exp" hidden></p>
+        </section>
+        <section id="resultado" class="panel-exp panel-resultado" aria-labelledby="resultado-titulo" hidden>
+          <p class="eyebrow">Decisión de Vigía</p>
+          <h2 id="resultado-titulo" tabindex="-1"><span id="prioridad"></span></h2>
+          <p id="accion"></p>
+          <p id="holgura"></p>
+          <button id="camion-resultado" type="button" class="btn-exp btn-primario">¿Y si el camión ya salió?</button>
+          <div id="comparacion" class="bloque-comparacion"></div>
+          <div id="comparacion-vinculos"></div>
+          <div id="observacion"></div>
+          <details id="consulta-voluntaria" class="regla-exp"><summary>Cómo abrir la consulta con el comerciante</summary>
+            <p>«El cierre podría afectar la llegada de tu próximo pedido. ¿Quieres revisar con la agencia si tus existencias alcanzan hasta la siguiente entrega que te ha confirmado el proveedor?» En este ejercicio la participación es voluntaria y la aplicación carece de facultades para cambiar un crédito. Antes de modificar el pedido, el comerciante y su proveedor acuerdan el costo, el plazo y las cantidades.</p>
+          </details>
+          <button id="volver-expediente" type="button" class="btn-exp btn-simple">Volver al expediente</button>
+        </section>
+      </aside>
+    </div>
+    <section id="motivos" class="detalle-exp" aria-labelledby="titulo-motivos" hidden>
+      <div class="titulo-linea"><h2 id="titulo-motivos">Por qué cambia la prioridad</h2></div>
+      <p class="descripcion-exp">La exposición puede continuar aunque ya haya vencido el plazo para cambiar un pedido.</p>
+      <div id="motivos-filas"></div>
+    </section>
+    <section id="fuentes" class="detalle-exp" aria-labelledby="titulo-fuentes">
+      <h2 id="titulo-fuentes">De dónde viene la idea</h2>
+      <p class="descripcion-exp">Las fuentes documentan relaciones comerciales y episodios históricos. El turno, las agencias, los pedidos y sus plazos son ejemplos para probar la decisión.</p>
+      <div id="referencias"></div>
+    </section>
+  </main>
+  <section id="lector-partes" class="shell" aria-label="Probar un parte nuevo"></section>
+  <footer class="shell pie"><span>Vigía · Prototipo de equipo para Cajathón 2026</span><span>RIE-01 · Microfinanzas resilientes al clima</span></footer>
+  <p id="estado-accesible" class="solo-lectores" role="status"></p>
+  <script src="vigia-decision.js"></script>
+  <script src="lector-partes.js"></script>
+  <script src="expediente.js"></script>
+  <script src="lector-panel.js"></script>
+</body>
+</html>

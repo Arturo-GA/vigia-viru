@@ -95,23 +95,36 @@ const {chromium} = require(path.join(process.argv[2], 'playwright'));
     await page.locator('#map [data-client="BALTA-01"]').focus();
     await page.keyboard.press('Enter');
     assert.match(await page.locator('#mapinfo').innerText(),/BALTA-01/);
+    // The original single-cut task can still be replayed from its archived page.
+    await page.goto(new URL('un-corte.html', url).href);
+    await page.locator('#ver-decision').click();
+    const primerGrupo = await page.locator('#prioridad').innerText();
+    await page.locator('#camion-resultado').click();
+    assert.notEqual(await page.locator('#prioridad').innerText(), primerGrupo);
+
+    async function verificarDemoActual(root) {
+      await root.locator('#plan-salida').getByText(/reserv/i).first().waitFor();
+      await root.locator('#nav-prueba').click();
+      await root.locator('#episodio').selectOption('2023');
+      assert.equal(await root.locator('#grupos details').count(),8);
+      await root.locator('#revelar').click();
+      assert.match(await root.locator('#turno-salida').innerText(), /\b50\b/);
+      await root.locator('#nav-prevencion').click();
+      await root.locator('#prevencion').waitFor({state:'visible'});
+    }
+    for (const entrada of ['index.html','expediente.html']) {
+      await page.goto(new URL(entrada, url).href);
+      await page.waitForURL('**/multicorte.html');
+      await verificarDemoActual(page);
+    }
     if(fs.existsSync('Demo_Viru.html')){
       await page.goto(pathToFileURL(path.resolve('Demo_Viru.html')).href);
-      await page.locator('#ver-decision').click();
-      assert.ok(await page.locator('#prioridad').innerText());
+      await verificarDemoActual(page);
     }
     const cuaderno=JSON.parse(fs.readFileSync('Prevencion_Mercados.ipynb','utf8'));
     const salida=cuaderno.cells.find(cell=>cell.cell_type==='code').outputs[0].data['text/html'].join('');
     await page.setContent(salida);
-    const incrustada=page.frameLocator('iframe[title="Vigía · Riesgo de abastecimiento"]');
-    await incrustada.locator('#ver-decision').click();
-    const antes = await incrustada.locator('#prioridad').innerText();
-    assert.ok(antes);
-    await incrustada.locator('#probar-salida').click();
-    if (await incrustada.locator('#resultado').isHidden()) {
-      await incrustada.locator('#ver-decision').click();
-    }
-    assert.notEqual(await incrustada.locator('#prioridad').innerText(), antes);
+    await verificarDemoActual(page.frameLocator('iframe[title="Vigía · Reservas de abastecimiento"]'));
     assert.deepEqual(errors,[]);
     console.log('4 scenarios, market selection, map, third-party investment, caps, short credit, budget, time, scale, desktop/mobile and offline packaging verified.');
   } finally { await browser.close(); }

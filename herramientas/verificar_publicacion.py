@@ -72,11 +72,14 @@ def main():
     portable = ROOT / "Demo_Viru.html"
     if portable.exists():
         assert portable.read_text(encoding="utf-8") == html_autonomo()
-    entrada = (app_dir / "dist/index.html").read_text(encoding="utf-8")
-    assert 'url=expediente.html' in entrada and 'href="expediente.html"' in entrada
+    for nombre in ("index.html", "expediente.html"):
+        entrada = (app_dir / "dist" / nombre).read_text(encoding="utf-8")
+        assert 'url=multicorte.html' in entrada and 'href="multicorte.html"' in entrada, nombre
     assert (ROOT / DEFENSA).is_file() and len(PdfReader(ROOT / DEFENSA).pages) > 0
     assert DEFENSA in (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "lector-partes.js" in (app_dir / "dist/expediente.html").read_text(encoding="utf-8")
+    assert "lector-partes.js" in (app_dir / "dist/un-corte.html").read_text(encoding="utf-8")
+    mesa = (app_dir / "dist/multicorte.html").read_text(encoding="utf-8")
+    assert 'id="prevencion"' in mesa and 'id="prueba"' in mesa
     assert not re.search(r'<script\s[^>]*src=|<link[^>]*rel="stylesheet"', html_autonomo())
     print("Entrada actual, cuaderno, enlaces privados y PDF de defensa verificados. "
           f"Guía financiera de {len(guide.pages)} páginas y anexos históricos disponibles.")

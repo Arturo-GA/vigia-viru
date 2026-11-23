@@ -1,4 +1,4 @@
-"""Empaqueta el expediente interactivo de Codespaces para el cuaderno local."""
+"""Empaqueta la prueba de reservas y el ensayo histórico para usarlos sin servidor."""
 import base64
 import json
 import re
@@ -7,7 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DIST = HERE / "dist"
-TITULO = "Vigía · Riesgo de abastecimiento"
+TITULO = "Vigía · Reservas de abastecimiento"
 
 
 def hoja_incrustada(nombre):
@@ -26,7 +26,7 @@ def script_incrustado(nombre):
 
 
 def html_autonomo():
-    html = (DIST / "expediente.html").read_text(encoding="utf-8")
+    html = (DIST / "multicorte.html").read_text(encoding="utf-8")
     html = re.sub(r'<link rel="stylesheet" href="([\w.-]+)">',
                   lambda match: hoja_incrustada(match[1]), html)
     patron = r'<script (?:defer )?src="([\w.-]+)"(?: defer)?></script>'
@@ -48,12 +48,13 @@ def mostrar():
 if __name__ == "__main__":
     cells = [
         dict(cell_type="markdown", id="inicio", metadata={}, source=[
-            "# Vigía · ¿Qué grupo puede proteger su próximo pedido?\n\n",
-            "Asume el papel de Riesgos. Lee las fichas y elige qué grupo verificarías antes de revelar a Vigía. ",
-            "Después simula la salida del camión y observa qué cambia. Los negocios, los pedidos y los tiempos son simulados.\n\n",
+            "# Vigía · ¿Qué respaldo queda si se cierran varias vías?\n\n",
+            "En **Antes de las lluvias**, decide qué reservas contratar. Cambia el presupuesto o retira el almacén ",
+            "para ver a cuántos comerciantes les queda una opción en el ejercicio. En **Durante los cortes**, elige tres grupos ",
+            "usando los boletines reales de Piura y compara tu decisión con dos analistas simulados. La cartera y los pedidos son ficticios.\n\n",
             "Para usar la aplicación a pantalla completa en Codespaces, abre **Puertos / Ports → 8000 → globo**. ",
             "Si abriste el archivo en la página de GitHub, usa el [acceso privado a la demo](https://codespaces.new/Arturo-GA/vigia-viru/tree/comite-preventivo?quickstart=1)."]),
-        dict(cell_type="code", id="expediente", metadata={}, execution_count=1,
+        dict(cell_type="code", id="reservas", metadata={}, execution_count=1,
              source=["from demo_viru.cuaderno import mostrar\n", "mostrar()"],
              outputs=[dict(output_type="display_data", metadata={},
                            data={"text/html": [marco()], "text/plain": [TITULO]})]),
