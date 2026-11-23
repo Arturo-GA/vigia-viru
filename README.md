@@ -33,6 +33,8 @@ En un Codespace limpio y ya abierto en **comite-preventivo**, ejecuta `git pull 
 
 ## Material del equipo
 
+Para probar la decisión con **dos proveedores reales**, una persona del equipo puede abrir directamente la [ficha de compras de Piura](docs/Caso_de_compras_Piura.md) y anotar qué financiaría. La [comparación de las dos revisiones](docs/Resultado_compras_Piura.md) revela el resultado y las condiciones que cambiarían la inversión.
+
 - **Concepto actualizado para compartir.** La decisión de la Caja y qué desarrollaría el equipo en la presencial. https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Concepto_24.md
 - **Defensa en PDF.** Guion de presentación del nuevo enfoque de reservas ante cortes simultáneos. https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Defensa_Vigia.pdf
 - **Ensayo de cuatro cortes simultáneos.** Datos reales y simulados, método de comparación y resultados. https://github.com/Arturo-GA/vigia-viru/blob/main/docs/Ensayo_multicorte.md
