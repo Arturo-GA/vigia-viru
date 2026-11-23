@@ -1,0 +1,55 @@
+# ¿Qué créditos financiaría el comité después del aviso de Yaku?
+
+El presidente del directorio de Caja Trujillo explicó que sus comités acotan los montos de crédito, promueven seguros agrícolas y vigilan especialmente Piura y Sullana ante El Niño. Estimó su cartera agrícola en más de S/30 millones. La pregunta que ensayamos es cómo distribuir un monto limitado entre operaciones completas ya evaluadas. Cambiar el monto individual de un préstamo podría cambiar su comportamiento de pago y merece otro diseño. [Entrevista al presidente del directorio](https://microfinanzas.pe/el-nino-llega-a-un-sistema-mas-solido-pero-el-riesgo-se-concentra-en-las-cajas-y-en-el-pequeno-negocio/)
+
+## Resultado para el comité
+
+Con S/4,2 millones colocados exactamente por método, el análisis convencional con clima seleccionó 340 créditos y los árboles con clima 443. En los seis meses siguientes, ninguna operación seleccionada por el primero superó los 90 días de atraso en un cierre. En la selección de IA lo hicieron tres, con S/13.605,01 de principal original en conjunto. Hubo 103 operaciones adicionales en la cartera simulada del modelo. El archivo no permite deducir que correspondan a 103 personas distintas, y cada operación adicional puede tener un costo.
+
+| Capital colocado por cada método | Principal en mora >90 días con puntaje de originación de la entidad | Con análisis convencional y clima | Con IA y clima |
+|---|---:|---:|---:|
+| S/2.100.000,00 | S/34.068,43 | S/6.097,00 | S/3.037,13 |
+| S/4.200.000,00 | S/41.574,63 | S/0,00 | S/13.605,01 |
+| S/8.371.574,89 | S/33.283,81 | S/54.461,15 | S/46.335,53 |
+
+Las listas de cada presupuesto se construyen por separado comprando operaciones enteras. No se presume que sean crecientes ni que los tres presupuestos representen episodios independientes. En la misma cartera de S/4,2 millones elegida para anticipar mora de 90 días, el análisis convencional acumuló S/37.260,26 de principal con mora superior a 30 días y los árboles S/31.956,88. Al mirar más de 120 días, estos importes fueron S/0 y S/7.526,92. El plazo que se evalúa cambia qué política parece más atractiva.
+
+**¿Qué añadió el clima a igualdad de soles?** Con S/4,2 millones, el análisis convencional pasó de S/37.128,30 de principal en mora superior a 90 días sin clima a S/0 con clima. Los árboles pasaron de S/15.381,99 a S/13.605,01. Es una comparación retrospectiva de carteras seleccionadas. La ventaja puntual de incluir estos datos en la evaluación convencional justifica conservar ese comparador si se valida Vigía con la Caja. La cuantía de pérdidas evitadas sigue abierta.
+
+## Qué se sabe de los créditos
+
+La fuente pública reúne 367.346 créditos de una entidad financiera peruana cuya identidad los autores reservan. El importe original medio calculado es S/5.554,20 y coincide, redondeado, con la tabla 5 del estudio. A partir de los códigos de segmento de la tabla A23 seleccionamos operaciones de micro y pequeñas empresas y excluimos las que tenían apoyo gubernamental. Los resultados posteriores provienen de los atrasos mensuales que registró la entidad. No se publicaron flujos cobrados de principal, recuperaciones tras castigos, distritos de actividad identificables o atribución individual de daños. El campo de saldo tiene un único valor por operación y carece de fecha de corte. [Microdatos de Noriega Zapata y colaboradores](https://zenodo.org/records/14890903) · [Artículo y diccionario de variables](https://www.mdpi.com/2306-5729/10/5/63)
+
+El 7 de marzo de 2023 SENAMHI informó de la influencia de Yaku en las lluvias extremas del norte. Tomamos los créditos MYPE otorgados del 8 al 31 de marzo. Hay 1.744 operaciones sin apoyo estatal. El episodio ofrece una fecha pública para iniciar la evaluación. El código de oficina del crédito impide identificar qué negocio efectivamente sufrió inundación. La coincidencia temporal admite también otros factores de riesgo. [Aviso del 7 de marzo](https://www.gob.pe/institucion/senamhi/noticias/721545-ciclon-yaku-se-presenta-frente-al-mar-peruano)
+
+## Ensayo con presupuesto en soles
+
+- **Decisión simulada.** Agrupar las operaciones de cada día al cierre y escoger préstamos completos por su importe original. Se ensayaron topes diarios de S/100.000, S/200.000 y S/400.000. Por día se calcula, sin consultar puntajes ni desenlaces, la mayor suma de operaciones enteras posible bajo el tope. Todos los métodos invierten exactamente esa suma, al céntimo. Se respeta la parte superior del orden de preferencia compatible con la búsqueda utilizada y se completa el último tramo mediante sumas de subconjuntos. El presupuesto es capital colocado. Los costos del modelo y el costo de atender cantidades distintas de operaciones quedan fuera.
+- **Referencia de analista.** Se contrastaron el puntaje original de la entidad y una evaluación convencional por regresión logística. La evaluación usa el puntaje de originación, el de sobreendeudamiento, monto, plazo de crédito, tasa, segmento y códigos de oficina y producto. El modelo de árboles usa los mismos insumos. Se excluyen saldo, fecha de cancelación y atrasos futuros como predictores. No participó un analista humano. Solo estudiamos préstamos que efectivamente fueron otorgados.
+- **Aporte del clima.** Comparamos ambas técnicas con y sin las anomalías del mar en Niño 1+2 y Niño 3.4 y la lluvia media estandarizada de seis cuencas del norte. Usamos registros mensuales con dos meses de rezago para reducir el riesgo de incorporar información futura. Los valores son versiones históricas reconstruidas. La regla convencional con clima también recibe interacciones con monto y puntaje. Las señales mensuales son comunes a todas las solicitudes de un mismo día. Su aporte solo puede provenir de cómo cambia su interpretación con los datos del crédito. La señal meteorológica local de cada solicitante y los daños de Yaku quedan sin verificar. [Índices de NOAA](https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices) · [Cuencas y preparación de las variables](../revision-mype/clima.py) · [CAMELS-PE](https://doi.org/10.5281/zenodo.21195425)
+- **Separación temporal.** Entrenamiento en originaciones de 2020–2021. Validación en julio–agosto de 2022. Las ventanas de seguimiento de 180 días concluyen antes del conjunto siguiente. Se excluye el indicador climático retrospectivo del artículo original, construido en parte con la morosidad posterior por actividad. Esta comparación es exploratoria, en un único episodio. El presupuesto probado y los umbrales no son políticas internas declaradas por Caja Trujillo.
+- **Desenlace.** Sumamos el principal original de los préstamos seleccionados que registraron más de 90 días de atraso en un cierre mensual dentro de los primeros 180 días. Verificamos también los umbrales de 30 y 120 días en esas mismas selecciones. Solo vale un atraso posterior a la originación, dentro de la vida del crédito y compatible con su antigüedad. Si en un cierre pertinente falta el dato o es incompatible, el resultado se marca desconocido salvo que exista un evento observado. De las 1.744 MYPE, 76 superaron 30 días de atraso, 27 superaron 90 y una superó 120 según este criterio. La causa de una cancelación y el pago en efectivo que conlleva siguen sin determinar.
+
+En un control por grupos de préstamos del mismo día, segmento e importe exacto, elegimos la mitad de las operaciones de cada grupo, redondeando hacia abajo. Se compararon 71 préstamos por política por un total de S/446.332,15. Todos los métodos tuvieron cero casos observados que superaran 90 días. Este control abarca solo 148 operaciones comparables antes de seleccionar. El bajo número de eventos limita el alcance de las conclusiones.
+
+## Qué haría falta para afirmar que se protegió capital
+
+En una misma cartera y con igual capital comprometido, el comité podría dejar dos listas fechadas antes de conocer los pagos. Para las operaciones efectivamente otorgadas se compararía el principal cobrado y recuperado, incluido el posterior a los castigos, a un horizonte común que respete el vencimiento. El margen y el gasto de evaluación, cobranza y operación permiten calcular por separado la rentabilidad. Habría que identificar la zona de actividad y el aviso disponible para distinguir el aporte climático del puntaje crediticio. Como extracto mínimo bastan un ID aleatorio de préstamo, la fecha, distrito, monto y plazo, el puntaje o decisión histórica y los cobros de capital con fecha. Para atribuir el efecto de modificar las condiciones, además se necesita una referencia creíble de qué habría ocurrido bajo el otro cronograma.
+
+## Otra decisión posible, la revisión para alivio
+
+Caja Trujillo también reprogramó créditos después de las lluvias de 2023. En otro estudio peruano, los autores de la SBS estimaron que el diferimiento durante El Niño de 2017 redujo los días de atraso de agricultores. La unidad de ese resultado es tiempo. [Análisis de Caja Trujillo de junio de 2023](https://www.aai.com.pe/wp-content/uploads/2024/02/Caja-Trujillo-Jun-23_Completo_26-09.pdf) · [Estudio de investigadores de la SBS, sección 7](https://www.sbs.gob.pe/Portals/0/jer/DDT_ANO2017/201920228_SBS_DT_004_2017v2.pdf#page=20)
+
+Como comprobación adicional simulamos una cola de revisiones al cierre del 31 de marzo. Se consideraron 10.848 operaciones MYPE abiertas, al día y originadas en los seis meses anteriores. En los seis cierres posteriores, 242 superaron 120 días de mora observada. Para 100 revisiones, los árboles localizaron nueve operaciones por S/197.454,84 de principal original, y la referencia lineal, seis por S/109.636,94. Con 50 revisiones, los importes fueron S/53.110,88 y S/67.986,82 respectivamente. Los resultados son sensibles al tamaño de la cola y a la estimación histórica de riesgo por categoría. Se igualan revisiones bajo un supuesto de igual costo unitario. Los clientes revisados no recibieron financiación por este ensayo y se desconoce quién habría mejorado su pago con una oferta. Esta cola tampoco comprueba elegibilidad legal de los clientes.
+
+## Reproducir
+
+Desde [Zenodo](https://zenodo.org/records/14890903), descargar `Data.zip` y extraer `Data/Data011.zip`. El SHA-256 del archivo interior utilizado es `9bc37506608fedf75b71864d78ac8c84c76cb86e8517fa7fcd6be369438fa2c3`. Se requiere Python con NumPy, pandas, scikit-learn y threadpoolctl. Los resultados del repositorio son agregados.
+
+```sh
+python comparar.py Data011.zip --solo-mype --con-clima --dias 90 --resumen clima90.csv
+python comparar.py Data011.zip --solo-mype --con-clima --dias 120 --resumen clima120.csv
+python reprogramacion.py Data011.zip --solo-mype
+```
+
+En los CSV, `scorecard` y `arboles` incluyen clima en estas dos ejecuciones. El sufijo `_sin_clima` identifica sus controles financieros. `puntaje_banco` es el puntaje de originación de la entidad de los microdatos. Las tres columnas de saldo original asociado a cada umbral se calculan sobre la misma selección diaria. Cada CSV corresponde a un objetivo de entrenamiento distinto. [Resultados al anticipar 90 días de atraso](clima90.csv) · [Resultados al anticipar 120 días](clima120.csv)

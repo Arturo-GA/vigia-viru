@@ -2,7 +2,13 @@
 
 **RIE-01 · Microfinanzas resilientes al clima · Cajathón 2026**
 
-## Resultado de la prueba con registros de Sechura
+## Decisión actual del comité de crédito
+
+Los comités de Caja Trujillo ajustan los montos que financian cuando aumenta el riesgo agrícola. Comparamos qué préstamos MYPE elegirían con el mismo capital un sistema de puntaje convencional y un modelo de árboles durante el episodio de Yaku. El expediente publica las comparaciones con y sin clima, el seguimiento de los mismos créditos a distintos umbrales de atraso y lo que falta para medir la recuperación neta.
+
+https://github.com/Arturo-GA/vigia-viru/tree/main/evidencia/comite-yaku
+
+## Investigación cerrada en Sechura
 
 La cosecha y la saturación de las plantas están documentadas. Los registros encontrados no permiten calcular las ventas adicionales atribuibles a la IA durante la emergencia de marzo de 2023. Descartamos usar esa promesa en el pitch. También probamos si el modelo ayuda a elegir cuándo pedir una verificación del fondo marino antes de financiar una siembra. En las 12 semanas evaluadas tras entrenar hasta 2017, tanto el modelo como las dos reglas identificaron condiciones adversas en 10 visitas. El expediente contiene las fuentes y las decisiones semanales.
 
