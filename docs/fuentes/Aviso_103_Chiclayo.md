@@ -1,0 +1,22 @@
+# Aviso 103 de SENAMHI en dos mercados de Chiclayo
+
+SENAMHI emitió el aviso nacional el 1 de abril de 2025 y publicó dos mapas diarios. El nivel máximo nacional fue naranja. Los valores de la tabla proceden de los polígonos que intersectan el punto referencial de cada mercado (longitud, latitud WGS84). La hora de emisión no aparece en la ficha. Las horas de vigencia se expresan en hora peruana (UTC−5). [Ficha nacional](https://www.senamhi.gob.pe/?p=aviso-meteorologico-detalle&a=2025&b=21501&c=00&d=SENA) · [Puntos utilizados](../../demo_viru/insumos.py).
+
+| Vigencia local | Mercado | Longitud | Latitud | Etiqueta WFS | ID del polígono | Fuente |
+|---|---|---:|---:|---|---:|---|
+| 2025-04-03 00:00 a 2025-04-03 23:59 | Modelo de Chiclayo | -79.839083 | -6.765947 | Nivel 1 | 17388 | [Consulta puntual](https://idesep.senamhi.gob.pe/geoserver/g_aviso/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=g_aviso%3Aview_aviso&viewparams=qry%3A103_1_2025&CQL_FILTER=INTERSECTS%28geom%2CPOINT%28-79.839083+-6.765947%29%29&propertyName=gid%2Cnivel%2Cnro_aviso%2Cnro_mapa%2Cfecha_emi%2Cfech_ini%2Cfech_fin&outputFormat=application%2Fjson) · [Mapa](https://www.senamhi.gob.pe/mapas/mapa-avisos-meteorologicos/index.php?av=103&nl=3&mp=1&fc=2025) |
+| 2025-04-03 00:00 a 2025-04-03 23:59 | José Balta | -79.832181 | -6.763977 | Nivel 1 | 17388 | [Consulta puntual](https://idesep.senamhi.gob.pe/geoserver/g_aviso/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=g_aviso%3Aview_aviso&viewparams=qry%3A103_1_2025&CQL_FILTER=INTERSECTS%28geom%2CPOINT%28-79.832181+-6.763977%29%29&propertyName=gid%2Cnivel%2Cnro_aviso%2Cnro_mapa%2Cfecha_emi%2Cfech_ini%2Cfech_fin&outputFormat=application%2Fjson) · [Mapa](https://www.senamhi.gob.pe/mapas/mapa-avisos-meteorologicos/index.php?av=103&nl=3&mp=1&fc=2025) |
+| 2025-04-04 00:00 a 2025-04-04 23:59 | Modelo de Chiclayo | -79.839083 | -6.765947 | Nivel 1 | 17391 | [Consulta puntual](https://idesep.senamhi.gob.pe/geoserver/g_aviso/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=g_aviso%3Aview_aviso&viewparams=qry%3A103_2_2025&CQL_FILTER=INTERSECTS%28geom%2CPOINT%28-79.839083+-6.765947%29%29&propertyName=gid%2Cnivel%2Cnro_aviso%2Cnro_mapa%2Cfecha_emi%2Cfech_ini%2Cfech_fin&outputFormat=application%2Fjson) · [Mapa](https://www.senamhi.gob.pe/mapas/mapa-avisos-meteorologicos/index.php?av=103&nl=3&mp=2&fc=2025) |
+| 2025-04-04 00:00 a 2025-04-04 23:59 | José Balta | -79.832181 | -6.763977 | Nivel 1 | 17391 | [Consulta puntual](https://idesep.senamhi.gob.pe/geoserver/g_aviso/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=g_aviso%3Aview_aviso&viewparams=qry%3A103_2_2025&CQL_FILTER=INTERSECTS%28geom%2CPOINT%28-79.832181+-6.763977%29%29&propertyName=gid%2Cnivel%2Cnro_aviso%2Cnro_mapa%2Cfecha_emi%2Cfech_ini%2Cfech_fin&outputFormat=application%2Fjson) · [Mapa](https://www.senamhi.gob.pe/mapas/mapa-avisos-meteorologicos/index.php?av=103&nl=3&mp=2&fc=2025) |
+
+Las dos ubicaciones tienen la misma etiqueta en ambos mapas. La ficha nacional enumera las provincias de posible afectación, incluidas Chiclayo y Virú. Una categoría meteorológica tiene alcance distinto a una estimación de daños, pérdidas de inventario o probabilidad de inundación del puesto.
+
+## Evidencia anterior y desenlace
+
+El 21 de marzo de 2023 un dirigente del Mercado Modelo describió las dificultades de abastecimiento y la entrada de mercadería por la calle Arica. Ese antecedente estaba disponible al 1 de abril de 2025. [Testimonio en La Industria de Chiclayo](https://laindustriadechiclayo.pe/noticia/1679428923-se-restablece-ingreso-de-mercaderia-tras-lluvias).
+
+Solo al terminar la decisión se revela el reporte del 3 de abril de 2025. RPP observó aniegos en el sector de verduras del Modelo y un comerciante reportó 32 puestos inundados en su área. La fuente documenta afectación en el Modelo y deja sin determinar el desenlace del mercado José Balta. [Reporte de RPP](https://rpp.pe/peru/lambayeque/area-de-verduras-del-mercado-modelo-de-chiclayo-se-inunda-tras-mas-de-seis-horas-de-lluvias-noticia-1626048).
+
+## Reproducción
+
+Desde la raíz del repositorio, con Python 3 y acceso a internet, ejecutar `python herramientas/verificar_aviso_103.py`. El servicio geográfico hace la intersección por punto y devuelve solo sus atributos. El script compara las cuatro respuestas con esta tabla. Si SENAMHI revisa el archivo, inspeccionar los metadatos antes de regenerarla con `--actualizar`.

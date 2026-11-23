@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #17362f;
+  background: #fafbf7;
+  font-synthesis: none;
+  --green: #123d35;
+  --muted: #496058;
+  --line: #d4ded5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+.shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+.top { background: var(--green); color: #fff; }
+.top-inner { min-height: 64px; display: flex; align-items: center; gap: 16px; }
+.brand { font-size: 26px; font-weight: 700; letter-spacing: -.06em; }
+.product { font-size: 14px; color: #e3eddf; padding-left: 16px; border-left: 1px solid #609081; }
+a { color: #165f47; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.top a { margin-left: auto; font-size: 14px; color: #fff; }
+.intro { padding-block: 35px 25px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.13; letter-spacing: -.035em; overflow-wrap: anywhere; }
+h1 { font-size: clamp(31px, 4.7vw, 52px); max-width: 930px; }
+h2 { font-size: clamp(23px, 3vw, 32px); }
+h3 { font-size: 21px; }
+.intro p, .heading-row p, .section > p { margin-top: 8px; color: var(--muted); }
+.intro p { max-width: 81ch; }
+.bar {
+  background: #eaf2e5; border: 1px solid #cfddcd; border-radius: 12px;
+  display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 15px; padding: 14px 20px;
+}
+.bar > div + div { border-left: 1px solid #c2d4c0; padding-left: 18px; }
+.bar span, .bar strong { display: block; }
+.bar span, label, .card-label { font-size: 13px; font-weight: 600; }
+.bar span, label { color: var(--muted); }
+.bar strong { font-size: 18px; margin-top: 3px; }
+.section { margin-block: 28px; }
+.heading-row { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.heading-row p { max-width: 76ch; }
+select { display: block; margin-top: 4px; background: white; color: #17362f; padding: 8px; font: inherit; border-radius: 6px; border: 1px solid #aebeb1; max-width: 100%; }
+button:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #b67112; outline-offset: 3px; }
+.decisions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-top: 16px; }
+.card { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 16px 18px; }
+.card:last-child { background: #eff6ed; border-color: #acccb3; }
+.card-label { color: #436653; margin: 0 0 9px; }
+.card h3 + p { margin-top: 9px; }
+.card p:not(.card-label), .details-content, .evidence p { color: var(--muted); }
+.card p, .details-content { font-size: 14px; }
+.card aside, .card small { display: block; font-size: 13px; color: #3c5549; margin-top: 8px; }
+.section > .interpretation { margin-top: 12px; color: #294c39; }
+.table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 10px; margin-block: 13px; background: #fff; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+th, td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th { background: #eff4ed; font-size: 13px; }
+tbody tr:last-child > * { border-bottom: none; }
+td small, th small { display: block; font-size: 12px; font-weight: 400; margin-top: 4px; color: var(--muted); }
+.details-content > * + *, .evidence p + p { margin-top: 8px; }
+details { border: 1px solid var(--line); border-radius: 8px; background: white; }
+summary { cursor: pointer; padding: 11px 15px; font-weight: 650; color: var(--green); }
+.details-content { padding: 0 15px 15px; }
+.evidence #sources { margin: 12px 0 15px; font-size: 15px; }
+footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 16px; font-size: 13px; }
+@media (max-width: 800px) {
+  .heading-row { align-items: start; flex-direction: column; gap: 9px; }
+  .decisions { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (max-width: 620px) {
+  .shell { width: calc(100% - 28px); }
+  .product { display: none; }
+  .intro { padding-block: 22px 15px; }
+  .bar { grid-template-columns: 1fr; gap: 7px; padding: 11px 15px; }
+  .bar > div, .bar > div + div { border: 0; padding: 0; }
+  .bar strong { margin-top: 0; font-size: 16px; }
+  .card { padding: 12px 14px; }
+}

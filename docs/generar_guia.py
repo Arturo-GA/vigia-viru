@@ -252,18 +252,26 @@ def make_docx():
     section = doc.sections[0]
     section.left_margin, section.right_margin = Inches(.92), Inches(.9)
     section.top_margin, section.bottom_margin = Inches(.76), Inches(.73)
-    for name, size, color in (("Normal",10,"233935"),("Title",25,"123E36"),("Heading 1",19,"134F43"),("Heading 2",14,"134F43"),("Heading 3",12,"134F43")):
+    for name, size, color in (("Normal",11,"233935"),("Title",25,"000000"),("Heading 1",16,"000000"),("Heading 2",14,"000000"),("Heading 3",12,"000000")):
         style = doc.styles[name]
         style.font.name = "Calibri"
         style.font.size = Pt(size)
         style.font.color.rgb = RGBColor.from_string(color)
         style.paragraph_format.space_after = Pt(6)
-    doc.styles["Normal"].paragraph_format.line_spacing = 1.05
-    doc.styles["Heading 2"].paragraph_format.space_before = Pt(12)
+    for props in [doc.styles[s]._element.get_or_add_rPr() for s in ("Title", "Heading 1", "Heading 2", "Heading 3")]:
+        color = props.find(qn("w:color"))
+        for attribute in ("themeColor", "themeTint", "themeShade"):
+            color.attrib.pop(qn("w:" + attribute), None)
+    title_props = doc.styles["Title"]._element.get_or_add_pPr()
+    border = title_props.find(qn("w:pBdr"))
+    if border is not None:
+        title_props.remove(border)
+    doc.styles["Normal"].paragraph_format.line_spacing = 1.12
+    doc.styles["Heading 1"].paragraph_format.space_before = Pt(12)
     head=section.header.paragraphs[0].add_run("VIGÍA VIRÚ     /     CAJATHÓN 2026     /     RIE-01")
     head.font.size=Pt(9)
     head.bold=True
-    head.font.color.rgb=RGBColor.from_string("397568")
+    head.font.color.rgb=RGBColor.from_string("000000")
     foot=section.footer.paragraphs[0]
     foot.add_run("Comité de prevención     ·     Concepto de solución                                      ").font.size=Pt(9)
     field=OxmlElement("w:fldSimple")
@@ -303,11 +311,11 @@ def make_docx():
                 cell._tc.get_or_add_tcPr().append(sh)
             continue
         tab = None
-        if line in ("## Enfoque tecnológico", "## Nivel de desarrollo esperado", "## Cuatro decisiones que puede probar el jurado", "## Alcance y expansión", "## Prueba de la automatización", "## Fuentes verificables"):
-            doc.add_page_break()
         depth=len(line)-len(line.lstrip("#"))
         if depth and line[depth:depth+1]==" ":
-            p=doc.add_paragraph(style="Title" if depth==1 else "Heading 2")
+            p=doc.add_paragraph(style="Title" if depth==1 else "Heading " + str(depth-1))
+            if line in ("## Enfoque tecnológico", "## Nivel de desarrollo esperado"):
+                p.paragraph_format.page_break_before=True
             line=line[depth:].strip()
         elif line.startswith(("- ","* ")):
             p=doc.add_paragraph(style="List Bullet")

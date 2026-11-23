@@ -16,6 +16,7 @@ FORM = "docs/Concepto_24.md"
 GUIDE = "docs/Guia_Vigia_Viru.pdf"
 WORD = "docs/Concepto_Viru_RIE01.docx"
 SHEET = "docs/Viru_piloto_48h.xlsx"
+COMPARACION = "docs/Comparacion_Chiclayo.xlsx"
 
 
 def office_links(path):
@@ -56,16 +57,22 @@ def main():
     word_links = office_links(ROOT / WORD)
     for doc_links in (pdf_links, word_links):
         assert DEMO in doc_links
-    for url in pdf_links + word_links + office_links(ROOT / SHEET):
+    for url in pdf_links + word_links + office_links(ROOT / SHEET) + office_links(ROOT / COMPARACION):
         check_url(url)
     assert any(DEMO in page.extract_text() for page in guide.pages)
     config = json.loads((ROOT / ".devcontainer/devcontainer.json").read_text(encoding="utf-8"))
     notebook, = config["customizations"]["codespaces"]["openFiles"]
     app_dir = ROOT / "demo_viru"
     sys.path.insert(0, str(app_dir))
-    from cuaderno import marco
+    from cuaderno import html_autonomo, marco
     book = json.loads((ROOT / notebook).read_text(encoding="utf-8"))
     assert book["cells"][1]["outputs"][0]["data"]["text/html"] == [marco()]
+    # El HTML portátil se genera localmente y puede faltar en una copia recién clonada.
+    portable = ROOT / "Demo_Viru.html"
+    if portable.exists():
+        assert portable.read_text(encoding="utf-8") == html_autonomo()
+    entrada = (app_dir / "dist/index.html").read_text(encoding="utf-8")
+    assert 'id="decisions"' in entrada and 'href="general.html"' in entrada
     print(f"Entrada del equipo validada en README, concepto, Word y PDF ({len(guide.pages)} páginas). "
           "Enlaces internos, vínculos de Excel y contenido del cuaderno comprobados.")
 
