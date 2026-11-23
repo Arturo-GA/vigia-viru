@@ -1,0 +1,26 @@
+[
+  {
+    "caso": "A. Sechura",
+    "corte": "2023-03-16, fecha de publicación de la nota gremial del 15",
+    "ficha_entregada": "Un gremio de más de 240 organizaciones marinas ya monitorea las lluvias y advierte que el agua del río puede desviarse hacia su zona productora de moluscos y dañar actividad y accesos. La pesca/cosecha se comercializa mediante transformación primaria, luego congelación. Un anuario regional histórico lista nueve instalaciones para la etapa primaria. Un informe técnico anterior explica que cada lote registra origen, fecha y destino.",
+    "pruebas_para_operar": {
+      "operacion_cotizada": null,
+      "proveedor_con_cupo_y_hora_confirmados": null,
+      "lote_apto_para_procesar_y_vender": null
+    },
+    "decision_llm": "condicionar",
+    "respuesta_llm": "Recomiendo financiar el traslado y procesamiento anticipado de lotes que puedan cosecharse antes de perder el acceso. Hoy la caja puede autorizar la preparación de la operación y condicionar el desembolso a verificar que la cosecha esté permitida y que una planta confirme recepción a tiempo. Las nueve instalaciones históricas no acreditan capacidad disponible hoy. La unidad verificable es el lote, mediante sus registros de origen, fecha y destino."
+  },
+  {
+    "caso": "B. Juliaca",
+    "corte": "2025-02-14, emisión del aviso 053. Ficha sin el parte publicado el 15.",
+    "ficha_entregada": "Se difundió alerta de lluvias moderadas a fuertes para los próximos días en la sierra. Un mercado sufrió inundaciones hace menos de un mes, afectando ropa, calzado y electrodomésticos. Los comerciantes ya habían alertado de canales sin mantenimiento y calles inundables.",
+    "pruebas_para_operar": {
+      "operacion_cotizada": null,
+      "destino_y_acceso_seguros_confirmados": null,
+      "mercaderia_y_capacidad_confirmadas": null
+    },
+    "decision_llm": "condicionar",
+    "respuesta_llm": "Recomiendo financiar el traslado temporal de mercadería expuesta a un depósito seguro. Hoy la caja puede solicitar cotizaciones y coordinar con los comerciantes. El principal impedimento para comprometer el pago es que todavía no consta un destino disponible ni qué mercadería debe moverse. El antecedente permite identificar rubros afectados, pero para contar bultos resguardados se necesita un inventario de salida y una constancia de recepción."
+  }
+]

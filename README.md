@@ -2,6 +2,12 @@
 
 **RIE-01 · Microfinanzas resilientes al clima · Cajathón 2026**
 
+## Cuando el aviso ya llegó
+
+En Sechura, el gremio conocía el peligro y los maricultores adelantaron la cosecha. Las plantas quedaron sin capacidad para recibir todo el producto. En Juliaca hubo comerciantes que levantaron la mercadería y aun así perdieron existencias. El equipo reconstruyó qué podía saber una Caja antes del daño y comparó una lectura de IA con una regla para comprometer fondos.
+
+https://github.com/Arturo-GA/vigia-viru/tree/main/evidencia/aviso-y-mercaderia
+
 ## Qué encontró la prueba con datos de Caja Trujillo
 
 Con los saldos de mora reales de la SBS probamos a qué cartera dedicar una revisión preventiva, microempresas o pequeñas empresas. En 81 fechas, revisar la cartera de mayor tamaño detectó los 41 meses en que alguna cartera aumentó sus atrasos en al menos S/3 millones. El modelo con variables financieras y climáticas identificó 38. Para esa decisión, elegiría la regla de mayor saldo. El expediente contiene la comparación por mes, los supuestos y los datos descargados.
