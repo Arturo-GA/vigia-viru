@@ -2,9 +2,13 @@
 
 **RIE-01 · Microfinanzas resilientes al clima · Cajathón 2026**
 
-## Qué financiaría el equipo hoy
+## Qué encontró la prueba con datos de Caja Trujillo
 
-Dos huaicos de 2025 en la carretera CA-114 de Cutervo aparecen en los reportes viales de Provías. Los campos viales que solemos consultar en otra fuente estaban a cero. La primera decisión sería verificar qué comercios de la Caja dependen de esa ruta. La investigación compara también cuánta capacidad reservar y a quién ofrecer capital de trabajo antes de las lluvias. Aquí están las decisiones concretas, las pruebas frente a reglas sencillas, las objeciones de cinco perfiles bancarios y el criterio para invertir en un piloto.
+Con los saldos de mora reales de la SBS probamos a qué cartera dedicar una revisión preventiva, microempresas o pequeñas empresas. En 81 fechas, revisar la cartera de mayor tamaño detectó los 41 meses en que alguna cartera aumentó sus atrasos en al menos S/3 millones. El modelo con variables financieras y climáticas identificó 38. Para esa decisión, elegiría la regla de mayor saldo. El expediente contiene la comparación por mes, los supuestos y los datos descargados.
+
+https://github.com/Arturo-GA/vigia-viru/tree/main/evidencia/revision-mype
+
+El expediente anterior conserva el caso de Cutervo y los ensayos sobre crédito y proveedores como antecedentes de investigación.
 
 https://github.com/Arturo-GA/vigia-viru/tree/main/evidencia/credito-clima
 

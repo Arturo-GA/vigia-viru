@@ -1,0 +1,13 @@
+ambito,objetivo,anio,vigilancias,sectores_mes_elegibles,positivos_elegibles,todos_positivos_registro,modelo,aciertos_modelo,regla,aciertos_regla
+provincia_con_oficina,fisico,2024,120,662,9,,logistica,3,recurrencia,3
+provincia_con_oficina,fisico,2025,120,887,45,,logistica,17,recurrencia,14
+provincia_con_oficina,fisico,2026,100,874,21,,logistica,8,recurrencia,9
+provincia_con_oficina,hidro,2024,120,662,3,,logistica,0,recurrencia,0
+provincia_con_oficina,hidro,2025,120,887,5,,logistica,1,recurrencia,2
+provincia_con_oficina,hidro,2026,100,874,2,,logistica,1,recurrencia,1
+registro,fisico,2024,120,3001,107,155.0,arboles,17,vecinos,10
+registro,fisico,2025,120,3903,197,261.0,arboles,36,vecinos,24
+registro,fisico,2026,100,4109,99,159.0,arboles,19,vecinos,14
+registro,hidro,2024,120,3001,16,26.0,logistica,10,reciente,7
+registro,hidro,2025,120,3903,34,42.0,logistica,10,reciente,8
+registro,hidro,2026,100,4109,12,19.0,logistica,6,reciente,4

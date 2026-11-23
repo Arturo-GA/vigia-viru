@@ -1,0 +1,9 @@
+year,caudal_fma,nino12,nino34,cambio_nino12,lluvia_nd,enero,diciembre,excede,prob,climatologia,regla_nino,regla_nino_o_caudal,regla_caudal_disponible,reservar_25,reservar_50,reservar_75
+2018,13.63333,-0.74,-0.7,0.48,0.23431,6.0,0.6,0,0.12939,0.2,False,True,True,False,False,False
+2019,100.8,0.8,0.67,-0.04,0.67874,,0.1,0,0.21908,0.2,True,True,False,False,False,False
+2020,3.53333,-0.03,0.52,-0.3,0.69541,0.0,,0,0.13624,0.2,False,False,False,False,False,False
+2021,60.33333,-0.74,-0.9,0.12,0.83303,0.0,0.0,0,0.2291,0.2,False,False,True,False,False,False
+2022,28.77,-0.7,-0.83,0.83,0.71726,0.5,0.3,0,0.34384,0.2,False,False,True,True,False,False
+2023,425.13333,-0.24,-0.69,0.06,0.32277,0.4,0.12,1,0.11978,0.2,False,False,True,False,False,False
+2024,54.46667,0.83,1.78,-0.58,0.99134,6.8,0.3,0,0.18524,0.2,True,True,True,False,False,False
+2025,141.71333,-0.2,-0.71,-0.1,0.59554,,0.0,0,0.15847,0.2,False,False,False,False,False,False

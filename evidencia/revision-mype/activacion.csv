@@ -1,0 +1,6 @@
+metodo,umbral,meses,activaciones,aciertos,activaciones_sin_alza_material,oportunidades
+estacional,0.942522235,81,11,0,11,15
+lineal_fin_10,0.8848122675,81,11,0,11,15
+lineal_clima_10,0.99353703,81,13,1,12,15
+arbol_fin_3,0.5185503225,81,10,0,10,15
+arbol_clima_7,0.647563865,81,14,1,13,15
